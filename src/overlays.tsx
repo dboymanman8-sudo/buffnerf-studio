@@ -34,10 +34,10 @@ export const HUD: React.FC<{height: number; sorries: number; flash: number}> = (
   );
 };
 
-export const Location: React.FC<{text: string}> = ({text}) => {
+export const Location: React.FC<{text: string; top?: number}> = ({text, top = 92}) => {
   const p = usePop(6, 16);
   return (
-    <div style={{position: 'absolute', left: 36, top: 92, opacity: p, transform: `translateX(${(1 - p) * -30}px)`}}>
+    <div style={{position: 'absolute', left: 36, top, opacity: p, transform: `translateX(${(1 - p) * -30}px)`}}>
       <Pill bg="#ffffff" color={INK} style={{fontSize: 24}}>{text}</Pill>
     </div>
   );

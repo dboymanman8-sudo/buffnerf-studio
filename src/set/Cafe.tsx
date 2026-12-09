@@ -1,7 +1,7 @@
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
 
-const canvasTex = (w: number, h: number, draw: (c: CanvasRenderingContext2D) => void, repeat?: [number, number]) => {
+export const canvasTex = (w: number, h: number, draw: (c: CanvasRenderingContext2D) => void, repeat?: [number, number]) => {
   const cv = document.createElement('canvas');
   cv.width = w;
   cv.height = h;
@@ -16,7 +16,7 @@ const canvasTex = (w: number, h: number, draw: (c: CanvasRenderingContext2D) => 
   return t;
 };
 
-const Sign: React.FC<{text: string[]; w: number; h: number; bg: string; fg: string; position: [number, number, number]; rotY?: number; glow?: boolean; size?: number}> = ({text, w, h, bg, fg, position, rotY = 0, glow, size = 120}) => {
+export const Sign: React.FC<{text: string[]; w: number; h: number; bg: string; fg: string; position: [number, number, number]; rotY?: number; glow?: boolean; size?: number}> = ({text, w, h, bg, fg, position, rotY = 0, glow, size = 120}) => {
   const tex = useMemo(
     () =>
       canvasTex(Math.round(w * 200), Math.round(h * 200), (c) => {
@@ -43,7 +43,7 @@ const Sign: React.FC<{text: string[]; w: number; h: number; bg: string; fg: stri
   );
 };
 
-const L = ({c}: {c: string}) => <meshLambertMaterial color={c} />;
+export const L = ({c}: {c: string}) => <meshLambertMaterial color={c} />;
 
 export const TABLES: [number, number][] = [
   [1.6, -2.6],
@@ -53,7 +53,7 @@ export const TABLES: [number, number][] = [
   [-5.2, 0.6],
 ];
 
-const Table: React.FC<{x: number; z: number}> = ({x, z}) => (
+export const Table: React.FC<{x: number; z: number}> = ({x, z}) => (
   <group position={[x, 0, z]}>
     <mesh position={[0, 0.74, 0]}>
       <cylinderGeometry args={[0.55, 0.55, 0.06, 32]} />
@@ -89,7 +89,7 @@ export const Chair: React.FC<{x: number; z: number; rotY: number; color: string}
   </group>
 );
 
-const Plant: React.FC<{x: number; z: number; s?: number}> = ({x, z, s = 1}) => (
+export const Plant: React.FC<{x: number; z: number; s?: number}> = ({x, z, s = 1}) => (
   <group position={[x, 0, z]} scale={s}>
     <mesh position={[0, 0.25, 0]}>
       <cylinderGeometry args={[0.28, 0.22, 0.5, 16]} />
@@ -106,7 +106,7 @@ const Plant: React.FC<{x: number; z: number; s?: number}> = ({x, z, s = 1}) => (
   </group>
 );
 
-const Lamp: React.FC<{x: number; z: number}> = ({x, z}) => (
+export const Lamp: React.FC<{x: number; z: number}> = ({x, z}) => (
   <group position={[x, 0, z]}>
     <mesh position={[0, 3.9, 0]}>
       <cylinderGeometry args={[0.01, 0.01, 1.2, 4]} />

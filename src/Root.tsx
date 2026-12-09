@@ -1,11 +1,15 @@
 import {Composition, Still} from 'remotion';
 import {Episode} from './Episode';
+import {EpisodeVideo, calcMeta} from './engine/Render';
+import testEp from '../episodes/test-casino/episode.json';
 import {TOTAL, FPS} from './episode';
 import {NameBoard} from './brand/NameBoard';
 import {BNAvatar, BNBanner, BNLogo, BNSting, BNWatermark, BNWide, BrandBoard, SeriesCard, SeriesThumb} from './brand/BuffNerf';
 import {Avatar, Banner, HeroSheet, Logo, Sting, Thumb, Watermark} from './brand/Brand';
 export const Root = () => (
   <>
+    <Composition id="Episode" component={EpisodeVideo as any} durationInFrames={300} fps={30} width={1920} height={1080} defaultProps={{episode: testEp as any}} calculateMetadata={calcMeta as any} />
+    <Composition id="Short" component={EpisodeVideo as any} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{episode: {...(testEp as any), format: 'short'}}} calculateMetadata={calcMeta as any} />
     <Composition id="Pilot" component={Episode} durationInFrames={TOTAL} fps={FPS} width={1920} height={1080} defaultProps={{captions: true}} />
     <Composition id="Sting" component={Sting} durationInFrames={75} fps={30} width={1920} height={1080} />
     <Still id="Avatar" component={Avatar} width={800} height={800} />
