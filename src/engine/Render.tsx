@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, CalculateMetadataFunction, Sequence, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
-import {Character, Look, Mood} from '../rig/Character';
+import {Character, HAIR, Hair, Look, Mood, SKIN} from '../rig/Character';
 import {Chair} from '../set/Cafe';
 import {useFonts} from '../brand/Brand';
 import {SeriesCard, Mark} from '../brand/BuffNerf';
@@ -13,11 +13,24 @@ import {CamMove, TShot, Timeline, V3, atFrame, castPos, resolve, spineAt} from '
 import type {CardShot, CastRef, Episode, SceneShot, Timing, Word} from './schema';
 
 export const HERO: Look = {shirt: '#FFD23F', hoodie: true, pants: '#2b2f45', tuft: true, sparkle: true, chestLogo: true, shoes: '#FF5A5F'};
-const NPC: Look[] = [
-  {shirt: '#5b7cfa'}, {shirt: '#ff8a3d', buns: '#2a1a12'}, {shirt: '#9b59d0', cap: '#222222'}, {shirt: '#e84a3c'},
-  {shirt: '#26b5a8', glasses: true}, {shirt: '#f2f2f2', cap: '#2f6fe4'}, {shirt: '#ffcf4a', buns: '#8a5a3c'}, {shirt: '#7a8794', glasses: true},
-  {shirt: '#3fae6a', cap: '#e84a3c'}, {shirt: '#ff5c8a'}, {shirt: '#2b2f45', glasses: true}, {shirt: '#c9925f', buns: '#3b2416'},
-];
+// Background extras: a deterministic, varied crowd (skin tone, hair, clothes, accessories)
+const SHIRTS = ['#5b7cfa', '#ff8a3d', '#9b59d0', '#e84a3c', '#26b5a8', '#f2f2f2', '#3fae6a', '#ff5c8a', '#2b2f45', '#c9925f', '#2f6fe4', '#7a8794', '#ffcf4a', '#1f8a4c'];
+const STYLES: Hair[] = ['short', 'long', 'curly', 'buzz', 'ponytail', 'afro', 'bun', 'side', 'bald', 'buns', 'spiky', 'long'];
+export const npcLook = (i: number): Look => {
+  const r = (k: number) => ((i + 1) * 2654435761 * (k + 3)) % 9973;
+  const hair = STYLES[r(1) % STYLES.length];
+  return {
+    shirt: SHIRTS[r(2) % SHIRTS.length],
+    pants: ['#2b2f45', '#46506b', '#3a3f4b', '#5a3018', '#1b1b24'][r(3) % 5],
+    skin: SKIN[r(4) % SKIN.length],
+    hair,
+    hairColor: HAIR[r(5) % (hair === 'bald' ? 1 : 6)],
+    glasses: r(6) % 5 === 0,
+    beard: hair !== 'long' && hair !== 'ponytail' && hair !== 'buns' && r(7) % 6 === 0,
+    cap: r(8) % 9 === 0 ? SHIRTS[r(9) % SHIRTS.length] : undefined,
+  };
+};
+const NPC: Look[] = Array.from({length: 24}, (_, i) => npcLook(i));
 const COLORS: Record<string, string> = {yellow: '#ffd23f', pink: '#ff4fa3', mint: '#47e1d0', coral: '#ff5a5f', white: '#ffffff', violet: '#a78bfa', orange: '#ff8a3d'};
 const estWords = (text: string) => {
   const w = text.split(/\s+/).filter(Boolean);
@@ -87,12 +100,17 @@ const Scene: React.FC<{ts: TShot; ep: Episode; tl: Timeline; timing?: Timing}> =
   const lookTarget = lookId ? shot.cast.find((c) => c.id === lookId) : undefined;
   const lookPos = lookTarget ? castWorld(lookTarget) : undefined;
   return (
-    <ThreeCanvas width={width} height={height} style={{background: set.bg}} gl={{antialias: true}}>
+    <ThreeCanvas width={width} height={height} style={{background: set.bg, filter: 'saturate(1.08) contrast(1.05)'}} gl={{antialias: true}} shadows>
       <Cam cam={ts.cam!} t={tm} aspect={width / height} />
-      <ambientLight intensity={1.25} />
-      <hemisphereLight args={['#fff7ea', '#c9b49a', 0.7]} />
-      <directionalLight position={[4, 8, 6]} intensity={1.6} />
+      <ambientLight intensity={0.55} />
+      <hemisphereLight args={['#e6eeff', '#c7a27e', 1.15]} />
+      <directionalLight position={[5, 10, 7]} intensity={2.3} color="#fff1dc" castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-camera-left={-11} shadow-camera-right={11} shadow-camera-top={11} shadow-camera-bottom={-11} shadow-bias={-0.0004} shadow-radius={4} />
+      <directionalLight position={[-6, 4, 3]} intensity={0.45} color="#bcd4ff" />
       <set.Component />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.006, -0.5]} receiveShadow>
+        <planeGeometry args={[22, 18]} />
+        <shadowMaterial opacity={0.22} />
+      </mesh>
       {shot.crowd !== false &&
         set.seats.map((s, i) => {
           if (blocks(s.pos[0], s.pos[1])) return null;
@@ -125,6 +143,12 @@ const Scene: React.FC<{ts: TShot; ep: Episode; tl: Timeline; timing?: Timing}> =
         for (const [a, m] of c.moods ?? []) if (lf >= at(a)) mood = m;
         const scale = c.scaleSpine ? spineAt(tl, c.scaleSpine, g).value / (c.scaleBase ?? 1) : 1;
         const look = c.id === 'you' ? HERO : ep.cast[c.id]?.look ?? NPC[hash(c.id) % NPC.length];
+        // Mouth flaps while this character's line is being spoken
+        let talk = 0;
+        if (line.voice === c.id) {
+          const w = ws.find((x: any) => lf >= 8 + x.s * 30 && lf <= 8 + x.e * 30);
+          if (w) talk = 0.35 + 0.65 * Math.abs(Math.sin(lf * 0.95));
+        }
         return (
           <Character
             key={c.id}
@@ -138,6 +162,7 @@ const Scene: React.FC<{ts: TShot; ep: Episode; tl: Timeline; timing?: Timing}> =
             scale={scale}
             t={g / 30}
             blink={(g + hash(c.id) * 5) % 110 < 4 && mood !== 'shocked'}
+            talk={talk}
           />
         );
       })}
@@ -241,6 +266,48 @@ const HUD: React.FC<{ep: Episode; tl: Timeline}> = ({ep, tl}) => {
   );
 };
 
+// Word-by-word captions: short phrases, the spoken word lights up.
+const Karaoke: React.FC<{words: {w: string; s: number; e: number}[]; speaker?: string}> = ({words, speaker}) => {
+  const f = useCurrentFrame();
+  const {width, height, fps} = useVideoConfig();
+  const vertical = height > width;
+  const t = (f - 8) / fps;
+  if (!words.length || t < -0.1) return null;
+  // phrase chunks: break at punctuation or every 5 words
+  const chunks: number[][] = [];
+  let cur: number[] = [];
+  words.forEach((w, i) => {
+    cur.push(i);
+    if (/[.,!?;:…—]$/.test(w.w) || cur.length >= (vertical ? 3 : 5)) {
+      chunks.push(cur);
+      cur = [];
+    }
+  });
+  if (cur.length) chunks.push(cur);
+  let ci = chunks.findIndex((c) => t < words[c[c.length - 1]].e + 0.15);
+  if (ci < 0) ci = chunks.length - 1;
+  const chunk = chunks[ci];
+  const startF = 8 + words[chunk[0]].s * fps;
+  const pop = spring({frame: f - startF, fps, config: {damping: 14, stiffness: 220}});
+  return (
+    <div style={{position: 'absolute', left: 0, right: 0, bottom: vertical ? 560 : 70, display: 'flex', flexDirection: 'column', alignItems: 'center', fontFamily: 'Mont, sans-serif'}}>
+      {speaker && <div style={{fontWeight: 900, fontSize: vertical ? 34 : 28, color: BN.ink, background: BN.yellow, padding: '2px 14px', borderRadius: 8, marginBottom: 8, textTransform: 'uppercase'}}>{speaker}</div>}
+      <div style={{transform: `scale(${0.85 + pop * 0.15})`, maxWidth: vertical ? 950 : 1500, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: vertical ? 22 : 18, rowGap: 4, fontWeight: 900, fontSize: vertical ? 72 : 58, lineHeight: 1.15, letterSpacing: 0.5}}>
+        {chunk.map((wi) => {
+          const w = words[wi];
+          const on = t >= w.s - 0.03 && t <= w.e + 0.08;
+          const said = t > w.e;
+          return (
+            <span key={wi} style={{color: on ? BN.yellow : said ? '#ffffff' : 'rgba(255,255,255,0.92)', WebkitTextStroke: `${vertical ? 12 : 10}px ${BN.ink}`, paintOrder: 'stroke fill', display: 'inline-block', marginLeft: '0.17em', marginRight: '0.17em', transform: on ? 'scale(1.12) translateY(-3px)' : 'none'}}>
+              {w.w.replace(/^["“]|["”]$/g, '')}
+            </span>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
 const Bug: React.FC = () => {
   const {width, height} = useVideoConfig();
   if (height > width) return null;
@@ -289,10 +356,11 @@ export const EpisodeVideo: React.FC<EpisodeProps> = ({episode, timing}) => {
           )}
         </Sequence>
       ))}
+      <AbsoluteFill style={{pointerEvents: 'none', background: 'radial-gradient(ellipse at center, rgba(0,0,0,0) 58%, rgba(10,8,20,0.38) 100%)'}} />
       {episode.captions !== false &&
         tl.lines.map((l, i) => (
           <Sequence key={`c${i}`} from={l.start} durationInFrames={l.dur}>
-            <Caption text={l.voice === 'narrator' ? l.text : `“${l.text}”`} />
+            <Karaoke words={timing?.lines?.[String(episode.lines[i].n)]?.words ?? estWords(l.text)} speaker={l.voice === 'narrator' ? undefined : episode.cast[l.voice]?.name ?? l.voice} />
           </Sequence>
         ))}
       <HUD ep={episode} tl={tl} />

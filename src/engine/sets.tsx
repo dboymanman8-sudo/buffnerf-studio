@@ -71,10 +71,16 @@ const Room: React.FC<{floorA: string; floorB: string; wall: string; side: string
 };
 
 const Box: React.FC<{p: [number, number, number]; s: [number, number, number]; c: string; r?: number}> = ({p, s, c, r = 0}) => (
-  <mesh position={p} rotation={[0, r, 0]}>
-    <boxGeometry args={s} />
-    <L c={c} />
-  </mesh>
+  <group position={p} rotation={[0, r, 0]}>
+    <mesh castShadow receiveShadow>
+      <boxGeometry args={s} />
+      <L c={c} />
+    </mesh>
+    <mesh>
+      <boxGeometry args={[s[0] + 0.04, s[1] + 0.04, s[2] + 0.04]} />
+      <meshBasicMaterial color="#16121a" side={THREE.BackSide} />
+    </mesh>
+  </group>
 );
 const Window: React.FC<{z: number; x?: number}> = ({z}) => (
   <group position={[-7.97, 2.4, z]} rotation={[0, Math.PI / 2, 0]}>

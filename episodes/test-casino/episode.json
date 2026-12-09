@@ -1,54 +1,359 @@
 {
-  "id": "test-casino",
-  "series": "brain",
-  "title": "What If You Had 500 IQ in a Casino?",
-  "format": "long",
-  "captions": true,
-  "topicId": "brain-01",
-  "spine": [
-    {"key": "CHIPS", "label": "CHIPS", "unit": "$", "side": "left", "start": 100},
-    {"key": "SUS", "label": "SUSPICION", "unit": "%", "side": "right", "start": 0, "warnAbove": 70}
-  ],
-  "cast": {
-    "you": {"look": {"shirt": "#FFD23F"}},
-    "vince": {"name": "Vince", "look": {"shirt": "#2b2f45", "glasses": true, "pants": "#1b1b24"}, "voice": "vince"},
-    "dealer": {"name": "Dealer", "look": {"shirt": "#ffffff", "apron": "#1f8a4c"}}
+ "id": "test-casino",
+ "series": "brain",
+ "title": "What If You Had 500 IQ in a Casino?",
+ "format": "long",
+ "captions": true,
+ "topicId": "brain-01",
+ "spine": [
+  {
+   "key": "CHIPS",
+   "label": "CHIPS",
+   "unit": "$",
+   "side": "left",
+   "start": 100
   },
-  "voices": {"narrator": "JBFqnCBsd6RMkjVDRZzb", "vince": "JBFqnCBsd6RMkjVDRZzb"},
-  "lines": [
-    {"n": 1, "voice": "narrator", "text": "You wake up with an IQ of five hundred.",
-     "shots": [{"kind": "title", "lines": ["WHAT IF YOU HAD", "500 IQ IN A CASINO?"], "stamp": "HOUSE ALWAYS WINS?"}]},
-    {"n": 2, "voice": "narrator", "text": "So naturally, you walk into a casino with one hundred dollars.",
-     "shots": [{"kind": "scene", "set": "casino", "cam": "wide", "location": "CASINO FLOOR · 11:48 PM",
-       "cast": [{"id": "you", "mark": "door", "walkTo": "player", "mood": "smug"}, {"id": "dealer", "mark": "dealer", "face": "camera", "mood": "neutral"}],
-       "words": [{"at": {"cue": "hundred"}, "text": "$100.", "color": "mint", "x": 30, "y": 62}]}],
-     "cues": {"hundred": {"word": "hundred"}}},
-    {"n": 3, "voice": "narrator", "text": "Every card that leaves the deck, you remember. Every odd, you calculate before the dealer blinks.",
-     "shots": [
-       {"kind": "scene", "set": "casino", "cam": "close", "subject": "you", "cast": [{"id": "you", "mark": "player", "face": "camera", "mood": "smug", "gaze": [0.4, -0.3]}],
-        "words": [{"at": {"cue": "remember"}, "text": "52 CARDS.", "color": "yellow"}]},
-       {"kind": "number", "at": {"cue": "odd"}, "label": "YOUR ODDS", "from": 49, "to": 61, "unit": "%", "sub": "BLACKJACK, COUNTING CARDS", "bg": "#4a2350"}
+  {
+   "key": "SUS",
+   "label": "SUSPICION",
+   "unit": "%",
+   "side": "right",
+   "start": 0,
+   "warnAbove": 70
+  }
+ ],
+ "cast": {
+  "you": {
+   "look": {
+    "shirt": "#FFD23F"
+   }
+  },
+  "vince": {
+   "name": "Vince",
+   "look": {
+    "shirt": "#2b2f45",
+    "vest": "#1b1b24",
+    "tie": "#c0392b",
+    "skin": "#a86b3c",
+    "hair": "buzz",
+    "hairColor": "#1c1512",
+    "beard": true,
+    "glasses": true,
+    "pants": "#1b1b24"
+   },
+   "voice": "vince"
+  },
+  "dealer": {
+   "name": "Dealer",
+   "look": {
+    "shirt": "#ffffff",
+    "vest": "#1f8a4c",
+    "skin": "#f6d7bf",
+    "hair": "ponytail",
+    "hairColor": "#a0662f"
+   }
+  }
+ },
+ "voices": {
+  "narrator": "rPMkKgdwgIwqv4fXgR6N",
+  "vince": "IRHApOXLvnW57QJPQH2P"
+ },
+ "lines": [
+  {
+   "n": 1,
+   "voice": "narrator",
+   "text": "You wake up with an IQ of five hundred.",
+   "shots": [
+    {
+     "kind": "title",
+     "lines": [
+      "WHAT IF YOU HAD",
+      "500 IQ IN A CASINO?"
      ],
-     "cues": {"remember": {"word": "remember"}, "odd": {"word": "odd"}}},
-    {"n": 4, "voice": "narrator", "text": "Win. Win. Win. Your hundred dollars becomes twelve thousand.",
-     "spine": {"CHIPS": {"value": 12000, "at": {"cue": "twelve"}}, "SUS": {"value": 35, "at": {"cue": "twelve"}}},
-     "shots": [{"kind": "scene", "set": "casino", "cam": "ots", "subject": "dealer", "over": "you",
-       "cast": [{"id": "you", "mark": "player", "face": "dealer", "pose": "holdUp"}, {"id": "dealer", "mark": "dealer", "face": "you", "mood": "worried"}],
-       "words": [{"at": {"cue": "win"}, "text": "WIN.", "color": "mint", "x": 25, "y": 25}, {"at": {"cue": "win", "offset": 12}, "text": "WIN.", "color": "mint", "x": 45, "y": 35}, {"at": {"cue": "twelve"}, "text": "$12,000!", "color": "yellow", "x": 70, "y": 60}]}],
-     "cues": {"win": {"word": "win"}, "twelve": {"word": "twelve"}}},
-    {"n": 5, "voice": "narrator", "text": "Which is when Vince notices you.",
-     "shots": [{"kind": "scene", "set": "casino", "cam": "medium", "subject": "vince",
-       "cast": [{"id": "vince", "mark": "center", "face": "camera", "mood": "angry", "pose": "stand"}],
-       "intro": {"name": "VINCE", "role": "PIT BOSS", "trait": "HAS NEVER LOST A BET", "stat": "SUNGLASSES INDOORS", "score": 10}}]},
-    {"n": 6, "voice": "narrator", "text": "Chapter two. The rule.",
-     "shots": [{"kind": "chapter", "n": 2, "title": "THE RULE"}]},
-    {"n": 7, "voice": "vince", "text": "One more win, kid, and you never come back here. Ever.",
-     "spine": {"SUS": {"value": 90, "at": {"cue": "ever"}}},
-     "shots": [{"kind": "scene", "set": "casino", "cam": "close", "subject": "vince",
-       "cast": [{"id": "vince", "mark": "player2", "face": "you", "mood": "angry"}, {"id": "you", "mark": "player", "face": "vince", "mood": "worried"}],
-       "crowd": {"mood": "shocked", "lookAt": "you"}}],
-     "cues": {"ever": {"word": "ever"}}},
-    {"n": 8, "voice": "narrator", "text": "So. Do you cash out now, or play one more hand for a million?",
-     "shots": [{"kind": "choice", "a": ["CASH OUT", "$12,000 and walk away"], "b": ["ONE MORE HAND", "$1,000,000 or banned for life"], "poll": true}]}
-  ]
+     "stamp": "HOUSE ALWAYS WINS?"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "voice": "narrator",
+   "text": "So naturally, you walk into a casino with one hundred dollars.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "casino",
+     "cam": "wide",
+     "location": "CASINO FLOOR \u00b7 11:48 PM",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "door",
+       "walkTo": "player",
+       "mood": "smug"
+      },
+      {
+       "id": "dealer",
+       "mark": "dealer",
+       "face": "camera",
+       "mood": "neutral"
+      }
+     ],
+     "words": [
+      {
+       "at": {
+        "cue": "hundred"
+       },
+       "text": "$100.",
+       "color": "mint",
+       "x": 30,
+       "y": 62
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "hundred": {
+     "word": "hundred"
+    }
+   }
+  },
+  {
+   "n": 3,
+   "voice": "narrator",
+   "text": "Every card that leaves the deck, you remember. Every odd, you calculate before the dealer blinks.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "casino",
+     "cam": "close",
+     "subject": "you",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "player",
+       "face": "camera",
+       "mood": "smug",
+       "gaze": [
+        0.4,
+        -0.3
+       ]
+      }
+     ],
+     "words": [
+      {
+       "at": {
+        "cue": "remember"
+       },
+       "text": "52 CARDS.",
+       "color": "yellow"
+      }
+     ]
+    },
+    {
+     "kind": "number",
+     "at": {
+      "cue": "odd"
+     },
+     "label": "YOUR ODDS",
+     "from": 49,
+     "to": 61,
+     "unit": "%",
+     "sub": "BLACKJACK, COUNTING CARDS",
+     "bg": "#4a2350"
+    }
+   ],
+   "cues": {
+    "remember": {
+     "word": "remember"
+    },
+    "odd": {
+     "word": "odd"
+    }
+   }
+  },
+  {
+   "n": 4,
+   "voice": "narrator",
+   "text": "Win. Win. Win. Your hundred dollars becomes twelve thousand.",
+   "spine": {
+    "CHIPS": {
+     "value": 12000,
+     "at": {
+      "cue": "twelve"
+     }
+    },
+    "SUS": {
+     "value": 35,
+     "at": {
+      "cue": "twelve"
+     }
+    }
+   },
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "casino",
+     "cam": "ots",
+     "subject": "dealer",
+     "over": "you",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "player",
+       "face": "dealer",
+       "pose": "holdUp"
+      },
+      {
+       "id": "dealer",
+       "mark": "dealer",
+       "face": "you",
+       "mood": "worried"
+      }
+     ],
+     "words": [
+      {
+       "at": {
+        "cue": "win"
+       },
+       "text": "WIN.",
+       "color": "mint",
+       "x": 25,
+       "y": 25
+      },
+      {
+       "at": {
+        "cue": "win",
+        "offset": 12
+       },
+       "text": "WIN.",
+       "color": "mint",
+       "x": 45,
+       "y": 35
+      },
+      {
+       "at": {
+        "cue": "twelve"
+       },
+       "text": "$12,000!",
+       "color": "yellow",
+       "x": 70,
+       "y": 60
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "win": {
+     "word": "win"
+    },
+    "twelve": {
+     "word": "twelve"
+    }
+   }
+  },
+  {
+   "n": 5,
+   "voice": "narrator",
+   "text": "Which is when Vince notices you.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "casino",
+     "cam": "medium",
+     "subject": "vince",
+     "cast": [
+      {
+       "id": "vince",
+       "mark": "center",
+       "face": "camera",
+       "mood": "angry",
+       "pose": "stand"
+      }
+     ],
+     "intro": {
+      "name": "VINCE",
+      "role": "PIT BOSS",
+      "trait": "HAS NEVER LOST A BET",
+      "stat": "SUNGLASSES INDOORS",
+      "score": 10
+     }
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "voice": "narrator",
+   "text": "Chapter two. The rule.",
+   "shots": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "THE RULE"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "voice": "vince",
+   "text": "One more win, kid, and you never come back here. Ever.",
+   "spine": {
+    "SUS": {
+     "value": 90,
+     "at": {
+      "cue": "ever"
+     }
+    }
+   },
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "casino",
+     "cam": "close",
+     "subject": "vince",
+     "cast": [
+      {
+       "id": "vince",
+       "mark": "player2",
+       "face": "you",
+       "mood": "angry"
+      },
+      {
+       "id": "you",
+       "mark": "player",
+       "face": "vince",
+       "mood": "worried"
+      }
+     ],
+     "crowd": {
+      "mood": "shocked",
+      "lookAt": "you"
+     }
+    }
+   ],
+   "cues": {
+    "ever": {
+     "word": "ever"
+    }
+   }
+  },
+  {
+   "n": 8,
+   "voice": "narrator",
+   "text": "So. Do you cash out now, or play one more hand for a million?",
+   "shots": [
+    {
+     "kind": "choice",
+     "a": [
+      "CASH OUT",
+      "$12,000 and walk away"
+     ],
+     "b": [
+      "ONE MORE HAND",
+      "$1,000,000 or banned for life"
+     ],
+     "poll": true
+    }
+   ]
+  }
+ ]
 }
