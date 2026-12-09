@@ -96,16 +96,19 @@ export const TitleCard: React.FC<{lines: [string, string]; stamp: string}> = ({l
   const a = usePop(4, 13);
   const b = usePop(14, 13);
   const s = usePop(40, 8);
+  const {width, height} = useVideoConfig();
+  const vert = height > width;
+  const fs = vert ? 104 : 118;
   return (
-    <AbsoluteFill style={{background: '#1d2a5c', alignItems: 'center', justifyContent: 'center', fontFamily: font}}>
-      <div style={{fontWeight: 900, fontSize: 118, color: '#47e1d0', transform: `scale(${a})`, ...stroke(6)}}>{lines[0]}</div>
-      <div style={{fontWeight: 900, fontSize: 118, color: '#ffd23f', marginTop: 8, transform: `scale(${b})`, ...stroke(6)}}>{lines[1]}</div>
-      <div style={{position: 'absolute', right: 300, bottom: 250, transform: `scale(${s * 1.0}) rotate(-8deg)`, opacity: Math.min(1, s * 2), border: '6px solid #ff4b6e', color: '#ff4b6e', fontWeight: 900, fontSize: 52, padding: '6px 22px', borderRadius: 8, background: 'rgba(0,0,0,0.25)'}}>{stamp}</div>
+    <AbsoluteFill style={{background: '#1d2a5c', alignItems: 'center', justifyContent: 'center', fontFamily: font, textAlign: 'center', padding: vert ? '0 50px' : 0}}>
+      <div style={{fontWeight: 900, fontSize: fs, lineHeight: 1.02, color: '#47e1d0', transform: `scale(${a})`, ...stroke(6)}}>{lines[0]}</div>
+      <div style={{fontWeight: 900, fontSize: fs, lineHeight: 1.02, color: '#ffd23f', marginTop: 8, transform: `scale(${b})`, ...stroke(6)}}>{lines[1]}</div>
+      <div style={{position: 'absolute', right: vert ? 150 : 300, bottom: vert ? 520 : 250, transform: `scale(${s * 1.0}) rotate(-8deg)`, opacity: Math.min(1, s * 2), border: '6px solid #ff4b6e', color: '#ff4b6e', fontWeight: 900, fontSize: 52, padding: '6px 22px', borderRadius: 8, background: 'rgba(0,0,0,0.25)'}}>{stamp}</div>
     </AbsoluteFill>
   );
 };
 
-export const NumberCard: React.FC<{label: string; from: number; to: number; unit: string; sub: string; bg: string}> = ({label, from, to, unit, sub, bg}) => {
+export const NumberCard: React.FC<{label: string; from: number; to: number; unit: string; sub: string; bg: string; source?: string}> = ({label, from, to, unit, sub, bg, source}) => {
   const frame = useCurrentFrame();
   const box = usePop(2, 14);
   const v = interpolate(frame, [20, 50], [from, to], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: (t) => 1 - Math.pow(1 - t, 3)});
@@ -119,6 +122,7 @@ export const NumberCard: React.FC<{label: string; from: number; to: number; unit
         </div>
         <div style={{fontWeight: 800, fontSize: 36, color: '#f4c542', marginTop: 10, letterSpacing: 4}}>{sub}</div>
       </div>
+      {source && <div style={{marginTop: 28, fontWeight: 700, fontSize: 28, color: 'rgba(255,255,255,0.75)'}}>SOURCE: {source}</div>}
     </AbsoluteFill>
   );
 };

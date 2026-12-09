@@ -190,9 +190,12 @@ const StampCard: React.FC<{text: string; sub?: string; bg?: string}> = ({text, s
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const p = spring({frame: f - 6, fps, config: {damping: 8, stiffness: 220}});
+  const {width, height} = useVideoConfig();
+  const dark = !bg || ['#1b1f3b', '#1d2a5c', '#141414'].includes(bg.toLowerCase());
+  const ink = dark ? BN.coral : '#ffffff'; // coral on a bright card disappears, so bright cards get white
   return (
     <AbsoluteFill style={{background: bg ?? BN.navy, alignItems: 'center', justifyContent: 'center', fontFamily: 'Mont, sans-serif'}}>
-      <div style={{transform: `scale(${2 - p}) rotate(-6deg)`, opacity: p, border: `10px solid ${BN.coral}`, color: BN.coral, fontWeight: 900, fontSize: 120, padding: '10px 40px', borderRadius: 18, textAlign: 'center', maxWidth: '85%'}}>{text}</div>
+      <div style={{transform: `scale(${2 - p}) rotate(-6deg)`, opacity: p, border: `10px solid ${ink}`, color: ink, ...(dark ? {} : {WebkitTextStroke: `6px ${BN.ink}`, paintOrder: 'stroke fill'}), fontWeight: 900, fontSize: height > width ? 104 : 120, padding: '10px 40px', borderRadius: 18, textAlign: 'center', maxWidth: '85%'}}>{text}</div>
       {sub && <div style={{marginTop: 40, fontWeight: 800, fontSize: 44, color: '#fff', textAlign: 'center', padding: '0 60px'}}>{sub}</div>}
     </AbsoluteFill>
   );
@@ -229,13 +232,13 @@ const Card: React.FC<{shot: CardShot; ep: Episode}> = ({shot, ep}) => {
     case 'title':
       return <TitleCard lines={shot.lines} stamp={shot.stamp ?? ''} />;
     case 'number':
-      return <NumberCard label={shot.label} from={shot.from} to={shot.to} unit={shot.unit ?? ''} sub={shot.sub} bg={shot.bg ?? '#1f4d3a'} />;
+      return <NumberCard label={shot.label} from={shot.from} to={shot.to} unit={shot.unit ?? ''} sub={shot.sub} bg={shot.bg ?? '#1f4d3a'} source={shot.source} />;
     case 'stamp':
       return <StampCard text={shot.text} sub={shot.sub} bg={shot.bg} />;
     case 'chapter':
       return <ChapterCard n={shot.n} title={shot.title} series={ep.series} />;
     case 'series':
-      return <SeriesCard k={ep.series} title={ep.title.toUpperCase()} ep={ep.id.toUpperCase()} />;
+      return <SeriesCard k={ep.series} title={ep.title.toUpperCase()} ep={`EPISODE ${Number((ep.id.match(/^ep(\d+)/i) ?? [0, 1])[1])}`} />;
     case 'choice':
       return <ChoiceCard2 a={shot.a} b={shot.b} poll={shot.poll} series={ep.series} />;
   }

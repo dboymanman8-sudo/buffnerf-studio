@@ -35,7 +35,20 @@ end = {'n': len(lines) + 1, 'voice': 'narrator', 'text': 'Want to see how it end
        'shots': [{'kind': 'stamp', 'text': 'FULL EPISODE ↓', 'sub': 'TAP THE LINK BELOW', 'bg': '#1B1F3B'}]}
 lines.append(end)
 
-short = {**ep, 'id': os.path.basename(dst), 'format': 'short', 'lines': lines, 'teaserOf': ep['id']}
+# carry the HUD meters over: start each meter where the long episode had it when the teaser begins
+spine = json.loads(json.dumps(ep['spine']))
+for l in ep['lines']:
+    if l['n'] >= a: break
+    for k, v in (l.get('spine') or {}).items():
+        for sd in spine:
+            if sd['key'] == k: sd['start'] = v['value'] if isinstance(v, dict) else v
+# keep an already-voiced end line so re-runs don't pay for it again
+old_t = os.path.join(dst, 'timing.json')
+if os.path.exists(old_t):
+    prev = json.load(open(old_t))['lines'].get(str(end['n']))
+    if prev and os.path.exists(prev['file']) and prev.get('sig') == hashlib.sha1(f"{ep['voices']['narrator']}|{end['text']}".encode()).hexdigest()[:12]:
+        tlines[str(end['n'])] = prev
+short = {**ep, 'id': os.path.basename(dst), 'format': 'short', 'lines': lines, 'teaserOf': ep['id'], 'spine': spine}
 json.dump(short, open(os.path.join(dst, 'episode.json'), 'w'), indent=1)
 json.dump({'lines': tlines}, open(os.path.join(dst, 'timing.json'), 'w'), indent=1)
 print(f'{dst}: {len(lines)} lines ({len(picked)} reused + 1 new)')

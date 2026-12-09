@@ -23,14 +23,14 @@
    "key": "LEVEL",
    "label": "LEVEL",
    "side": "left",
-   "start": 1
+   "start": 3
   },
   {
    "key": "HP",
    "label": "HEALTH",
    "unit": "%",
    "side": "right",
-   "start": 100,
+   "start": 80,
    "warnBelow": 45
   }
  ],
@@ -254,14 +254,14 @@
     }
    ],
    "cues": {
-    "vending": {
-     "word": "vending"
+    "showers": {
+     "word": "showers"
     },
     "race": {
      "word": "race"
     },
-    "showers": {
-     "word": "showers"
+    "vending": {
+     "word": "vending"
     }
    },
    "spine": {
@@ -287,7 +287,32 @@
     {
      "kind": "scene",
      "set": "cell",
-     "cam": "ots",
+     "cam": {
+      "from": {
+       "pos": [
+        1.7,
+        1.6,
+        3.4
+       ],
+       "target": [
+        1.7,
+        1.15,
+        -1.0
+       ]
+      },
+      "to": {
+       "pos": [
+        1.7,
+        1.6,
+        2.9
+       ],
+       "target": [
+        1.7,
+        1.15,
+        -1.0
+       ]
+      }
+     },
      "cast": [
       {
        "id": "you",
@@ -302,8 +327,6 @@
        "mood": "neutral"
       }
      ],
-     "subject": "reyes",
-     "over": "you",
      "location": "CELL BLOCK C \u00b7 DAY 9"
     }
    ],
@@ -447,13 +470,13 @@
     }
    ],
    "cues": {
-    "ding#3": {
-     "word": "ding",
-     "nth": 2
-    },
     "ding#2": {
      "word": "ding",
      "nth": 1
+    },
+    "ding#3": {
+     "word": "ding",
+     "nth": 2
     },
     "ding#1": {
      "word": "ding",
@@ -553,7 +576,7 @@
       {
        "id": "you",
        "mark": "hall",
-       "face": "reyes",
+       "face": "camera",
        "mood": "worried",
        "pose": "shrug"
       }

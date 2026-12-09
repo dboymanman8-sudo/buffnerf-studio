@@ -119,11 +119,11 @@ chapter(2, 'The rules')
 L(N, 'That night, back in your cell, you start running experiments.',
   S('cell', 'wide', [C('you', 'bunk', 'dex', 'smug'), C('dex', 'cellmate', 'you', 'neutral')], location='CELL C-14 · 10:40 PM'))
 L(N, 'Test one. You challenge Dex to an arm wrestle, and you let him win. On purpose.',
-  S('cell', 'medium', [C('you', 'bunk', 'dex', 'smug', 'holdUp'), C('dex', 'cellmate', 'you', 'happy', 'holdUp')], subject='you', words=[W('purpose', 'ON PURPOSE', 'pink')]))
+  S('cell', {'from': {'pos': [-0.05, 1.6, 0.4], 'target': [-0.05, 1.05, -3.65]}, 'to': {'pos': [-0.05, 1.55, 0.0], 'target': [-0.05, 1.05, -3.65]}}, [C('you', 'bunk', 0.75, 'smug', 'holdUp'), C('dex', 'cellmate', -0.75, 'happy', 'holdUp')], words=[W('purpose', 'ON PURPOSE', 'pink')]))
 L(N, 'Nothing. No ding. Faking a loss does not count. The power knows.',
   {'kind': 'stamp', 'text': 'FAKE LOSS = 0 XP', 'bg': '#1B1F3B'})
 L(N, 'Test two. You try your absolute hardest. Dex still wins, easily.',
-  S('cell', 'close', [C('dex', 'cellmate', 'you', 'smug', 'holdUp'), C('you', 'bunk', 'dex', 'angry', 'holdUp')], subject='you'),
+  S('cell', {'from': {'pos': [-0.05, 1.6, 0.4], 'target': [-0.05, 1.05, -3.65]}, 'to': {'pos': [-0.05, 1.55, 0.0], 'target': [-0.05, 1.05, -3.65]}}, [C('dex', 'cellmate', -0.75, 'smug', 'holdUp'), C('you', 'bunk', 0.75, 'angry', 'holdUp')]),
   spine={'HP': {'value': 80, 'at': cue('easily')}})
 L('dex', 'Four hundred push-ups a night, baby. Every single night.',
   S('cell', 'medium', [C('dex', 'cellmate', 'camera', 'happy', 'flex')], subject='dex'))
@@ -131,7 +131,7 @@ L(N, 'Ding. Level three.',
   S('cell', 'close', [C('you', 'bunk', 'camera', 'happy')], subject='you', words=[W('three', 'LVL 3', 'mint', size=1.4)]),
   spine={'LEVEL': {'value': 3, 'at': cue('ding')}})
 L(N, 'Test three. Does it even have to be a fight? You play cards with Dex, and you lose every single hand.',
-  S('cell', 'medium', [C('you', 'bunk', 'dex', 'sad', 'sit'), C('dex', 'cellmate', 'you', 'happy', 'holdUp')], subject='you'))
+  S('cell', {'from': {'pos': [-0.05, 1.6, 0.4], 'target': [-0.05, 1.05, -3.65]}, 'to': {'pos': [-0.05, 1.55, 0.0], 'target': [-0.05, 1.05, -3.65]}}, [C('you', 'bunk', 0.75, 'sad', 'sit'), C('dex', 'cellmate', -0.75, 'happy', 'holdUp')]))
 L(N, 'Ding. But it is a tiny ding. The bigger the loss, the bigger the level.',
   {'kind': 'stamp', 'text': 'BIGGER LOSS = BIGGER LEVEL', 'bg': '#3DDC84'})
 L(N, 'So that is the rule. You have to really try. And you still have to lose.',
@@ -154,7 +154,7 @@ L(N, 'You lose a push-up contest to Dex. You lose a race to the showers. You los
   S('cell', 'wide', [C('you', 'hall_l', None, 'angry', walkTo='hall_r')], at=cue('race')),
   spine={'LEVEL': {'value': 8, 'at': cue('vending')}, 'HP': {'value': 64, 'at': cue('showers')}})
 L(N, 'You lose a staring contest to Officer Reyes. She has not blinked since twenty nineteen.',
-  S('cell', 'ots', [C('you', 'hall', 'reyes', 'shocked'), C('reyes', 'guard', 'you', 'neutral')], subject='reyes', over='you', location='CELL BLOCK C · DAY 9'),
+  S('cell', {'from': {'pos': [1.7, 1.6, 3.4], 'target': [1.7, 1.15, -1.0]}, 'to': {'pos': [1.7, 1.6, 2.9], 'target': [1.7, 1.15, -1.0]}}, [C('you', 'hall', 'reyes', 'shocked'), C('reyes', 'guard', 'you', 'neutral')], location='CELL BLOCK C · DAY 9'),
   spine={'LEVEL': {'value': 9, 'at': cue('reyes')}})
 L(N, 'You lose at chess, forty times in a row, to a man named Slick.',
   S('mess', 'medium', [C('slick', 'across', 'you', 'smug', 'point'), C('you', 'seat', 'slick', 'worried', 'sit')], subject='slick', location='MESS HALL · DAY 14',
@@ -171,7 +171,7 @@ L(N, 'Your level keeps going up. Your health keeps going down. You are covered i
 L('reyes', 'Let me guess. You fell down the stairs again.',
   S('cell', 'medium', [C('reyes', 'guard', 'you', 'neutral', 'point'), C('you', 'hall', 'reyes', 'worried')], subject='reyes'))
 L(N, 'Eleven times this week, officer. They are very dangerous stairs.',
-  S('cell', 'close', [C('you', 'hall', 'reyes', 'worried', 'shrug')], subject='you'))
+  S('cell', 'close', [C('you', 'hall', 'camera', 'worried', 'shrug')], subject='you'))
 L('reyes', 'We are on the ground floor.',
   S('cell', 'close', [C('reyes', 'guard', 'camera', 'neutral')], subject='reyes'))
 

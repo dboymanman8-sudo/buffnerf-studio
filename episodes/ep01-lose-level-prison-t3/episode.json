@@ -23,14 +23,14 @@
    "key": "LEVEL",
    "label": "LEVEL",
    "side": "left",
-   "start": 1
+   "start": 34
   },
   {
    "key": "HP",
    "label": "HEALTH",
    "unit": "%",
    "side": "right",
-   "start": 100,
+   "start": 90,
    "warnBelow": 45
   }
  ],

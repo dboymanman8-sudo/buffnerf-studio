@@ -628,7 +628,7 @@ export const SETS: Record<string, SetDef> = {
     marks: {
       bunk: {pos: [-0.7, -3.6], face: 0},
       cellmate: {pos: [0.6, -3.7], face: -0.6},
-      bars: {pos: [0, -2.9], face: 0},
+      bars: {pos: [0.11, -2.9], face: 0},
       hall: {pos: [0, -1.4], face: Math.PI},
       hall_l: {pos: [-2.6, -1.4], face: Math.PI / 2},
       hall_r: {pos: [2.6, -1.4], face: -Math.PI / 2},
