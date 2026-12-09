@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import {drawMark} from '../brand/mark';
 
 export type Mood = 'neutral' | 'happy' | 'smug' | 'worried' | 'sad' | 'angry' | 'shocked' | 'crying';
-export type Pose = 'stand' | 'walk' | 'holdUp' | 'armsUp' | 'shrug' | 'sit' | 'point';
+export type Pose = 'stand' | 'walk' | 'holdUp' | 'armsUp' | 'shrug' | 'sit' | 'point' | 'punch' | 'guard' | 'flex' | 'down';
 export type Hair = 'short' | 'buzz' | 'long' | 'ponytail' | 'bun' | 'buns' | 'curly' | 'afro' | 'bald' | 'spiky' | 'side';
 
 export type Look = {
@@ -357,6 +357,27 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
     rA = {rx: prop ? -1.1 : -0.6, rz: 0.1};
     sway *= 0.5;
   }
+  let lean = 0;
+  if (pose === 'guard') {
+    lA = {rx: -1.15, rz: -0.55};
+    rA = {rx: -1.15, rz: 0.55};
+    lL = {hip: 0.25, knee: 0.3};
+    rL = {hip: -0.2, knee: 0.15};
+    bob = Math.abs(Math.sin(t * 5)) * 0.03;
+  }
+  if (pose === 'punch') {
+    const jab = Math.max(0, Math.sin(t * 7));
+    rA = {rx: -1.0 - jab * 0.6, rz: 0.05};
+    lA = {rx: -1.15, rz: -0.55};
+    lL = {hip: 0.3, knee: 0.3};
+    rL = {hip: -0.25, knee: 0.1};
+    lean = 0.12 * jab;
+  }
+  if (pose === 'flex') {
+    lA = {rx: -0.35, rz: -2.15};
+    rA = {rx: -0.35, rz: 2.15};
+    bob = Math.abs(Math.sin(t * 3)) * 0.02;
+  }
   // talking: a small nod on each syllable
   const nod = talk * 0.06;
   if (talk > 0.05 && pose === 'stand') rA = {rx: -0.35 - talk * 0.3, rz: 0.25};
@@ -365,6 +386,7 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
 
   return (
     <group position={position} rotation={[0, rotY, 0]} scale={scale}>
+      <group position={pose === 'down' ? [0, 0.26, 0.15] : [0, 0, 0]} rotation={pose === 'down' ? [-1.5, 0, 0.1] : [lean, 0, 0]}>
       <group position={[0, bodyY + bob, 0]} rotation={[0, 0, sway * 0.3]}>
         <Leg side={-1} hip={lL.hip} knee={lL.knee} color={pants} shoe={look.shoes} />
         <Leg side={1} hip={rL.hip} knee={rL.knee} color={pants} shoe={look.shoes} />
@@ -462,6 +484,7 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
             </>
           )}
         </group>
+      </group>
       </group>
     </group>
   );

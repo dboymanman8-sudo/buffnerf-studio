@@ -54,6 +54,12 @@ export const SeriesIcon: React.FC<{k: SeriesKey; size: number}> = ({k, size}) =>
           <path d="M50 58 C42 52 40 47 44 44 C47 42 50 44 50 46 C50 44 53 42 56 44 C60 47 58 52 50 58 Z" fill={SERIES.social.color} />
         </g>
       )}
+      {k === 'power' && (
+        <g strokeLinejoin="round">
+          <path d="M56 14 L28 56 H48 L42 86 L72 40 H52 Z" fill="#fff" stroke={BN.ink} strokeWidth={5} />
+          <path d="M70 70 L84 84 M84 70 L70 84" stroke={BN.coral} strokeWidth={6} strokeLinecap="round" />
+        </g>
+      )}
       {k === 'era' && (
         <g strokeLinejoin="round">
           <path d="M30 18 H70 M30 82 H70" stroke={BN.ink} strokeWidth={7} strokeLinecap="round" />
@@ -211,6 +217,7 @@ const THUMBS: Record<SeriesKey, {big: string; small: string; chip: string; mood:
   brain: {big: '500 IQ', small: 'IN A CASINO', chip: 'IQ 500 ▲', mood: 'smug', pose: 'point', prop: null},
   social: {big: 'EVERYONE’S', small: 'RATING', chip: '3/10', mood: 'shocked', pose: 'armsUp', prop: null},
   era: {big: 'PHONE', small: 'IN 1985', chip: 'BATTERY 12%', mood: 'worried', pose: 'holdUp', prop: 'phone'},
+  power: {big: 'LOSE = LEVEL UP', small: 'IN PRISON', chip: 'LVL 99 ▲', mood: 'smug', pose: 'flex', prop: null},
 };
 export const SeriesThumb: React.FC<{k: SeriesKey}> = ({k}) => {
   if (!useFonts()) return null;

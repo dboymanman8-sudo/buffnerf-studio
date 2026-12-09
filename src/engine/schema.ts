@@ -72,7 +72,7 @@ export type Line = {
   music?: string; // switch music bed at this line
 };
 
-export type CastDef = {name?: string; look: Look; voice?: string};
+export type CastDef = {name?: string; look: Look; voice?: string; scale?: number};
 
 export type Episode = {
   id: string;

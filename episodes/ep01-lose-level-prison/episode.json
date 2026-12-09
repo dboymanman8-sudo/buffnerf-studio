@@ -1,0 +1,3056 @@
+{
+ "id": "ep01-lose-level-prison",
+ "series": "power",
+ "title": "What If You Leveled Up Every Time You LOST a Fight... in PRISON?",
+ "format": "long",
+ "captions": true,
+ "sources": [
+  {
+   "claim": "Hypercorrection effect: high-confidence errors are more likely to be corrected",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/27648988/"
+  },
+  {
+   "claim": "Huesler & Metcalfe (2012): ~20% learning gain from leveraging hypercorrection; students believed they learned more in the control condition",
+   "url": "https://hum.su.se/cmlink/portaler-nod/arkiv-nyheter-mm-nod/arkiv-ceul/aktuell-h%C3%B6gskolepedagogisk-forskning-arkiv/when-getting-it-wrong-actually-helps-1.615176"
+  },
+  {
+   "claim": "Derring effect: deliberately committing and correcting errors enhances learning",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9902256"
+  }
+ ],
+ "spine": [
+  {
+   "key": "LEVEL",
+   "label": "LEVEL",
+   "side": "left",
+   "start": 1
+  },
+  {
+   "key": "HP",
+   "label": "HEALTH",
+   "unit": "%",
+   "side": "right",
+   "start": 100,
+   "warnBelow": 45
+  }
+ ],
+ "cast": {
+  "you": {
+   "look": {
+    "shirt": "#FFD23F"
+   }
+  },
+  "pip": {
+   "name": "Pip",
+   "look": {
+    "shirt": "#FF8A3D",
+    "pants": "#FF8A3D",
+    "skin": "#e8b48f",
+    "hair": "bald",
+    "hairColor": "#d9d9d9",
+    "beard": true,
+    "glasses": true
+   },
+   "voice": "pip",
+   "scale": 0.88
+  },
+  "dex": {
+   "name": "Dex",
+   "look": {
+    "shirt": "#FF8A3D",
+    "pants": "#FF8A3D",
+    "skin": "#5a3a22",
+    "hair": "curly",
+    "hairColor": "#111111"
+   },
+   "voice": "dex"
+  },
+  "slick": {
+   "name": "Slick",
+   "look": {
+    "shirt": "#FF8A3D",
+    "pants": "#FF8A3D",
+    "skin": "#f1c9a5",
+    "hair": "side",
+    "hairColor": "#a0662f"
+   },
+   "voice": "slick"
+  },
+  "tank": {
+   "name": "Tank",
+   "look": {
+    "shirt": "#FF8A3D",
+    "pants": "#FF8A3D",
+    "skin": "#6b4226",
+    "hair": "buzz",
+    "hairColor": "#1a1a1a",
+    "beard": true
+   },
+   "voice": "tank",
+   "scale": 1.28
+  },
+  "reyes": {
+   "name": "Officer Reyes",
+   "look": {
+    "shirt": "#2f4a7a",
+    "pants": "#1b1f3b",
+    "skin": "#8d5524",
+    "hair": "bun",
+    "hairColor": "#111111",
+    "cap": "#1b1f3b"
+   },
+   "voice": "reyes"
+  },
+  "hooper": {
+   "look": {
+    "shirt": "#FF8A3D",
+    "pants": "#FF8A3D",
+    "skin": "#3b2417",
+    "hair": "afro",
+    "hairColor": "#111111"
+   }
+  },
+  "hammer": {
+   "look": {
+    "shirt": "#FF8A3D",
+    "pants": "#FF8A3D",
+    "skin": "#d9a77c",
+    "hair": "buzz",
+    "hairColor": "#6b4a2b",
+    "beard": true,
+    "glasses": true
+   }
+  }
+ },
+ "voices": {
+  "narrator": "lY7NgNv4OcVdRnP16zq8",
+  "pip": "pqHfZKP75CvOlQylNhV4",
+  "dex": "rPMkKgdwgIwqv4fXgR6N",
+  "slick": "N2lVS1w4EtoT3dr4eOWO",
+  "tank": "IRHApOXLvnW57QJPQH2P",
+  "reyes": "7YaUDeaStRuoYg3FKsmU"
+ },
+ "lines": [
+  {
+   "n": 1,
+   "voice": "narrator",
+   "text": "You lose a fight. And then something really weird happens.",
+   "shots": [
+    {
+     "kind": "title",
+     "lines": [
+      "WHAT IF YOU LEVELED UP",
+      "EVERY TIME YOU LOST?"
+     ],
+     "stamp": "IN PRISON"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "voice": "narrator",
+   "text": "Your body gets stronger. Your brain gets sharper. Every single loss makes you better.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "center",
+       "face": "camera",
+       "mood": "smug",
+       "pose": "flex"
+      }
+     ],
+     "subject": "you",
+     "words": [
+      {
+       "at": {
+        "cue": "stronger"
+       },
+       "text": "STRONGER \u25b2",
+       "color": "mint"
+      },
+      {
+       "at": {
+        "cue": "sharper"
+       },
+       "text": "SHARPER \u25b2",
+       "color": "mint",
+       "y": 40
+      }
+     ],
+     "crowd": false
+    }
+   ],
+   "cues": {
+    "sharper": {
+     "word": "sharper"
+    },
+    "stronger": {
+     "word": "stronger"
+    }
+   }
+  },
+  {
+   "n": 3,
+   "voice": "narrator",
+   "text": "There's just one problem. To level up, you have to lose. For real. And you're stuck in the one place where losing really, really hurts.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard",
+     "cam": "wide",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "center",
+       "face": "camera",
+       "mood": "worried"
+      },
+      {
+       "id": "tank",
+       "mark": "court",
+       "face": "you",
+       "mood": "angry",
+       "pose": "guard"
+      }
+     ],
+     "location": "STATE PRISON \u00b7 THE YARD"
+    },
+    {
+     "kind": "scene",
+     "set": "yard",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "tank",
+       "mark": "court",
+       "face": "camera",
+       "mood": "angry",
+       "pose": "guard"
+      }
+     ],
+     "subject": "tank",
+     "at": {
+      "cue": "hurts"
+     }
+    }
+   ],
+   "cues": {
+    "hurts": {
+     "word": "hurts"
+    }
+   }
+  },
+  {
+   "n": 4,
+   "voice": "narrator",
+   "text": "This is Power Tax. Every power has a price.",
+   "shots": [
+    {
+     "kind": "series"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "voice": "narrator",
+   "text": "Chapter one. The first loss.",
+   "shots": [
+    {
+     "kind": "chapter",
+     "n": 1,
+     "title": "THE FIRST LOSS"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "voice": "narrator",
+   "text": "Day one. You're doing ninety days for something very, very dumb. Don't worry. We'll get to that.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "wide",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "door",
+       "mood": "worried",
+       "walkTo": "seat"
+      }
+     ],
+     "crowd": {
+      "lookAt": "you"
+     },
+     "location": "MESS HALL \u00b7 DAY 1 \u00b7 7:02 AM"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "voice": "narrator",
+   "text": "But first, intake. Officer Reyes hands you a jumpsuit, a toothbrush, and a pillow that feels like a bag of gravel.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "reyes",
+       "mark": "hall_r",
+       "face": "you",
+       "mood": "neutral",
+       "pose": "holdUp"
+      },
+      {
+       "id": "you",
+       "mark": "hall",
+       "face": "reyes",
+       "mood": "worried"
+      }
+     ],
+     "subject": "reyes",
+     "location": "INTAKE \u00b7 DAY 1",
+     "intro": {
+      "name": "OFFICER REYES",
+      "role": "BLOCK C GUARD",
+      "trait": "HAS NEVER SMILED",
+      "stat": "SEES EVERYTHING",
+      "score": 9
+     }
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "voice": "reyes",
+   "text": "Orange is the uniform. Yellow hoodie is not the uniform.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "reyes",
+       "mark": "hall_r",
+       "face": "camera",
+       "mood": "angry",
+       "pose": "point"
+      }
+     ],
+     "subject": "reyes"
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "voice": "narrator",
+   "text": "You keep the hoodie. Nobody can explain how. Honestly, it is the least weird thing that happens to you this month.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "hall",
+       "face": "camera",
+       "mood": "smug"
+      }
+     ],
+     "subject": "you",
+     "words": [
+      {
+       "at": {
+        "cue": "hoodie"
+       },
+       "text": "HOODIE: KEPT",
+       "color": "yellow"
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "hoodie": {
+     "word": "hoodie"
+    }
+   }
+  },
+  {
+   "n": 10,
+   "voice": "narrator",
+   "text": "Your plan is simple. Keep your head down. Eat your mystery loaf. Talk to absolutely nobody.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "seat",
+       "face": "camera",
+       "mood": "neutral",
+       "pose": "sit",
+       "gaze": [
+        0,
+        -0.4
+       ]
+      }
+     ],
+     "subject": "you",
+     "words": [
+      {
+       "at": {
+        "cue": "loaf"
+       },
+       "text": "MYSTERY LOAF",
+       "color": "orange"
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "loaf": {
+     "word": "loaf"
+    }
+   }
+  },
+  {
+   "n": 11,
+   "voice": "narrator",
+   "text": "Then somebody sits down across from you.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "seat",
+       "face": "pip",
+       "mood": "worried",
+       "pose": "sit"
+      },
+      {
+       "id": "pip",
+       "mark": "aisle",
+       "mood": "smug",
+       "walkTo": "across"
+      }
+     ],
+     "subject": "pip"
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "voice": "narrator",
+   "text": "His name is Pip. He's the oldest man in the whole block.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "pip",
+       "mark": "across",
+       "face": "camera",
+       "mood": "smug"
+      }
+     ],
+     "subject": "pip",
+     "crowd": false,
+     "intro": {
+      "name": "PIP",
+      "role": "CELL C-9",
+      "trait": "OLDEST MAN IN THE BLOCK",
+      "stat": "WEIGHS 112 LBS",
+      "score": 2
+     }
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "voice": "pip",
+   "text": "That's a real nice tray, kid. Be a shame if it became my tray.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "ots",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "seat",
+       "face": "pip",
+       "mood": "worried",
+       "pose": "sit"
+      },
+      {
+       "id": "pip",
+       "mark": "across",
+       "face": "you",
+       "mood": "smug",
+       "pose": "point"
+      }
+     ],
+     "subject": "pip",
+     "over": "you"
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "voice": "narrator",
+   "text": "He's eighty-one years old. You figure you can take him.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "seat",
+       "face": "camera",
+       "mood": "smug",
+       "pose": "sit"
+      }
+     ],
+     "subject": "you",
+     "words": [
+      {
+       "at": {
+        "cue": "eighty-one"
+       },
+       "text": "AGE 81",
+       "color": "white"
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "eighty-one": {
+     "word": "eighty-one"
+    }
+   }
+  },
+  {
+   "n": 15,
+   "voice": "narrator",
+   "text": "You cannot take him.",
+   "shots": [
+    {
+     "kind": "stamp",
+     "text": "YOU CANNOT TAKE HIM"
+    }
+   ],
+   "minSeconds": 2.2
+  },
+  {
+   "n": 16,
+   "voice": "narrator",
+   "text": "One flick to the forehead, and you're flat on the floor, staring at the ceiling, while Pip eats your breakfast.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "high",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "floor",
+       "mood": "shocked",
+       "pose": "down"
+      },
+      {
+       "id": "pip",
+       "mark": "center",
+       "face": "you",
+       "mood": "happy",
+       "pose": "stand"
+      }
+     ],
+     "subject": "you",
+     "crowd": {
+      "mood": "shocked",
+      "lookAt": "you"
+     }
+    }
+   ],
+   "cues": {
+    "flick": {
+     "word": "flick"
+    }
+   },
+   "spine": {
+    "HP": {
+     "value": 85,
+     "at": {
+      "cue": "flick"
+     }
+    }
+   },
+   "sfx": [
+    {
+     "at": {
+      "cue": "flick"
+     },
+     "tag": "bump"
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "voice": "narrator",
+   "text": "And then you hear it.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "floor",
+       "mood": "shocked",
+       "pose": "down"
+      }
+     ],
+     "subject": "you",
+     "crowd": false
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "voice": "narrator",
+   "text": "Ding.",
+   "shots": [
+    {
+     "kind": "stamp",
+     "text": "LEVEL UP!",
+     "sub": "LVL 1 \u2192 LVL 2",
+     "bg": "#3DDC84"
+    }
+   ],
+   "minSeconds": 2.2,
+   "spine": {
+    "LEVEL": 2
+   },
+   "sfx": [
+    {
+     "at": "start",
+     "tag": "tick"
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "voice": "narrator",
+   "text": "Your arms feel heavier. Your head feels clearer. Getting folded by a grandpa just made you stronger.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "center",
+       "face": "camera",
+       "mood": "shocked",
+       "pose": "flex"
+      }
+     ],
+     "subject": "you",
+     "words": [
+      {
+       "at": {
+        "cue": "stronger"
+       },
+       "text": "BUFF",
+       "color": "mint"
+      }
+     ],
+     "crowd": {
+      "mood": "shocked",
+      "lookAt": "you"
+     }
+    }
+   ],
+   "cues": {
+    "stronger": {
+     "word": "stronger"
+    }
+   }
+  },
+  {
+   "n": 20,
+   "voice": "dex",
+   "text": "Bro. You good? You just got folded by Pip. Nobody gets folded by Pip.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "dex",
+       "mark": "table2",
+       "face": "you",
+       "mood": "shocked",
+       "pose": "stand"
+      },
+      {
+       "id": "you",
+       "mark": "center",
+       "face": "dex",
+       "mood": "worried"
+      }
+     ],
+     "subject": "dex"
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "voice": "narrator",
+   "text": "That's Dex, your cellmate. He swears he's innocent, he never stops talking, and he's the only person in here who's nice to you.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "dex",
+       "mark": "table2",
+       "face": "camera",
+       "mood": "happy"
+      }
+     ],
+     "subject": "dex",
+     "crowd": false,
+     "intro": {
+      "name": "DEX",
+      "role": "YOUR CELLMATE",
+      "trait": "NEVER STOPS TALKING",
+      "stat": "400 PUSH-UPS A NIGHT",
+      "score": 7
+     }
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "voice": "dex",
+   "text": "Rule one in here. Never lose a fight in your first week. Once people see you lose, they never stop testing you.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "ots",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "center",
+       "face": "dex",
+       "mood": "neutral"
+      },
+      {
+       "id": "dex",
+       "mark": "table2",
+       "face": "you",
+       "mood": "worried",
+       "pose": "point"
+      }
+     ],
+     "subject": "dex",
+     "over": "you"
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "voice": "narrator",
+   "text": "Which, it turns out, is the best news you have ever heard.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "center",
+       "face": "camera",
+       "mood": "happy"
+      }
+     ],
+     "subject": "you",
+     "crowd": false
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "voice": "narrator",
+   "text": "You don't tell him about the ding. Not yet. First, you need to figure out the rules.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "center",
+       "face": "camera",
+       "mood": "smug"
+      }
+     ],
+     "subject": "you",
+     "crowd": false
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "voice": "narrator",
+   "text": "Chapter two. The rules.",
+   "shots": [
+    {
+     "kind": "chapter",
+     "n": 2,
+     "title": "THE RULES"
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "voice": "narrator",
+   "text": "That night, back in your cell, you start running experiments.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell",
+     "cam": "wide",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bunk",
+       "face": "dex",
+       "mood": "smug"
+      },
+      {
+       "id": "dex",
+       "mark": "cellmate",
+       "face": "you",
+       "mood": "neutral"
+      }
+     ],
+     "location": "CELL C-14 \u00b7 10:40 PM"
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "voice": "narrator",
+   "text": "Test one. You challenge Dex to an arm wrestle, and you let him win. On purpose.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bunk",
+       "face": "dex",
+       "mood": "smug",
+       "pose": "holdUp"
+      },
+      {
+       "id": "dex",
+       "mark": "cellmate",
+       "face": "you",
+       "mood": "happy",
+       "pose": "holdUp"
+      }
+     ],
+     "subject": "you",
+     "words": [
+      {
+       "at": {
+        "cue": "purpose"
+       },
+       "text": "ON PURPOSE",
+       "color": "pink"
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "purpose": {
+     "word": "purpose"
+    }
+   }
+  },
+  {
+   "n": 28,
+   "voice": "narrator",
+   "text": "Nothing. No ding. Faking a loss does not count. The power knows.",
+   "shots": [
+    {
+     "kind": "stamp",
+     "text": "FAKE LOSS = 0 XP",
+     "bg": "#1B1F3B"
+    }
+   ],
+   "minSeconds": 2.2
+  },
+  {
+   "n": 29,
+   "voice": "narrator",
+   "text": "Test two. You try your absolute hardest. Dex still wins, easily.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "dex",
+       "mark": "cellmate",
+       "face": "you",
+       "mood": "smug",
+       "pose": "holdUp"
+      },
+      {
+       "id": "you",
+       "mark": "bunk",
+       "face": "dex",
+       "mood": "angry",
+       "pose": "holdUp"
+      }
+     ],
+     "subject": "you"
+    }
+   ],
+   "cues": {
+    "easily": {
+     "word": "easily"
+    }
+   },
+   "spine": {
+    "HP": {
+     "value": 80,
+     "at": {
+      "cue": "easily"
+     }
+    }
+   }
+  },
+  {
+   "n": 30,
+   "voice": "dex",
+   "text": "Four hundred push-ups a night, baby. Every single night.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "dex",
+       "mark": "cellmate",
+       "face": "camera",
+       "mood": "happy",
+       "pose": "flex"
+      }
+     ],
+     "subject": "dex"
+    }
+   ]
+  },
+  {
+   "n": 31,
+   "voice": "narrator",
+   "text": "Ding. Level three.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bunk",
+       "face": "camera",
+       "mood": "happy"
+      }
+     ],
+     "subject": "you",
+     "words": [
+      {
+       "at": {
+        "cue": "three"
+       },
+       "text": "LVL 3",
+       "color": "mint",
+       "size": 1.4
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "three": {
+     "word": "three"
+    },
+    "ding": {
+     "word": "ding"
+    }
+   },
+   "spine": {
+    "LEVEL": {
+     "value": 3,
+     "at": {
+      "cue": "ding"
+     }
+    }
+   }
+  },
+  {
+   "n": 32,
+   "voice": "narrator",
+   "text": "Test three. Does it even have to be a fight? You play cards with Dex, and you lose every single hand.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bunk",
+       "face": "dex",
+       "mood": "sad",
+       "pose": "sit"
+      },
+      {
+       "id": "dex",
+       "mark": "cellmate",
+       "face": "you",
+       "mood": "happy",
+       "pose": "holdUp"
+      }
+     ],
+     "subject": "you"
+    }
+   ]
+  },
+  {
+   "n": 33,
+   "voice": "narrator",
+   "text": "Ding. But it is a tiny ding. The bigger the loss, the bigger the level.",
+   "shots": [
+    {
+     "kind": "stamp",
+     "text": "BIGGER LOSS = BIGGER LEVEL",
+     "bg": "#3DDC84"
+    }
+   ],
+   "minSeconds": 2.2
+  },
+  {
+   "n": 34,
+   "voice": "narrator",
+   "text": "So that is the rule. You have to really try. And you still have to lose.",
+   "shots": [
+    {
+     "kind": "stamp",
+     "text": "TRY HARD. LOSE ANYWAY.",
+     "sub": "THE ONLY WAY IT COUNTS"
+    }
+   ],
+   "minSeconds": 2.2
+  },
+  {
+   "n": 35,
+   "voice": "narrator",
+   "text": "And here's the strange thing. Real brains work a little like this too.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bunk",
+       "face": "camera",
+       "mood": "neutral",
+       "gaze": [
+        0.3,
+        0.4
+       ]
+      }
+     ],
+     "subject": "you"
+    }
+   ]
+  },
+  {
+   "n": 36,
+   "voice": "narrator",
+   "text": "Scientists call it the hypercorrection effect. When you are totally sure you are right, and you turn out to be wrong, you are more likely to fix that mistake for good.",
+   "shots": [
+    {
+     "kind": "stamp",
+     "text": "HYPERCORRECTION",
+     "sub": "CONFIDENT MISTAKES GET FIXED BEST",
+     "bg": "#8B5CF6"
+    }
+   ],
+   "minSeconds": 2.2
+  },
+  {
+   "n": 37,
+   "voice": "narrator",
+   "text": "In one classroom study, students who learned through their mistakes improved by about twenty percent. And the funny part? They thought they had learned less.",
+   "shots": [
+    {
+     "kind": "number",
+     "label": "LEARNING GAIN",
+     "from": 0,
+     "to": 20,
+     "unit": "%",
+     "sub": "LEARNING FROM MISTAKES",
+     "source": "Huesler & Metcalfe, 2012",
+     "bg": "#1B1F3B"
+    }
+   ]
+  },
+  {
+   "n": 38,
+   "voice": "narrator",
+   "text": "There's even a name for messing up on purpose to learn. The derring effect. Your power is just that, turned all the way up.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bars",
+       "face": "camera",
+       "mood": "smug",
+       "pose": "flex"
+      }
+     ],
+     "subject": "you",
+     "words": [
+      {
+       "at": {
+        "cue": "derring"
+       },
+       "text": "DERRING EFFECT",
+       "color": "violet"
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "derring": {
+     "word": "derring"
+    }
+   }
+  },
+  {
+   "n": 39,
+   "voice": "narrator",
+   "text": "So for the next three weeks, you lose. At everything.",
+   "shots": [
+    {
+     "kind": "stamp",
+     "text": "LOSING MONTAGE",
+     "bg": "#FF5A5F"
+    }
+   ],
+   "minSeconds": 2.2
+  },
+  {
+   "n": 40,
+   "voice": "narrator",
+   "text": "You lose at basketball. Badly.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "hooper",
+       "mark": "court",
+       "face": "you",
+       "mood": "happy",
+       "pose": "armsUp"
+      },
+      {
+       "id": "you",
+       "mark": "court2",
+       "face": "hooper",
+       "mood": "sad"
+      }
+     ],
+     "subject": "you",
+     "location": "THE YARD \u00b7 DAY 6"
+    }
+   ],
+   "cues": {
+    "badly": {
+     "word": "badly"
+    }
+   },
+   "spine": {
+    "LEVEL": {
+     "value": 7,
+     "at": {
+      "cue": "badly"
+     }
+    },
+    "HP": {
+     "value": 72,
+     "at": {
+      "cue": "badly"
+     }
+    }
+   }
+  },
+  {
+   "n": 41,
+   "voice": "narrator",
+   "text": "You lose a push-up contest to Dex. You lose a race to the showers. You lose an argument with a vending machine.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "dex",
+       "mark": "cellmate",
+       "face": "you",
+       "mood": "happy",
+       "pose": "flex"
+      },
+      {
+       "id": "you",
+       "mark": "bunk",
+       "face": "dex",
+       "mood": "sad",
+       "pose": "down"
+      }
+     ],
+     "subject": "dex",
+     "location": "CELL C-14 \u00b7 DAY 8"
+    },
+    {
+     "kind": "scene",
+     "set": "cell",
+     "cam": "wide",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "hall_l",
+       "mood": "angry",
+       "walkTo": "hall_r"
+      }
+     ],
+     "at": {
+      "cue": "race"
+     }
+    }
+   ],
+   "cues": {
+    "vending": {
+     "word": "vending"
+    },
+    "race": {
+     "word": "race"
+    },
+    "showers": {
+     "word": "showers"
+    }
+   },
+   "spine": {
+    "LEVEL": {
+     "value": 8,
+     "at": {
+      "cue": "vending"
+     }
+    },
+    "HP": {
+     "value": 64,
+     "at": {
+      "cue": "showers"
+     }
+    }
+   }
+  },
+  {
+   "n": 42,
+   "voice": "narrator",
+   "text": "You lose a staring contest to Officer Reyes. She has not blinked since twenty nineteen.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell",
+     "cam": "ots",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "hall",
+       "face": "reyes",
+       "mood": "shocked"
+      },
+      {
+       "id": "reyes",
+       "mark": "guard",
+       "face": "you",
+       "mood": "neutral"
+      }
+     ],
+     "subject": "reyes",
+     "over": "you",
+     "location": "CELL BLOCK C \u00b7 DAY 9"
+    }
+   ],
+   "cues": {
+    "reyes": {
+     "word": "reyes"
+    }
+   },
+   "spine": {
+    "LEVEL": {
+     "value": 9,
+     "at": {
+      "cue": "reyes"
+     }
+    }
+   }
+  },
+  {
+   "n": 43,
+   "voice": "narrator",
+   "text": "You lose at chess, forty times in a row, to a man named Slick.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "slick",
+       "mark": "across",
+       "face": "you",
+       "mood": "smug",
+       "pose": "point"
+      },
+      {
+       "id": "you",
+       "mark": "seat",
+       "face": "slick",
+       "mood": "worried",
+       "pose": "sit"
+      }
+     ],
+     "subject": "slick",
+     "location": "MESS HALL \u00b7 DAY 14",
+     "intro": {
+      "name": "SLICK",
+      "role": "CHESS HUSTLER",
+      "trait": "NEVER LOST A GAME",
+      "stat": "OWES 30 PEOPLE COOKIES",
+      "score": 6
+     }
+    }
+   ],
+   "cues": {
+    "forty": {
+     "word": "forty"
+    }
+   },
+   "spine": {
+    "LEVEL": {
+     "value": 15,
+     "at": {
+      "cue": "forty"
+     }
+    }
+   }
+  },
+  {
+   "n": 44,
+   "voice": "slick",
+   "text": "Checkmate. Again. That's forty in a row, champ. You want to make it forty-one?",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "slick",
+       "mark": "across",
+       "face": "camera",
+       "mood": "smug"
+      }
+     ],
+     "subject": "slick",
+     "crowd": {
+      "mood": "happy",
+      "lookAt": "slick"
+     }
+    }
+   ]
+  },
+  {
+   "n": 45,
+   "voice": "narrator",
+   "text": "Yes. Yes, you do. Ding. Ding. Ding.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "seat",
+       "face": "camera",
+       "mood": "happy",
+       "pose": "sit"
+      }
+     ],
+     "subject": "you",
+     "words": [
+      {
+       "at": {
+        "cue": "ding#1"
+       },
+       "text": "DING",
+       "color": "mint",
+       "x": 30,
+       "y": 35
+      },
+      {
+       "at": {
+        "cue": "ding#2"
+       },
+       "text": "DING",
+       "color": "mint",
+       "x": 50,
+       "y": 28
+      },
+      {
+       "at": {
+        "cue": "ding#3"
+       },
+       "text": "DING",
+       "color": "mint",
+       "x": 70,
+       "y": 35
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "ding#3": {
+     "word": "ding",
+     "nth": 2
+    },
+    "ding#2": {
+     "word": "ding",
+     "nth": 1
+    },
+    "ding#1": {
+     "word": "ding",
+     "nth": 0
+    }
+   },
+   "spine": {
+    "LEVEL": {
+     "value": 18,
+     "at": {
+      "cue": "ding#3"
+     }
+    }
+   }
+  },
+  {
+   "n": 46,
+   "voice": "narrator",
+   "text": "Your level keeps going up. Your health keeps going down. You are covered in bruises, and everyone in the block thinks you have lost your mind.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard",
+     "cam": "wide",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "center",
+       "face": "camera",
+       "mood": "worried"
+      },
+      {
+       "id": "hooper",
+       "mark": "court",
+       "face": "you",
+       "mood": "shocked"
+      }
+     ],
+     "crowd": {
+      "mood": "shocked",
+      "lookAt": "you"
+     }
+    }
+   ],
+   "cues": {
+    "bruises": {
+     "word": "bruises"
+    }
+   },
+   "spine": {
+    "HP": {
+     "value": 41,
+     "at": {
+      "cue": "bruises"
+     }
+    }
+   }
+  },
+  {
+   "n": 47,
+   "voice": "reyes",
+   "text": "Let me guess. You fell down the stairs again.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "reyes",
+       "mark": "guard",
+       "face": "you",
+       "mood": "neutral",
+       "pose": "point"
+      },
+      {
+       "id": "you",
+       "mark": "hall",
+       "face": "reyes",
+       "mood": "worried"
+      }
+     ],
+     "subject": "reyes"
+    }
+   ]
+  },
+  {
+   "n": 48,
+   "voice": "narrator",
+   "text": "Eleven times this week, officer. They are very dangerous stairs.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "hall",
+       "face": "reyes",
+       "mood": "worried",
+       "pose": "shrug"
+      }
+     ],
+     "subject": "you"
+    }
+   ]
+  },
+  {
+   "n": 49,
+   "voice": "reyes",
+   "text": "We are on the ground floor.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "reyes",
+       "mark": "guard",
+       "face": "camera",
+       "mood": "neutral"
+      }
+     ],
+     "subject": "reyes"
+    }
+   ]
+  },
+  {
+   "n": 50,
+   "voice": "narrator",
+   "text": "Chapter three. Too strong to lose.",
+   "shots": [
+    {
+     "kind": "chapter",
+     "n": 3,
+     "title": "TOO STRONG TO LOSE"
+    }
+   ]
+  },
+  {
+   "n": 51,
+   "voice": "narrator",
+   "text": "Week four. Level thirty.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard",
+     "cam": "low",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "pit",
+       "face": "camera",
+       "mood": "smug",
+       "pose": "flex"
+      }
+     ],
+     "subject": "you",
+     "location": "THE YARD \u00b7 DAY 28"
+    }
+   ],
+   "cues": {
+    "thirty": {
+     "word": "thirty"
+    }
+   },
+   "spine": {
+    "LEVEL": {
+     "value": 30,
+     "at": {
+      "cue": "thirty"
+     }
+    },
+    "HP": 90
+   }
+  },
+  {
+   "n": 52,
+   "voice": "narrator",
+   "text": "Your bruises heal overnight now. You pick up the weight bench. Not the weights. The whole bench.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bench",
+       "face": "camera",
+       "mood": "smug",
+       "pose": "armsUp"
+      }
+     ],
+     "subject": "you",
+     "words": [
+      {
+       "at": {
+        "cue": "bench#2"
+       },
+       "text": "THE WHOLE BENCH",
+       "color": "yellow"
+      }
+     ],
+     "crowd": {
+      "mood": "shocked",
+      "lookAt": "you"
+     }
+    }
+   ],
+   "cues": {
+    "bench#2": {
+     "word": "bench",
+     "nth": 1
+    }
+   }
+  },
+  {
+   "n": 53,
+   "voice": "narrator",
+   "text": "And that is when you run into a problem nobody warned you about.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bench",
+       "face": "camera",
+       "mood": "worried"
+      }
+     ],
+     "subject": "you"
+    }
+   ]
+  },
+  {
+   "n": 54,
+   "voice": "narrator",
+   "text": "Nobody can beat you anymore.",
+   "shots": [
+    {
+     "kind": "stamp",
+     "text": "NOBODY CAN BEAT YOU",
+     "sub": "THE NERF KICKS IN"
+    }
+   ],
+   "minSeconds": 2.2
+  },
+  {
+   "n": 55,
+   "voice": "narrator",
+   "text": "You ask Pip for a rematch. He takes one look at you, and sits right back down.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "pip",
+       "mark": "table2",
+       "face": "you",
+       "mood": "worried",
+       "pose": "sit"
+      },
+      {
+       "id": "you",
+       "mark": "center",
+       "face": "pip",
+       "mood": "happy",
+       "pose": "guard"
+      }
+     ],
+     "subject": "pip"
+    }
+   ]
+  },
+  {
+   "n": 56,
+   "voice": "pip",
+   "text": "Nope. I'm eighty-one, kid. I'd like to see eighty-two.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "pip",
+       "mark": "table2",
+       "face": "camera",
+       "mood": "worried",
+       "pose": "sit"
+      }
+     ],
+     "subject": "pip"
+    }
+   ]
+  },
+  {
+   "n": 57,
+   "voice": "narrator",
+   "text": "Dex won't arm wrestle you. Slick won't play chess with you. The basketball guys suddenly can't hear you.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard",
+     "cam": "wide",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "center",
+       "face": "hooper",
+       "mood": "sad",
+       "pose": "shrug"
+      },
+      {
+       "id": "hooper",
+       "mark": "court",
+       "face": "camera",
+       "mood": "neutral"
+      }
+     ],
+     "crowd": {
+      "mood": "worried",
+      "lookAt": "you"
+     }
+    }
+   ]
+  },
+  {
+   "n": 58,
+   "voice": "narrator",
+   "text": "And here's the worst part. Winning does nothing. No ding. No level. You are stuck.",
+   "shots": [
+    {
+     "kind": "stamp",
+     "text": "WIN = 0 XP",
+     "bg": "#FF5A5F"
+    }
+   ],
+   "minSeconds": 2.2
+  },
+  {
+   "n": 59,
+   "voice": "dex",
+   "text": "So lose at something you're bad at. And no offense, bro, but you're bad at a lot of stuff.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "dex",
+       "mark": "cellmate",
+       "face": "you",
+       "mood": "happy",
+       "pose": "shrug"
+      },
+      {
+       "id": "you",
+       "mark": "bunk",
+       "face": "dex",
+       "mood": "neutral"
+      }
+     ],
+     "subject": "dex",
+     "location": "CELL C-14 \u00b7 NIGHT"
+    }
+   ]
+  },
+  {
+   "n": 60,
+   "voice": "narrator",
+   "text": "Dex has a point.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bunk",
+       "face": "camera",
+       "mood": "smug"
+      }
+     ],
+     "subject": "you"
+    }
+   ]
+  },
+  {
+   "n": 61,
+   "voice": "narrator",
+   "text": "So you join the knitting club, and lose to a man named Hammer. Ding.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "hammer",
+       "mark": "across",
+       "face": "camera",
+       "mood": "happy",
+       "pose": "holdUp"
+      },
+      {
+       "id": "you",
+       "mark": "seat",
+       "face": "hammer",
+       "mood": "sad",
+       "pose": "sit"
+      }
+     ],
+     "subject": "hammer",
+     "location": "KNITTING CLUB \u00b7 TUESDAY"
+    }
+   ],
+   "cues": {
+    "ding": {
+     "word": "ding"
+    }
+   },
+   "spine": {
+    "LEVEL": {
+     "value": 31,
+     "at": {
+      "cue": "ding"
+     }
+    }
+   }
+  },
+  {
+   "n": 62,
+   "voice": "narrator",
+   "text": "You enter the cooking contest. Your mystery loaf loses to a different mystery loaf. Ding.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "line",
+       "face": "camera",
+       "mood": "sad"
+      },
+      {
+       "id": "hammer",
+       "mark": "line2",
+       "face": "camera",
+       "mood": "happy",
+       "pose": "armsUp"
+      }
+     ],
+     "subject": "you",
+     "words": [
+      {
+       "at": {
+        "cue": "loaf#2"
+       },
+       "text": "LOAF VS LOAF",
+       "color": "orange"
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "loaf#2": {
+     "word": "loaf",
+     "nth": 1
+    },
+    "ding": {
+     "word": "ding"
+    }
+   },
+   "spine": {
+    "LEVEL": {
+     "value": 32,
+     "at": {
+      "cue": "ding"
+     }
+    }
+   }
+  },
+  {
+   "n": 63,
+   "voice": "narrator",
+   "text": "You try out for the prison choir. They don't even let you finish. Ding, ding.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "wide",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "center",
+       "face": "camera",
+       "mood": "happy",
+       "pose": "armsUp"
+      }
+     ],
+     "crowd": {
+      "mood": "shocked",
+      "lookAt": "you"
+     }
+    }
+   ],
+   "cues": {
+    "ding#2": {
+     "word": "ding",
+     "nth": 1
+    }
+   },
+   "spine": {
+    "LEVEL": {
+     "value": 34,
+     "at": {
+      "cue": "ding#2"
+     }
+    }
+   }
+  },
+  {
+   "n": 64,
+   "voice": "slick",
+   "text": "Listen, champ. Business idea. You pick fights, you lose, I take bets on how fast. Fifty-fifty.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "ots",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "center",
+       "face": "slick",
+       "mood": "neutral"
+      },
+      {
+       "id": "slick",
+       "mark": "table2",
+       "face": "you",
+       "mood": "smug",
+       "pose": "point"
+      }
+     ],
+     "subject": "slick",
+     "over": "you"
+    }
+   ]
+  },
+  {
+   "n": 65,
+   "voice": "narrator",
+   "text": "You say no. Mostly because Slick still owes thirty people cookies.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "center",
+       "face": "camera",
+       "mood": "smug"
+      }
+     ],
+     "subject": "you",
+     "words": [
+      {
+       "at": {
+        "cue": "cookies"
+       },
+       "text": "OWES 30 COOKIES",
+       "color": "orange"
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "cookies": {
+     "word": "cookies"
+    }
+   }
+  },
+  {
+   "n": 66,
+   "voice": "narrator",
+   "text": "But these are baby levels. To really grow, you need a real loss. Against someone stronger than you.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "fence",
+       "face": "camera",
+       "mood": "neutral",
+       "gaze": [
+        0.5,
+        0
+       ]
+      }
+     ],
+     "subject": "you"
+    }
+   ]
+  },
+  {
+   "n": 67,
+   "voice": "narrator",
+   "text": "And there is only one person left.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard",
+     "cam": "low",
+     "cast": [
+      {
+       "id": "tank",
+       "mark": "court",
+       "face": "camera",
+       "mood": "angry",
+       "pose": "guard"
+      }
+     ],
+     "subject": "tank",
+     "crowd": false
+    }
+   ]
+  },
+  {
+   "n": 68,
+   "voice": "narrator",
+   "text": "Chapter four. The yard boss.",
+   "shots": [
+    {
+     "kind": "chapter",
+     "n": 4,
+     "title": "THE YARD BOSS"
+    }
+   ]
+  },
+  {
+   "n": 69,
+   "voice": "narrator",
+   "text": "Everybody pays Tank. Cookies. Stamps. Ramen. He runs the yard, the weight pit, and the good table in the mess hall.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "tank",
+       "mark": "court",
+       "face": "camera",
+       "mood": "smug",
+       "pose": "flex"
+      }
+     ],
+     "subject": "tank",
+     "intro": {
+      "name": "TANK",
+      "role": "YARD BOSS",
+      "trait": "UNDEFEATED FOR 12 YEARS",
+      "stat": "BENCH: 405 LBS",
+      "score": 10
+     }
+    }
+   ]
+  },
+  {
+   "n": 70,
+   "voice": "narrator",
+   "text": "He has not lost a fight in twelve years. Which makes him perfect.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard",
+     "cam": "low",
+     "cast": [
+      {
+       "id": "tank",
+       "mark": "court",
+       "face": "camera",
+       "mood": "angry",
+       "pose": "guard"
+      }
+     ],
+     "subject": "tank",
+     "words": [
+      {
+       "at": {
+        "cue": "perfect"
+       },
+       "text": "PERFECT.",
+       "color": "mint"
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "perfect": {
+     "word": "perfect"
+    }
+   }
+  },
+  {
+   "n": 71,
+   "voice": "pip",
+   "text": "Tank? He has been here longer than the paint. Folks say he was a pro boxer once. Lost one fight on live TV, and never lost again.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "pip",
+       "mark": "table2",
+       "face": "camera",
+       "mood": "neutral",
+       "pose": "sit"
+      },
+      {
+       "id": "you",
+       "mark": "center",
+       "face": "pip",
+       "mood": "neutral"
+      }
+     ],
+     "subject": "pip"
+    }
+   ]
+  },
+  {
+   "n": 72,
+   "voice": "narrator",
+   "text": "Interesting. Tank knows exactly how much one loss can change a person.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "tank",
+       "mark": "court",
+       "face": "camera",
+       "mood": "neutral"
+      }
+     ],
+     "subject": "tank",
+     "crowd": false
+    }
+   ]
+  },
+  {
+   "n": 73,
+   "voice": "narrator",
+   "text": "You walk straight across the yard. Everybody stops. Even the basketball stops bouncing.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard",
+     "cam": "wide",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "gate",
+       "mood": "smug",
+       "walkTo": "fight_a"
+      },
+      {
+       "id": "tank",
+       "mark": "fight_b",
+       "face": "you",
+       "mood": "angry"
+      }
+     ],
+     "crowd": {
+      "mood": "shocked",
+      "lookAt": "you"
+     }
+    }
+   ]
+  },
+  {
+   "n": 74,
+   "voice": "tank",
+   "text": "You lost, little man? This is the wrong side of the yard.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard",
+     "cam": "ots",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "fight_a",
+       "face": "tank",
+       "mood": "smug"
+      },
+      {
+       "id": "tank",
+       "mark": "fight_b",
+       "face": "you",
+       "mood": "angry"
+      }
+     ],
+     "subject": "tank",
+     "over": "you"
+    }
+   ]
+  },
+  {
+   "n": 75,
+   "voice": "narrator",
+   "text": "Not yet. But you are hoping to be.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "fight_a",
+       "face": "camera",
+       "mood": "smug"
+      }
+     ],
+     "subject": "you"
+    }
+   ]
+  },
+  {
+   "n": 76,
+   "voice": "narrator",
+   "text": "So you tell him the truth. You want to fight him. And you want him to win.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "fight_a",
+       "face": "tank",
+       "mood": "happy",
+       "pose": "guard"
+      },
+      {
+       "id": "tank",
+       "mark": "fight_b",
+       "face": "you",
+       "mood": "shocked"
+      }
+     ],
+     "subject": "tank"
+    }
+   ]
+  },
+  {
+   "n": 77,
+   "voice": "tank",
+   "text": "Hold on. You want me to beat you up. On purpose.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "tank",
+       "mark": "fight_b",
+       "face": "camera",
+       "mood": "shocked"
+      }
+     ],
+     "subject": "tank"
+    }
+   ]
+  },
+  {
+   "n": 78,
+   "voice": "narrator",
+   "text": "You nod. Very enthusiastically.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "fight_a",
+       "face": "camera",
+       "mood": "happy"
+      }
+     ],
+     "subject": "you"
+    }
+   ]
+  },
+  {
+   "n": 79,
+   "voice": "tank",
+   "text": "Get outta here, weirdo.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "tank",
+       "mark": "fight_b",
+       "face": "you",
+       "mood": "angry",
+       "pose": "point"
+      },
+      {
+       "id": "you",
+       "mark": "fight_a",
+       "face": "tank",
+       "mood": "sad"
+      }
+     ],
+     "subject": "tank"
+    }
+   ]
+  },
+  {
+   "n": 80,
+   "voice": "narrator",
+   "text": "His crew laughs. The whole yard laughs. And you feel nothing. Because getting laughed at is not losing. You checked.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard",
+     "cam": "wide",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "fight_a",
+       "face": "camera",
+       "mood": "neutral"
+      },
+      {
+       "id": "tank",
+       "mark": "fight_b",
+       "face": "you",
+       "mood": "happy"
+      }
+     ],
+     "crowd": {
+      "mood": "happy",
+      "lookAt": "you"
+     }
+    }
+   ]
+  },
+  {
+   "n": 81,
+   "voice": "narrator",
+   "text": "But you keep coming back. Every day. Same spot. Same question.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard",
+     "cam": "wide",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "fight_a",
+       "face": "tank",
+       "mood": "happy",
+       "pose": "guard"
+      },
+      {
+       "id": "tank",
+       "mark": "fight_b",
+       "face": "you",
+       "mood": "angry"
+      }
+     ],
+     "location": "THE YARD \u00b7 DAY 40"
+    },
+    {
+     "kind": "scene",
+     "set": "yard",
+     "cam": "wide",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "fight_a",
+       "face": "tank",
+       "mood": "happy",
+       "pose": "guard"
+      },
+      {
+       "id": "tank",
+       "mark": "fight_b",
+       "face": "camera",
+       "mood": "sad"
+      }
+     ],
+     "location": "THE YARD \u00b7 DAY 43",
+     "at": {
+      "cue": "spot"
+     }
+    }
+   ],
+   "cues": {
+    "spot": {
+     "word": "spot"
+    }
+   }
+  },
+  {
+   "n": 82,
+   "voice": "narrator",
+   "text": "On day forty-two, he throws a basketball at your head. It bounces off. The basketball loses.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "fight_a",
+       "face": "camera",
+       "mood": "smug"
+      },
+      {
+       "id": "tank",
+       "mark": "fight_b",
+       "face": "you",
+       "mood": "shocked",
+       "pose": "point"
+      }
+     ],
+     "subject": "you",
+     "words": [
+      {
+       "at": {
+        "cue": "loses"
+       },
+       "text": "BALL: 0  YOU: 1",
+       "color": "coral"
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "loses": {
+     "word": "loses"
+    }
+   }
+  },
+  {
+   "n": 83,
+   "voice": "narrator",
+   "text": "By day forty-four, the whole block is taking bets on what you will do next. Slick is taking the bets.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "slick",
+       "mark": "center",
+       "face": "camera",
+       "mood": "happy",
+       "pose": "armsUp"
+      }
+     ],
+     "subject": "slick",
+     "crowd": {
+      "mood": "happy",
+      "lookAt": "slick"
+     }
+    }
+   ]
+  },
+  {
+   "n": 84,
+   "voice": "narrator",
+   "text": "And on day forty-five, Tank does something you did not see coming.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "tank",
+       "mark": "fight_b",
+       "face": "camera",
+       "mood": "neutral"
+      }
+     ],
+     "subject": "tank",
+     "crowd": false
+    }
+   ]
+  },
+  {
+   "n": 85,
+   "voice": "narrator",
+   "text": "Chapter five. The refusal.",
+   "shots": [
+    {
+     "kind": "chapter",
+     "n": 5,
+     "title": "THE REFUSAL"
+    }
+   ]
+  },
+  {
+   "n": 86,
+   "voice": "narrator",
+   "text": "He sits down across from you at lunch. Quiet. Calm. And he slides you his own mystery loaf.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "seat",
+       "face": "tank",
+       "mood": "shocked",
+       "pose": "sit"
+      },
+      {
+       "id": "tank",
+       "mark": "across",
+       "face": "you",
+       "mood": "neutral",
+       "pose": "sit"
+      }
+     ],
+     "subject": "tank",
+     "crowd": {
+      "mood": "shocked",
+      "lookAt": "tank"
+     },
+     "location": "MESS HALL \u00b7 DAY 45"
+    }
+   ]
+  },
+  {
+   "n": 87,
+   "voice": "tank",
+   "text": "I've been watching you. Pip. Slick. The knitting club. You lose, and the next morning, you're bigger.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "ots",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "seat",
+       "face": "tank",
+       "mood": "worried",
+       "pose": "sit"
+      },
+      {
+       "id": "tank",
+       "mark": "across",
+       "face": "you",
+       "mood": "smug",
+       "pose": "sit"
+      }
+     ],
+     "subject": "tank",
+     "over": "you"
+    }
+   ]
+  },
+  {
+   "n": 88,
+   "voice": "narrator",
+   "text": "He figured it out.",
+   "shots": [
+    {
+     "kind": "stamp",
+     "text": "HE KNOWS"
+    }
+   ],
+   "minSeconds": 2.2
+  },
+  {
+   "n": 89,
+   "voice": "tank",
+   "text": "So here is how I see it. If I beat you, you get stronger than me. If you beat me, I lose my yard. Either way, I lose.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "tank",
+       "mark": "across",
+       "face": "camera",
+       "mood": "smug",
+       "pose": "sit"
+      }
+     ],
+     "subject": "tank"
+    }
+   ]
+  },
+  {
+   "n": 90,
+   "voice": "tank",
+   "text": "So I'm not fighting you. Not today. Not ever.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "tank",
+       "mark": "across",
+       "face": "camera",
+       "mood": "angry",
+       "pose": "sit"
+      }
+     ],
+     "subject": "tank",
+     "words": [
+      {
+       "at": {
+        "cue": "ever"
+       },
+       "text": "NOT EVER.",
+       "color": "coral"
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "ever": {
+     "word": "ever"
+    }
+   }
+  },
+  {
+   "n": 91,
+   "voice": "narrator",
+   "text": "For the first time, someone refuses to beat you. And honestly, it is the smartest move anybody has made all month.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "seat",
+       "face": "camera",
+       "mood": "shocked",
+       "pose": "sit"
+      }
+     ],
+     "subject": "you"
+    }
+   ]
+  },
+  {
+   "n": 92,
+   "voice": "narrator",
+   "text": "Then a guard calls your name.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "wide",
+     "cast": [
+      {
+       "id": "reyes",
+       "mark": "door",
+       "mood": "neutral",
+       "walkTo": "center"
+      },
+      {
+       "id": "you",
+       "mark": "seat",
+       "face": "reyes",
+       "mood": "worried",
+       "pose": "sit"
+      },
+      {
+       "id": "tank",
+       "mark": "across",
+       "face": "reyes",
+       "mood": "neutral",
+       "pose": "sit"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 93,
+   "voice": "reyes",
+   "text": "Pack your stuff. You are out tomorrow morning.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "reyes",
+       "mark": "center",
+       "face": "you",
+       "mood": "neutral",
+       "pose": "point"
+      }
+     ],
+     "subject": "reyes"
+    }
+   ]
+  },
+  {
+   "n": 94,
+   "voice": "tank",
+   "text": "Out there, there's people way stronger than me. Fighters. Champions. You could lose all day long.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "ots",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "seat",
+       "face": "tank",
+       "mood": "neutral",
+       "pose": "sit"
+      },
+      {
+       "id": "tank",
+       "mark": "across",
+       "face": "you",
+       "mood": "smug",
+       "pose": "sit"
+      }
+     ],
+     "subject": "tank",
+     "over": "you"
+    }
+   ]
+  },
+  {
+   "n": 95,
+   "voice": "narrator",
+   "text": "Ninety days. Done. Which brings us back to why you were in here in the first place.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "seat",
+       "face": "camera",
+       "mood": "happy",
+       "pose": "sit"
+      }
+     ],
+     "subject": "you"
+    }
+   ]
+  },
+  {
+   "n": 96,
+   "voice": "narrator",
+   "text": "You borrowed a police horse. To get to a job interview. You were still late.",
+   "shots": [
+    {
+     "kind": "stamp",
+     "text": "CRIME: BORROWED A POLICE HORSE",
+     "sub": "STILL LATE TO THE INTERVIEW"
+    }
+   ],
+   "minSeconds": 2.2
+  },
+  {
+   "n": 97,
+   "voice": "narrator",
+   "text": "That night, Dex cannot sleep.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell",
+     "cam": "wide",
+     "cast": [
+      {
+       "id": "dex",
+       "mark": "cellmate",
+       "face": "you",
+       "mood": "worried"
+      },
+      {
+       "id": "you",
+       "mark": "bunk",
+       "face": "dex",
+       "mood": "neutral",
+       "pose": "sit"
+      }
+     ],
+     "location": "CELL C-14 \u00b7 11:58 PM"
+    }
+   ]
+  },
+  {
+   "n": 98,
+   "voice": "dex",
+   "text": "So you are really just gonna leave? You are level thirty-four, bro. You could run this whole place.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "dex",
+       "mark": "cellmate",
+       "face": "camera",
+       "mood": "worried"
+      }
+     ],
+     "subject": "dex"
+    }
+   ]
+  },
+  {
+   "n": 99,
+   "voice": "narrator",
+   "text": "He is not wrong. But running the place means winning. And for you, winning is worth exactly nothing.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bunk",
+       "face": "camera",
+       "mood": "neutral",
+       "pose": "sit"
+      }
+     ],
+     "subject": "you",
+     "words": [
+      {
+       "at": {
+        "cue": "nothing"
+       },
+       "text": "WIN = 0 XP",
+       "color": "coral"
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "nothing": {
+     "word": "nothing"
+    }
+   }
+  },
+  {
+   "n": 100,
+   "voice": "narrator",
+   "text": "Level thirty-four. One night left. And two ways this can go.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bars",
+       "face": "camera",
+       "mood": "neutral",
+       "gaze": [
+        0.4,
+        0.2
+       ]
+      }
+     ],
+     "subject": "you",
+     "location": "CELL C-14 \u00b7 LAST NIGHT"
+    }
+   ]
+  },
+  {
+   "n": 101,
+   "voice": "narrator",
+   "text": "Do you push Tank one last time, and force the fight before you leave? Or do you walk out tomorrow, and go find someone even stronger?",
+   "shots": [
+    {
+     "kind": "choice",
+     "a": [
+      "MAKE TANK FIGHT",
+      "One last night. The biggest loss in the yard."
+     ],
+     "b": [
+      "FIND SOMEONE STRONGER",
+      "Fighters, champions and a lot of losing."
+     ],
+     "poll": true
+    }
+   ]
+  },
+  {
+   "n": 102,
+   "voice": "narrator",
+   "text": "Comment A or B. Whatever wins becomes part two.",
+   "shots": [
+    {
+     "kind": "choice",
+     "a": [
+      "MAKE TANK FIGHT",
+      "One last night. The biggest loss in the yard."
+     ],
+     "b": [
+      "FIND SOMEONE STRONGER",
+      "Fighters, champions and a lot of losing."
+     ],
+     "poll": true
+    }
+   ]
+  }
+ ]
+}

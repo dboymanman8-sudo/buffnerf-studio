@@ -1,11 +1,42 @@
 {
-  "_note": "Voice roster. Scripts reference roles; the pipeline maps roles to ElevenLabs voice IDs. All tested for clarity with speech-to-text (zero word errors).",
-  "narrator": {"id": "rPMkKgdwgIwqv4fXgR6N", "name": "Tyler", "why": "US YouTube-creator delivery, ~167 wpm, natural emphasis on hooks"},
-  "narrator_alt": {"id": "lY7NgNv4OcVdRnP16zq8", "name": "Jay"},
-  "tough": {"id": "IRHApOXLvnW57QJPQH2P", "name": "Adam", "for": "bosses, cops, bouncers, pit bosses"},
-  "sly": {"id": "N2lVS1w4EtoT3dr4eOWO", "name": "Callum", "for": "villains, schemers, con artists"},
-  "bright": {"id": "cgSgspJ2msm6clMCkdW9", "name": "Jessica", "for": "friendly women: baristas, friends, hosts"},
-  "dry": {"id": "7YaUDeaStRuoYg3FKsmU", "name": "Callie", "for": "sarcastic women: coworkers, rivals"},
-  "friend": {"id": "lY7NgNv4OcVdRnP16zq8", "name": "Jay", "for": "best friend, sidekick"},
-  "elder": {"id": "pqHfZKP75CvOlQylNhV4", "name": "Bill", "for": "old-timers, mentors, grandparents"}
+ "_note": "Voice roster. Scripts reference roles; the pipeline maps roles to ElevenLabs voice IDs. All tested for clarity with speech-to-text (zero word errors).",
+ "narrator": {
+  "id": "lY7NgNv4OcVdRnP16zq8",
+  "name": "Jay",
+  "why": "Chosen by the channel owner. Friendly young US delivery, ~197 wpm"
+ },
+ "narrator_alt": {
+  "id": "rPMkKgdwgIwqv4fXgR6N",
+  "name": "Tyler"
+ },
+ "tough": {
+  "id": "IRHApOXLvnW57QJPQH2P",
+  "name": "Adam",
+  "for": "bosses, cops, bouncers, pit bosses"
+ },
+ "sly": {
+  "id": "N2lVS1w4EtoT3dr4eOWO",
+  "name": "Callum",
+  "for": "villains, schemers, con artists"
+ },
+ "bright": {
+  "id": "cgSgspJ2msm6clMCkdW9",
+  "name": "Jessica",
+  "for": "friendly women: baristas, friends, hosts"
+ },
+ "dry": {
+  "id": "7YaUDeaStRuoYg3FKsmU",
+  "name": "Callie",
+  "for": "sarcastic women: coworkers, rivals"
+ },
+ "friend": {
+  "id": "rPMkKgdwgIwqv4fXgR6N",
+  "name": "Tyler",
+  "for": "best friend, sidekick"
+ },
+ "elder": {
+  "id": "pqHfZKP75CvOlQylNhV4",
+  "name": "Bill",
+  "for": "old-timers, mentors, grandparents"
+ }
 }

@@ -16,11 +16,12 @@ timing_path = os.path.join(ep_dir, 'timing.json')
 old = json.load(open(timing_path)) if os.path.exists(timing_path) else {'lines': {}}
 
 STYLE = {'narrator': 0.35}
+SPEED = {'lY7NgNv4OcVdRnP16zq8': 0.94}  # Jay reads fast (~197 wpm); slow him slightly for clarity
 
 
 def tts(voice_id, text, style):
     body = json.dumps({'text': text, 'model_id': 'eleven_multilingual_v2',
-                       'voice_settings': {'stability': 0.45, 'similarity_boost': 0.8, 'style': style, 'use_speaker_boost': True}}).encode()
+                       'voice_settings': {'stability': 0.45, 'similarity_boost': 0.8, 'style': style, 'use_speaker_boost': True, 'speed': SPEED.get(voice_id, 1.0)}}).encode()
     req = urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/with-timestamps', data=body,
                                  headers={'xi-api-key': key, 'Content-Type': 'application/json'})
     return json.load(urllib.request.urlopen(req, timeout=180))

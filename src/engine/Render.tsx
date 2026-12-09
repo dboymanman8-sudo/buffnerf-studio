@@ -114,7 +114,9 @@ const Scene: React.FC<{ts: TShot; ep: Episode; tl: Timeline; timing?: Timing}> =
       {shot.crowd !== false &&
         set.seats.map((s, i) => {
           if (blocks(s.pos[0], s.pos[1])) return null;
-          const look = NPC[(i * 5 + hash(shot.set)) % NPC.length];
+          if (shot.cast.some((c) => { const w = castPos(c, shot.set); return Math.hypot(w.x - s.pos[0], w.z - s.pos[1]) < 1.45; })) return null; // never crowd a cast member
+          const base = NPC[(i * 5 + hash(shot.set)) % NPC.length];
+          const look = set.uniform ? {...base, shirt: set.uniform, pants: set.uniform, cap: undefined} : base;
           const turn = lookPos ? interpolate(f, [4, 14], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 0;
           const toHero = lookPos ? Math.atan2(lookPos.x - s.pos[0], lookPos.z - s.pos[1]) : s.face;
           const crowdMood: Mood = (shot.crowd && shot.crowd.mood) || (i % 3 === 0 ? 'happy' : 'neutral');
@@ -141,7 +143,7 @@ const Scene: React.FC<{ts: TShot; ep: Episode; tl: Timeline; timing?: Timing}> =
         }
         let mood: Mood = c.mood ?? 'neutral';
         for (const [a, m] of c.moods ?? []) if (lf >= at(a)) mood = m;
-        const scale = c.scaleSpine ? spineAt(tl, c.scaleSpine, g).value / (c.scaleBase ?? 1) : 1;
+        const scale = (c.scaleSpine ? spineAt(tl, c.scaleSpine, g).value / (c.scaleBase ?? 1) : 1) * (ep.cast[c.id]?.scale ?? 1);
         const look = c.id === 'you' ? HERO : ep.cast[c.id]?.look ?? NPC[hash(c.id) % NPC.length];
         // Mouth flaps while this character's line is being spoken
         let talk = 0;
@@ -298,7 +300,7 @@ const Karaoke: React.FC<{words: {w: string; s: number; e: number}[]; speaker?: s
           const on = t >= w.s - 0.03 && t <= w.e + 0.08;
           const said = t > w.e;
           return (
-            <span key={wi} style={{color: on ? BN.yellow : said ? '#ffffff' : 'rgba(255,255,255,0.92)', WebkitTextStroke: `${vertical ? 12 : 10}px ${BN.ink}`, paintOrder: 'stroke fill', display: 'inline-block', marginLeft: '0.17em', marginRight: '0.17em', transform: on ? 'scale(1.12) translateY(-3px)' : 'none'}}>
+            <span key={wi} style={{color: on ? BN.yellow : said ? '#ffffff' : 'rgba(255,255,255,0.92)', WebkitTextStroke: `${vertical ? 12 : 10}px ${BN.ink}`, paintOrder: 'stroke fill', display: 'inline-block', marginLeft: '0.22em', marginRight: '0.22em', transform: on ? 'scale(1.12) translateY(-3px)' : 'none'}}>
               {w.w.replace(/^["“]|["”]$/g, '')}
             </span>
           );

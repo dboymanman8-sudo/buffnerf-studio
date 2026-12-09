@@ -96,6 +96,7 @@ export const presetCam = (shot: SceneShot, preset: CamPreset, vertical: boolean,
     const pos2: V3 = [pos[0] + (tgt[0] - pos[0]) * 0.06, pos[1], pos[2] + (tgt[2] - pos[2]) * 0.06];
     return {from: {pos, target: tgt}, to: {pos: pos2, target: tgt}, fov};
   }
+  if (subj.pose === 'down' && preset !== 'high') preset = 'high'; // lying on the floor: look down at them
   const spec = {close: {d: 2.0, y: head + 0.1, ty: head - 0.05}, medium: {d: 3.5, y: 1.6, ty: 1.0 * s + 0.15}, low: {d: 2.7, y: 0.55, ty: head}, high: {d: 3.0, y: 3.3, ty: 0.9 * s}}[preset as 'close' | 'medium' | 'low' | 'high'];
   const d = (vertical ? spec.d * 1.25 : spec.d) * Math.max(0.75, s);
   const [dx, dz] = rot(baseFace, d);
@@ -139,7 +140,7 @@ export const resolve = (ep: Episode, timing?: Timing): Timeline => {
       if (shot.kind === 'scene') {
         const scaleOf = (id: string) => {
           const c = shot.cast.find((x) => x.id === id);
-          return c?.scaleSpine ? (spineNow[c.scaleSpine] ?? c.scaleBase ?? 1) / (c.scaleBase ?? 1) : 1;
+          return (c?.scaleSpine ? (spineNow[c.scaleSpine] ?? c.scaleBase ?? 1) / (c.scaleBase ?? 1) : 1) * (ep.cast[id]?.scale ?? 1);
         };
         ts.cam = typeof shot.cam === 'string' ? presetCam(shot, shot.cam, vertical, scaleOf) : {from: shot.cam.from, to: shot.cam.to ?? shot.cam.from, fov: shot.cam.fov ?? (vertical ? 52 : 40)};
         tl.scenes.push({s: ts.start, e: ts.start + ts.dur, ambience: SETS[shot.set]?.ambience ?? 'ambience'});

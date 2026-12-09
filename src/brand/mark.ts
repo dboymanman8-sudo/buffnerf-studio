@@ -13,6 +13,7 @@ export const SERIES = {
   brain: {key: 'brain', name: 'BRAIN BUFF', line: 'Mind upgrades. Real-world limits.', color: '#8B5CF6', meter: 'IQ'},
   social: {key: 'social', name: 'SOCIAL X-RAY', line: 'See what people hide.', color: '#FF4FA3', meter: 'RATING'},
   era: {key: 'era', name: 'WRONG ERA', line: 'Modern item. Wrong century.', color: '#FF8A3D', meter: 'BATTERY'},
+  power: {key: 'power', name: 'POWER TAX', line: 'Every power has a price.', color: '#3DDC84', meter: 'LEVEL'},
 } as const;
 export type SeriesKey = keyof typeof SERIES;
 

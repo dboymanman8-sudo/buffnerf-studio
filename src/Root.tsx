@@ -1,3 +1,4 @@
+import {ThumbEp01} from './thumbs/Ep01';
 import {Composition, Still} from 'remotion';
 import {Episode} from './Episode';
 import {EpisodeVideo, calcMeta} from './engine/Render';
@@ -34,5 +35,6 @@ export const Root = () => (
     <Composition id="CardEra" component={SeriesCard} durationInFrames={60} fps={30} width={1920} height={1080} defaultProps={{k: 'era', title: 'WHAT IF YOUR PHONE WOKE UP IN 1985?', ep: 'EPISODE 1'}} />
     <Still id="NameBoard" component={NameBoard} width={1920} height={1080} />
     <Still id="Thumb" component={Thumb} width={1280} height={720} />
+    <Still id="ThumbEp01" component={ThumbEp01} width={1280} height={720} />
   </>
 );

@@ -1,0 +1,476 @@
+{
+ "id": "ep01-lose-level-prison-t1",
+ "series": "power",
+ "title": "What If You Leveled Up Every Time You LOST a Fight... in PRISON?",
+ "format": "short",
+ "captions": true,
+ "sources": [
+  {
+   "claim": "Hypercorrection effect: high-confidence errors are more likely to be corrected",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/27648988/"
+  },
+  {
+   "claim": "Huesler & Metcalfe (2012): ~20% learning gain from leveraging hypercorrection; students believed they learned more in the control condition",
+   "url": "https://hum.su.se/cmlink/portaler-nod/arkiv-nyheter-mm-nod/arkiv-ceul/aktuell-h%C3%B6gskolepedagogisk-forskning-arkiv/when-getting-it-wrong-actually-helps-1.615176"
+  },
+  {
+   "claim": "Derring effect: deliberately committing and correcting errors enhances learning",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9902256"
+  }
+ ],
+ "spine": [
+  {
+   "key": "LEVEL",
+   "label": "LEVEL",
+   "side": "left",
+   "start": 1
+  },
+  {
+   "key": "HP",
+   "label": "HEALTH",
+   "unit": "%",
+   "side": "right",
+   "start": 100,
+   "warnBelow": 45
+  }
+ ],
+ "cast": {
+  "you": {
+   "look": {
+    "shirt": "#FFD23F"
+   }
+  },
+  "pip": {
+   "name": "Pip",
+   "look": {
+    "shirt": "#FF8A3D",
+    "pants": "#FF8A3D",
+    "skin": "#e8b48f",
+    "hair": "bald",
+    "hairColor": "#d9d9d9",
+    "beard": true,
+    "glasses": true
+   },
+   "voice": "pip",
+   "scale": 0.88
+  },
+  "dex": {
+   "name": "Dex",
+   "look": {
+    "shirt": "#FF8A3D",
+    "pants": "#FF8A3D",
+    "skin": "#5a3a22",
+    "hair": "curly",
+    "hairColor": "#111111"
+   },
+   "voice": "dex"
+  },
+  "slick": {
+   "name": "Slick",
+   "look": {
+    "shirt": "#FF8A3D",
+    "pants": "#FF8A3D",
+    "skin": "#f1c9a5",
+    "hair": "side",
+    "hairColor": "#a0662f"
+   },
+   "voice": "slick"
+  },
+  "tank": {
+   "name": "Tank",
+   "look": {
+    "shirt": "#FF8A3D",
+    "pants": "#FF8A3D",
+    "skin": "#6b4226",
+    "hair": "buzz",
+    "hairColor": "#1a1a1a",
+    "beard": true
+   },
+   "voice": "tank",
+   "scale": 1.28
+  },
+  "reyes": {
+   "name": "Officer Reyes",
+   "look": {
+    "shirt": "#2f4a7a",
+    "pants": "#1b1f3b",
+    "skin": "#8d5524",
+    "hair": "bun",
+    "hairColor": "#111111",
+    "cap": "#1b1f3b"
+   },
+   "voice": "reyes"
+  },
+  "hooper": {
+   "look": {
+    "shirt": "#FF8A3D",
+    "pants": "#FF8A3D",
+    "skin": "#3b2417",
+    "hair": "afro",
+    "hairColor": "#111111"
+   }
+  },
+  "hammer": {
+   "look": {
+    "shirt": "#FF8A3D",
+    "pants": "#FF8A3D",
+    "skin": "#d9a77c",
+    "hair": "buzz",
+    "hairColor": "#6b4a2b",
+    "beard": true,
+    "glasses": true
+   }
+  }
+ },
+ "voices": {
+  "narrator": "lY7NgNv4OcVdRnP16zq8",
+  "pip": "pqHfZKP75CvOlQylNhV4",
+  "dex": "rPMkKgdwgIwqv4fXgR6N",
+  "slick": "N2lVS1w4EtoT3dr4eOWO",
+  "tank": "IRHApOXLvnW57QJPQH2P",
+  "reyes": "7YaUDeaStRuoYg3FKsmU"
+ },
+ "lines": [
+  {
+   "n": 1,
+   "voice": "narrator",
+   "text": "Your plan is simple. Keep your head down. Eat your mystery loaf. Talk to absolutely nobody.",
+   "shots": [
+    {
+     "kind": "title",
+     "lines": [
+      "WHAT IF YOU LEVELED UP",
+      "EVERY TIME YOU LOST?"
+     ],
+     "stamp": "IN PRISON"
+    },
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "seat",
+       "face": "camera",
+       "mood": "neutral",
+       "pose": "sit",
+       "gaze": [
+        0,
+        -0.4
+       ]
+      }
+     ],
+     "subject": "you",
+     "words": [
+      {
+       "at": {
+        "cue": "loaf"
+       },
+       "text": "MYSTERY LOAF",
+       "color": "orange"
+      }
+     ],
+     "at": {
+      "cue": "down"
+     }
+    }
+   ],
+   "cues": {
+    "loaf": {
+     "word": "loaf"
+    },
+    "down": {
+     "word": "down"
+    }
+   }
+  },
+  {
+   "n": 2,
+   "voice": "narrator",
+   "text": "Then somebody sits down across from you.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "seat",
+       "face": "pip",
+       "mood": "worried",
+       "pose": "sit"
+      },
+      {
+       "id": "pip",
+       "mark": "aisle",
+       "mood": "smug",
+       "walkTo": "across"
+      }
+     ],
+     "subject": "pip"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "voice": "narrator",
+   "text": "His name is Pip. He's the oldest man in the whole block.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "pip",
+       "mark": "across",
+       "face": "camera",
+       "mood": "smug"
+      }
+     ],
+     "subject": "pip",
+     "crowd": false,
+     "intro": {
+      "name": "PIP",
+      "role": "CELL C-9",
+      "trait": "OLDEST MAN IN THE BLOCK",
+      "stat": "WEIGHS 112 LBS",
+      "score": 2
+     }
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "voice": "pip",
+   "text": "That's a real nice tray, kid. Be a shame if it became my tray.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "ots",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "seat",
+       "face": "pip",
+       "mood": "worried",
+       "pose": "sit"
+      },
+      {
+       "id": "pip",
+       "mark": "across",
+       "face": "you",
+       "mood": "smug",
+       "pose": "point"
+      }
+     ],
+     "subject": "pip",
+     "over": "you"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "voice": "narrator",
+   "text": "He's eighty-one years old. You figure you can take him.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "seat",
+       "face": "camera",
+       "mood": "smug",
+       "pose": "sit"
+      }
+     ],
+     "subject": "you",
+     "words": [
+      {
+       "at": {
+        "cue": "eighty-one"
+       },
+       "text": "AGE 81",
+       "color": "white"
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "eighty-one": {
+     "word": "eighty-one"
+    }
+   }
+  },
+  {
+   "n": 6,
+   "voice": "narrator",
+   "text": "You cannot take him.",
+   "shots": [
+    {
+     "kind": "stamp",
+     "text": "YOU CANNOT TAKE HIM"
+    }
+   ],
+   "minSeconds": 2.2
+  },
+  {
+   "n": 7,
+   "voice": "narrator",
+   "text": "One flick to the forehead, and you're flat on the floor, staring at the ceiling, while Pip eats your breakfast.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "high",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "floor",
+       "mood": "shocked",
+       "pose": "down"
+      },
+      {
+       "id": "pip",
+       "mark": "center",
+       "face": "you",
+       "mood": "happy",
+       "pose": "stand"
+      }
+     ],
+     "subject": "you",
+     "crowd": {
+      "mood": "shocked",
+      "lookAt": "you"
+     }
+    }
+   ],
+   "cues": {
+    "flick": {
+     "word": "flick"
+    }
+   },
+   "spine": {
+    "HP": {
+     "value": 85,
+     "at": {
+      "cue": "flick"
+     }
+    }
+   },
+   "sfx": [
+    {
+     "at": {
+      "cue": "flick"
+     },
+     "tag": "bump"
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "voice": "narrator",
+   "text": "And then you hear it.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "floor",
+       "mood": "shocked",
+       "pose": "down"
+      }
+     ],
+     "subject": "you",
+     "crowd": false
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "voice": "narrator",
+   "text": "Ding.",
+   "shots": [
+    {
+     "kind": "stamp",
+     "text": "LEVEL UP!",
+     "sub": "LVL 1 \u2192 LVL 2",
+     "bg": "#3DDC84"
+    }
+   ],
+   "minSeconds": 2.2,
+   "spine": {
+    "LEVEL": 2
+   },
+   "sfx": [
+    {
+     "at": "start",
+     "tag": "tick"
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "voice": "narrator",
+   "text": "Your arms feel heavier. Your head feels clearer. Getting folded by a grandpa just made you stronger.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "center",
+       "face": "camera",
+       "mood": "shocked",
+       "pose": "flex"
+      }
+     ],
+     "subject": "you",
+     "words": [
+      {
+       "at": {
+        "cue": "stronger"
+       },
+       "text": "BUFF",
+       "color": "mint"
+      }
+     ],
+     "crowd": {
+      "mood": "shocked",
+      "lookAt": "you"
+     }
+    }
+   ],
+   "cues": {
+    "stronger": {
+     "word": "stronger"
+    }
+   }
+  },
+  {
+   "n": 11,
+   "voice": "narrator",
+   "text": "Want to see how it ends? Full episode. Tap the link below.",
+   "shots": [
+    {
+     "kind": "stamp",
+     "text": "FULL EPISODE \u2193",
+     "sub": "TAP THE LINK BELOW",
+     "bg": "#1B1F3B"
+    }
+   ]
+  }
+ ],
+ "teaserOf": "ep01-lose-level-prison"
+}

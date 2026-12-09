@@ -1,0 +1,601 @@
+{
+ "id": "ep01-lose-level-prison-t2",
+ "series": "power",
+ "title": "What If You Leveled Up Every Time You LOST a Fight... in PRISON?",
+ "format": "short",
+ "captions": true,
+ "sources": [
+  {
+   "claim": "Hypercorrection effect: high-confidence errors are more likely to be corrected",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/27648988/"
+  },
+  {
+   "claim": "Huesler & Metcalfe (2012): ~20% learning gain from leveraging hypercorrection; students believed they learned more in the control condition",
+   "url": "https://hum.su.se/cmlink/portaler-nod/arkiv-nyheter-mm-nod/arkiv-ceul/aktuell-h%C3%B6gskolepedagogisk-forskning-arkiv/when-getting-it-wrong-actually-helps-1.615176"
+  },
+  {
+   "claim": "Derring effect: deliberately committing and correcting errors enhances learning",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9902256"
+  }
+ ],
+ "spine": [
+  {
+   "key": "LEVEL",
+   "label": "LEVEL",
+   "side": "left",
+   "start": 1
+  },
+  {
+   "key": "HP",
+   "label": "HEALTH",
+   "unit": "%",
+   "side": "right",
+   "start": 100,
+   "warnBelow": 45
+  }
+ ],
+ "cast": {
+  "you": {
+   "look": {
+    "shirt": "#FFD23F"
+   }
+  },
+  "pip": {
+   "name": "Pip",
+   "look": {
+    "shirt": "#FF8A3D",
+    "pants": "#FF8A3D",
+    "skin": "#e8b48f",
+    "hair": "bald",
+    "hairColor": "#d9d9d9",
+    "beard": true,
+    "glasses": true
+   },
+   "voice": "pip",
+   "scale": 0.88
+  },
+  "dex": {
+   "name": "Dex",
+   "look": {
+    "shirt": "#FF8A3D",
+    "pants": "#FF8A3D",
+    "skin": "#5a3a22",
+    "hair": "curly",
+    "hairColor": "#111111"
+   },
+   "voice": "dex"
+  },
+  "slick": {
+   "name": "Slick",
+   "look": {
+    "shirt": "#FF8A3D",
+    "pants": "#FF8A3D",
+    "skin": "#f1c9a5",
+    "hair": "side",
+    "hairColor": "#a0662f"
+   },
+   "voice": "slick"
+  },
+  "tank": {
+   "name": "Tank",
+   "look": {
+    "shirt": "#FF8A3D",
+    "pants": "#FF8A3D",
+    "skin": "#6b4226",
+    "hair": "buzz",
+    "hairColor": "#1a1a1a",
+    "beard": true
+   },
+   "voice": "tank",
+   "scale": 1.28
+  },
+  "reyes": {
+   "name": "Officer Reyes",
+   "look": {
+    "shirt": "#2f4a7a",
+    "pants": "#1b1f3b",
+    "skin": "#8d5524",
+    "hair": "bun",
+    "hairColor": "#111111",
+    "cap": "#1b1f3b"
+   },
+   "voice": "reyes"
+  },
+  "hooper": {
+   "look": {
+    "shirt": "#FF8A3D",
+    "pants": "#FF8A3D",
+    "skin": "#3b2417",
+    "hair": "afro",
+    "hairColor": "#111111"
+   }
+  },
+  "hammer": {
+   "look": {
+    "shirt": "#FF8A3D",
+    "pants": "#FF8A3D",
+    "skin": "#d9a77c",
+    "hair": "buzz",
+    "hairColor": "#6b4a2b",
+    "beard": true,
+    "glasses": true
+   }
+  }
+ },
+ "voices": {
+  "narrator": "lY7NgNv4OcVdRnP16zq8",
+  "pip": "pqHfZKP75CvOlQylNhV4",
+  "dex": "rPMkKgdwgIwqv4fXgR6N",
+  "slick": "N2lVS1w4EtoT3dr4eOWO",
+  "tank": "IRHApOXLvnW57QJPQH2P",
+  "reyes": "7YaUDeaStRuoYg3FKsmU"
+ },
+ "lines": [
+  {
+   "n": 1,
+   "voice": "narrator",
+   "text": "So for the next three weeks, you lose. At everything.",
+   "shots": [
+    {
+     "kind": "title",
+     "lines": [
+      "LOSE = LEVEL UP",
+      "SO YOU LOSE AT EVERYTHING"
+     ],
+     "stamp": "IN PRISON"
+    },
+    {
+     "kind": "stamp",
+     "text": "LOSING MONTAGE",
+     "bg": "#FF5A5F",
+     "at": {
+      "cue": "lose"
+     }
+    }
+   ],
+   "minSeconds": 2.2,
+   "cues": {
+    "lose": {
+     "word": "lose"
+    }
+   }
+  },
+  {
+   "n": 2,
+   "voice": "narrator",
+   "text": "You lose at basketball. Badly.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "hooper",
+       "mark": "court",
+       "face": "you",
+       "mood": "happy",
+       "pose": "armsUp"
+      },
+      {
+       "id": "you",
+       "mark": "court2",
+       "face": "hooper",
+       "mood": "sad"
+      }
+     ],
+     "subject": "you",
+     "location": "THE YARD \u00b7 DAY 6"
+    }
+   ],
+   "cues": {
+    "badly": {
+     "word": "badly"
+    }
+   },
+   "spine": {
+    "LEVEL": {
+     "value": 7,
+     "at": {
+      "cue": "badly"
+     }
+    },
+    "HP": {
+     "value": 72,
+     "at": {
+      "cue": "badly"
+     }
+    }
+   }
+  },
+  {
+   "n": 3,
+   "voice": "narrator",
+   "text": "You lose a push-up contest to Dex. You lose a race to the showers. You lose an argument with a vending machine.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "dex",
+       "mark": "cellmate",
+       "face": "you",
+       "mood": "happy",
+       "pose": "flex"
+      },
+      {
+       "id": "you",
+       "mark": "bunk",
+       "face": "dex",
+       "mood": "sad",
+       "pose": "down"
+      }
+     ],
+     "subject": "dex",
+     "location": "CELL C-14 \u00b7 DAY 8"
+    },
+    {
+     "kind": "scene",
+     "set": "cell",
+     "cam": "wide",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "hall_l",
+       "mood": "angry",
+       "walkTo": "hall_r"
+      }
+     ],
+     "at": {
+      "cue": "race"
+     }
+    }
+   ],
+   "cues": {
+    "vending": {
+     "word": "vending"
+    },
+    "race": {
+     "word": "race"
+    },
+    "showers": {
+     "word": "showers"
+    }
+   },
+   "spine": {
+    "LEVEL": {
+     "value": 8,
+     "at": {
+      "cue": "vending"
+     }
+    },
+    "HP": {
+     "value": 64,
+     "at": {
+      "cue": "showers"
+     }
+    }
+   }
+  },
+  {
+   "n": 4,
+   "voice": "narrator",
+   "text": "You lose a staring contest to Officer Reyes. She has not blinked since twenty nineteen.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell",
+     "cam": "ots",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "hall",
+       "face": "reyes",
+       "mood": "shocked"
+      },
+      {
+       "id": "reyes",
+       "mark": "guard",
+       "face": "you",
+       "mood": "neutral"
+      }
+     ],
+     "subject": "reyes",
+     "over": "you",
+     "location": "CELL BLOCK C \u00b7 DAY 9"
+    }
+   ],
+   "cues": {
+    "reyes": {
+     "word": "reyes"
+    }
+   },
+   "spine": {
+    "LEVEL": {
+     "value": 9,
+     "at": {
+      "cue": "reyes"
+     }
+    }
+   }
+  },
+  {
+   "n": 5,
+   "voice": "narrator",
+   "text": "You lose at chess, forty times in a row, to a man named Slick.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "slick",
+       "mark": "across",
+       "face": "you",
+       "mood": "smug",
+       "pose": "point"
+      },
+      {
+       "id": "you",
+       "mark": "seat",
+       "face": "slick",
+       "mood": "worried",
+       "pose": "sit"
+      }
+     ],
+     "subject": "slick",
+     "location": "MESS HALL \u00b7 DAY 14",
+     "intro": {
+      "name": "SLICK",
+      "role": "CHESS HUSTLER",
+      "trait": "NEVER LOST A GAME",
+      "stat": "OWES 30 PEOPLE COOKIES",
+      "score": 6
+     }
+    }
+   ],
+   "cues": {
+    "forty": {
+     "word": "forty"
+    }
+   },
+   "spine": {
+    "LEVEL": {
+     "value": 15,
+     "at": {
+      "cue": "forty"
+     }
+    }
+   }
+  },
+  {
+   "n": 6,
+   "voice": "slick",
+   "text": "Checkmate. Again. That's forty in a row, champ. You want to make it forty-one?",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "slick",
+       "mark": "across",
+       "face": "camera",
+       "mood": "smug"
+      }
+     ],
+     "subject": "slick",
+     "crowd": {
+      "mood": "happy",
+      "lookAt": "slick"
+     }
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "voice": "narrator",
+   "text": "Yes. Yes, you do. Ding. Ding. Ding.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "seat",
+       "face": "camera",
+       "mood": "happy",
+       "pose": "sit"
+      }
+     ],
+     "subject": "you",
+     "words": [
+      {
+       "at": {
+        "cue": "ding#1"
+       },
+       "text": "DING",
+       "color": "mint",
+       "x": 30,
+       "y": 35
+      },
+      {
+       "at": {
+        "cue": "ding#2"
+       },
+       "text": "DING",
+       "color": "mint",
+       "x": 50,
+       "y": 28
+      },
+      {
+       "at": {
+        "cue": "ding#3"
+       },
+       "text": "DING",
+       "color": "mint",
+       "x": 70,
+       "y": 35
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "ding#3": {
+     "word": "ding",
+     "nth": 2
+    },
+    "ding#2": {
+     "word": "ding",
+     "nth": 1
+    },
+    "ding#1": {
+     "word": "ding",
+     "nth": 0
+    }
+   },
+   "spine": {
+    "LEVEL": {
+     "value": 18,
+     "at": {
+      "cue": "ding#3"
+     }
+    }
+   }
+  },
+  {
+   "n": 8,
+   "voice": "narrator",
+   "text": "Your level keeps going up. Your health keeps going down. You are covered in bruises, and everyone in the block thinks you have lost your mind.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard",
+     "cam": "wide",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "center",
+       "face": "camera",
+       "mood": "worried"
+      },
+      {
+       "id": "hooper",
+       "mark": "court",
+       "face": "you",
+       "mood": "shocked"
+      }
+     ],
+     "crowd": {
+      "mood": "shocked",
+      "lookAt": "you"
+     }
+    }
+   ],
+   "cues": {
+    "bruises": {
+     "word": "bruises"
+    }
+   },
+   "spine": {
+    "HP": {
+     "value": 41,
+     "at": {
+      "cue": "bruises"
+     }
+    }
+   }
+  },
+  {
+   "n": 9,
+   "voice": "reyes",
+   "text": "Let me guess. You fell down the stairs again.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "reyes",
+       "mark": "guard",
+       "face": "you",
+       "mood": "neutral",
+       "pose": "point"
+      },
+      {
+       "id": "you",
+       "mark": "hall",
+       "face": "reyes",
+       "mood": "worried"
+      }
+     ],
+     "subject": "reyes"
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "voice": "narrator",
+   "text": "Eleven times this week, officer. They are very dangerous stairs.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "hall",
+       "face": "reyes",
+       "mood": "worried",
+       "pose": "shrug"
+      }
+     ],
+     "subject": "you"
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "voice": "reyes",
+   "text": "We are on the ground floor.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "reyes",
+       "mark": "guard",
+       "face": "camera",
+       "mood": "neutral"
+      }
+     ],
+     "subject": "reyes"
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "voice": "narrator",
+   "text": "Want to see how it ends? Full episode. Tap the link below.",
+   "shots": [
+    {
+     "kind": "stamp",
+     "text": "FULL EPISODE \u2193",
+     "sub": "TAP THE LINK BELOW",
+     "bg": "#1B1F3B"
+    }
+   ]
+  }
+ ],
+ "teaserOf": "ep01-lose-level-prison"
+}

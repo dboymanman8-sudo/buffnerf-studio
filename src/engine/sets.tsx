@@ -13,6 +13,7 @@ export type SetDef = {
   wide: {pos: [number, number, number]; target: [number, number, number]};
   bg: string;
   ambience: string; // sfx tag for room tone
+  uniform?: string; // extras all wear this color (e.g. prison jumpsuits)
 };
 
 const seatsAround = (tables: [number, number][], angles: number[][]): Seat[] =>
@@ -262,7 +263,402 @@ const Classroom: React.FC = () => (
   </group>
 );
 
+// ---------- 1969 MISSION CONTROL ----------
+const MC_ROWS = [-2.6, -1.0, 0.6, 2.2]; // console rows, front (near screens) to back
+const MC_COLS = [-4.8, -2.4, 0, 2.4, 4.8];
+const Console: React.FC<{x: number; z: number}> = ({x, z}) => (
+  <group position={[x, 0, z]}>
+    <Box p={[0, 0.45, 0]} s={[2.2, 0.9, 0.7]} c="#8d949c" />
+    <Box p={[0, 1.08, -0.18]} s={[2.2, 0.4, 0.35]} c="#6f767e" r={0} />
+    {[-0.65, 0, 0.65].map((dx) => (
+      <group key={dx}>
+        <mesh position={[x * 0 + dx, 1.1, 0.0]} rotation={[-0.45, 0, 0]}>
+          <planeGeometry args={[0.46, 0.3]} />
+          <meshBasicMaterial color="#1d2a24" />
+        </mesh>
+        <mesh position={[dx, 1.1, 0.006]} rotation={[-0.45, 0, 0]}>
+          <planeGeometry args={[0.38, 0.22]} />
+          <meshBasicMaterial color={dx === 0 ? '#9dffb0' : '#5fdc8a'} transparent opacity={0.85} />
+        </mesh>
+      </group>
+    ))}
+    {[-0.9, -0.75, 0.75, 0.9].map((dx, i) => (
+      <mesh key={i} position={[dx, 0.92, 0.33]}>
+        <sphereGeometry args={[0.03, 8, 6]} />
+        <meshBasicMaterial color={['#ff5a5f', '#ffd23f', '#47E1D0', '#ffd23f'][i]} />
+      </mesh>
+    ))}
+  </group>
+);
+const MissionControl: React.FC = () => {
+  const screen = useMemo(
+    () =>
+      canvasTex(1024, 512, (c) => {
+        c.fillStyle = '#0d1b2e';
+        c.fillRect(0, 0, 1024, 512);
+        c.strokeStyle = '#2f6fe4';
+        c.lineWidth = 2;
+        for (let i = 0; i < 1024; i += 64) {
+          c.beginPath(); c.moveTo(i, 0); c.lineTo(i, 512); c.stroke();
+        }
+        for (let j = 0; j < 512; j += 64) {
+          c.beginPath(); c.moveTo(0, j); c.lineTo(1024, j); c.stroke();
+        }
+        c.strokeStyle = '#ffd23f';
+        c.lineWidth = 6;
+        c.beginPath();
+        for (let x = 0; x <= 1024; x += 8) c.lineTo(x, 380 - Math.sin(x / 160) * 120 - x * 0.12);
+        c.stroke();
+        c.fillStyle = '#ffffff';
+        c.font = '900 44px Mont, sans-serif';
+        c.fillText('LUNAR DESCENT · EAGLE', 30, 60);
+      }),
+    []
+  );
+  const clock = useMemo(
+    () =>
+      canvasTex(1024, 192, (c) => {
+        c.fillStyle = '#101010';
+        c.fillRect(0, 0, 1024, 192);
+        c.fillStyle = '#ff5a3c';
+        c.font = '900 110px Mont, monospace';
+        c.textAlign = 'center';
+        c.fillText('102:45:40', 512, 140);
+      }),
+    []
+  );
+  return (
+    <group>
+      <Room floorA="#3a4152" floorB="#343a4a" wall="#2b3140" side="#262b38" stripe="#47E1D0" floorTex="carpet" tile={12} />
+      {/* screen wall */}
+      <mesh position={[0, 2.7, -4.96]}>
+        <planeGeometry args={[7.2, 3.0]} />
+        <meshBasicMaterial map={screen} toneMapped={false} />
+      </mesh>
+      {[-5.6, 5.6].map((x) => (
+        <group key={x}>
+          <mesh position={[x, 2.7, -4.96]}>
+            <planeGeometry args={[3.2, 2.2]} />
+            <meshBasicMaterial color="#10263a" />
+          </mesh>
+          <Sign text={[x < 0 ? 'ALT 33,500 FT' : 'VEL 5,560 FT/S', x < 0 ? 'RANGE 192 NM' : 'GO / NO-GO']} w={3.0} h={1.6} bg="#10263a" fg="#9dffb0" size={70} position={[x, 2.7, -4.95]} />
+        </group>
+      ))}
+      <mesh position={[0, 4.45, -4.95]}>
+        <planeGeometry args={[3.6, 0.68]} />
+        <meshBasicMaterial map={clock} toneMapped={false} />
+      </mesh>
+      {/* tiered console rows */}
+      {MC_ROWS.map((z, r) => (
+        <group key={z}>
+          {MC_COLS.map((x) => (
+            <Console key={x} x={x} z={z} />
+          ))}
+        </group>
+      ))}
+      <Plant x={-7.3} z={3.6} s={0.9} />
+    </group>
+  );
+};
+const MC_SEATS: Seat[] = [];
+MC_ROWS.forEach((z, r) =>
+  MC_COLS.forEach((x, c) => {
+    if ((r === 1 && c === 2) || (r === 0 && c === 3) || (r === 2 && c === 2)) return; // keep hero/cast spots free
+    MC_SEATS.push({pos: [x + (c % 2 ? 0.45 : -0.45), z + 0.75] as [number, number], face: Math.PI, chair: '#2b2f45'});
+  })
+);
+
+// ---------- PRISON: MESS HALL ----------
+const MESS_TABLES: [number, number][] = [[-3.8, -1.6], [1.0, -1.6], [-3.8, 1.4], [1.0, 1.4]];
+const MessTable: React.FC<{x: number; z: number}> = ({x, z}) => (
+  <group position={[x, 0, z]}>
+    <Box p={[0, 0.74, 0]} s={[3.0, 0.08, 0.9]} c="#b8bec6" />
+    <Box p={[0, 0.37, 0]} s={[0.12, 0.74, 0.12]} c="#6b7280" />
+    <Box p={[0, 0.42, 0.78]} s={[3.0, 0.07, 0.34]} c="#9aa1ab" />
+    <Box p={[0, 0.42, -0.78]} s={[3.0, 0.07, 0.34]} c="#9aa1ab" />
+    {[-0.9, 0.2, 1.1].map((tx, i) => (
+      <group key={i} position={[tx, 0.8, i % 2 ? -0.22 : 0.22]}>
+        <Box p={[0, 0, 0]} s={[0.46, 0.03, 0.32]} c="#e7d9b8" />
+        <mesh position={[-0.08, 0.04, 0]}>
+          <sphereGeometry args={[0.07, 10, 8]} />
+          <L c={['#b5773b', '#7fae4c', '#e0c35a'][i]} />
+        </mesh>
+      </group>
+    ))}
+  </group>
+);
+const MessHall: React.FC = () => (
+  <group>
+    <Room floorA="#a9a59a" floorB="#9f9b90" wall="#d9d4c3" side="#cfc9b6" stripe="#FF8A3D" floorTex="checker" tile={18} />
+    {/* serving line */}
+    <Box p={[4.4, 0.5, -4.3]} s={[5.0, 1.0, 0.9]} c="#c4c9d0" />
+    <Box p={[4.4, 1.04, -4.3]} s={[5.1, 0.08, 1.0]} c="#8d949c" />
+    {[2.6, 3.8, 5.0, 6.2].map((x, i) => (
+      <mesh key={x} position={[x, 1.1, -4.3]}>
+        <boxGeometry args={[0.9, 0.06, 0.6]} />
+        <L c={['#c98b4f', '#8fbf5a', '#e8d27a', '#b8553f'][i]} />
+      </mesh>
+    ))}
+    <Box p={[4.4, 2.0, -4.6]} s={[5.0, 0.08, 0.5]} c="#8d949c" />
+    <Sign text={['MESS HALL']} w={3.2} h={0.6} bg="#1B1F3B" fg="#FF8A3D" size={90} position={[-2.0, 3.7, -4.96]} />
+    <Sign text={['NO TRADING FOOD', 'NO FIGHTING']} w={2.8} h={1.0} bg="#fff8e6" fg="#c0392b" size={46} position={[-5.4, 2.4, -4.96]} />
+    <Sign text={['MENU: MYSTERY LOAF']} w={3.4} h={0.5} bg="#fff8e6" fg="#1B1F3B" size={50} position={[4.4, 2.7, -4.96]} />
+    {MESS_TABLES.map(([x, z]) => (
+      <MessTable key={`${x}${z}`} x={x} z={z} />
+    ))}
+    {/* high barred windows */}
+    {[-3.0, 1.2].map((z) => (
+      <group key={z} position={[-7.97, 3.4, z]} rotation={[0, Math.PI / 2, 0]}>
+        <mesh>
+          <planeGeometry args={[1.8, 0.8]} />
+          <meshBasicMaterial color="#cfe9ff" />
+        </mesh>
+        {[-0.6, -0.2, 0.2, 0.6].map((bx) => (
+          <mesh key={bx} position={[bx, 0, 0.02]}>
+            <planeGeometry args={[0.05, 0.8]} />
+            <meshBasicMaterial color="#2b2f45" />
+          </mesh>
+        ))}
+      </group>
+    ))}
+    {/* clock */}
+    <mesh position={[1.6, 3.6, -4.96]}>
+      <circleGeometry args={[0.35, 32]} />
+      <meshBasicMaterial color="#ffffff" />
+    </mesh>
+    <mesh position={[1.6, 3.6, -4.955]}>
+      <ringGeometry args={[0.33, 0.38, 32]} />
+      <meshBasicMaterial color="#1B1F3B" />
+    </mesh>
+  </group>
+);
+const MESS_SEATS: Seat[] = [];
+MESS_TABLES.forEach(([x, z], ti) =>
+  [-1.1, 0, 1.1].forEach((dx, k) => {
+    if (ti === 0 && k === 1) return; // hero's spot
+    if (ti === 1 && k === 0) return; // cast spot
+    MESS_SEATS.push({pos: [x + dx, z + 0.78], face: Math.PI});
+    if ((k + ti) % 2 === 0) MESS_SEATS.push({pos: [x + dx, z - 0.78], face: 0});
+  })
+);
+
+// ---------- PRISON: YARD ----------
+const Yard: React.FC = () => {
+  const fence = useMemo(
+    () =>
+      canvasTex(256, 256, (c) => {
+        c.clearRect(0, 0, 256, 256);
+        c.strokeStyle = '#9aa3ad';
+        c.lineWidth = 6;
+        for (let i = -256; i < 512; i += 32) {
+          c.beginPath(); c.moveTo(i, 0); c.lineTo(i + 256, 256); c.stroke();
+          c.beginPath(); c.moveTo(i + 256, 0); c.lineTo(i, 256); c.stroke();
+        }
+      }, [10, 2]),
+    []
+  );
+  const ground = useMemo(
+    () =>
+      canvasTex(256, 256, (c) => {
+        c.fillStyle = '#b9a98c';
+        c.fillRect(0, 0, 256, 256);
+        c.fillStyle = '#ab9b7e';
+        for (let i = 0; i < 60; i++) c.fillRect((i * 73) % 256, (i * 151) % 256, 10, 6);
+      }, [8, 6]),
+    []
+  );
+  return (
+    <group>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -1]}>
+        <planeGeometry args={[30, 20]} />
+        <meshLambertMaterial map={ground} />
+      </mesh>
+      {/* basketball court slab */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[3.6, 0.01, -1.8]}>
+        <planeGeometry args={[6, 5]} />
+        <L c="#8d949c" />
+      </mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[3.6, 0.02, -1.8]}>
+        <ringGeometry args={[1.1, 1.18, 40]} />
+        <meshBasicMaterial color="#f6e7cf" />
+      </mesh>
+      {/* sky + far wall + towers */}
+      <mesh position={[0, 6, -14]}>
+        <planeGeometry args={[60, 16]} />
+        <meshBasicMaterial color="#9fd3f5" />
+      </mesh>
+      <Box p={[0, 1.6, -9]} s={[30, 3.2, 0.6]} c="#c9c2b0" />
+      {[-8, 8].map((x) => (
+        <group key={x}>
+          <Box p={[x, 3.2, -9]} s={[1.4, 6.4, 1.4]} c="#b5ad99" />
+          <Box p={[x, 6.6, -9]} s={[2.0, 0.9, 2.0]} c="#3a3f4b" />
+          <mesh position={[x, 6.6, -7.98]}>
+            <planeGeometry args={[1.6, 0.5]} />
+            <meshBasicMaterial color="#fff6c2" />
+          </mesh>
+        </group>
+      ))}
+      {/* chain-link fence */}
+      <mesh position={[0, 1.6, -5]}>
+        <planeGeometry args={[30, 3.2]} />
+        <meshBasicMaterial map={fence} transparent side={THREE.DoubleSide} />
+      </mesh>
+      {[-12, -8, -4, 0, 4, 8, 12].map((x) => (
+        <mesh key={x} position={[x, 1.6, -5]}>
+          <cylinderGeometry args={[0.05, 0.05, 3.2, 8]} />
+          <L c="#6b7280" />
+        </mesh>
+      ))}
+      {/* hoop */}
+      <Box p={[3.6, 1.5, -4.4]} s={[0.12, 3.0, 0.12]} c="#3a3f4b" />
+      <Box p={[3.6, 3.1, -4.15]} s={[1.2, 0.8, 0.06]} c="#ffffff" />
+      <mesh position={[3.6, 2.85, -3.85]} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[0.2, 0.025, 8, 20]} />
+        <meshBasicMaterial color="#FF5A5F" />
+      </mesh>
+      {/* weight pit */}
+      <Box p={[-4.2, 0.35, -2.6]} s={[1.6, 0.12, 0.5]} c="#2b2f45" />
+      <Box p={[-4.2, 0.17, -2.6]} s={[0.16, 0.34, 0.4]} c="#6b7280" />
+      {[-5.0, -3.4].map((x) => (
+        <Box key={x} p={[x, 0.5, -3.1]} s={[0.1, 1.0, 0.1]} c="#6b7280" />
+      ))}
+      <mesh position={[-4.2, 1.0, -3.1]} rotation={[0, 0, Math.PI / 2]}>
+        <cylinderGeometry args={[0.03, 0.03, 2.0, 8]} />
+        <L c="#9aa1ab" />
+      </mesh>
+      {[-5.05, -3.35].map((x) => (
+        <mesh key={x} position={[x, 1.0, -3.1]} rotation={[0, 0, Math.PI / 2]}>
+          <cylinderGeometry args={[0.28, 0.28, 0.12, 20]} />
+          <L c="#1b1b24" />
+        </mesh>
+      ))}
+      {/* bleachers */}
+      {[0, 1, 2].map((r) => (
+        <Box key={r} p={[-6.4, 0.25 + r * 0.35, 0.4 - r * 0.5]} s={[3.0, 0.12, 0.45]} c="#8a6a45" />
+      ))}
+    </group>
+  );
+};
+const YARD_SEATS: Seat[] = [-7.4, -6.6, -5.6].flatMap((x, i) => [{pos: [x, 0.4 - (i % 3) * 0.5] as [number, number], face: 0}]);
+
+// ---------- PRISON: CELL BLOCK ----------
+const CELL_X = [-5.6, -2.8, 0, 2.8, 5.6];
+const CellBlock: React.FC = () => (
+  <group>
+    <Room floorA="#9ea3a8" floorB="#959a9f" wall="#cfd3d6" side="#c3c8cc" stripe="#FF8A3D" floorTex="plain" tile={10} />
+    {CELL_X.map((x, i) => (
+      <group key={x}>
+        {/* side walls of each cell */}
+        <Box p={[x - 1.4, 1.6, -3.75]} s={[0.15, 3.2, 2.5]} c="#bfc4c8" />
+        {i === CELL_X.length - 1 && <Box p={[x + 1.4, 1.6, -3.75]} s={[0.15, 3.2, 2.5]} c="#bfc4c8" />}
+        {/* bunk */}
+        <Box p={[x - 0.7, 0.45, -4.3]} s={[1.2, 0.14, 0.8]} c="#7f8a93" />
+        <Box p={[x - 0.7, 0.55, -4.3]} s={[1.1, 0.08, 0.7]} c={i % 2 ? '#e8e2d2' : '#cfd9e6'} />
+        <Box p={[x - 0.7, 1.45, -4.3]} s={[1.2, 0.14, 0.8]} c="#7f8a93" />
+        <Box p={[x + 0.85, 0.3, -4.6]} s={[0.4, 0.6, 0.4]} c="#d8dde2" />
+        {/* bars */}
+        {Array.from({length: 13}, (_, b) => (
+          <mesh key={b} position={[x - 1.3 + b * 0.217, 1.6, -2.5]}>
+            <cylinderGeometry args={[0.025, 0.025, 3.2, 6]} />
+            <L c="#3a3f4b" />
+          </mesh>
+        ))}
+        <Box p={[x, 3.15, -2.5]} s={[2.8, 0.1, 0.1]} c="#3a3f4b" />
+        <Box p={[x, 1.1, -2.5]} s={[2.8, 0.06, 0.06]} c="#3a3f4b" />
+        <Sign text={[`C-${12 + i}`]} w={0.6} h={0.28} bg="#1B1F3B" fg="#ffffff" size={60} position={[x, 3.35, -2.45]} />
+      </group>
+    ))}
+    <Sign text={['BLOCK C']} w={2.4} h={0.55} bg="#FF8A3D" fg="#1B1F3B" size={90} position={[-7.96, 3.4, 0]} rotY={Math.PI / 2} />
+    {/* overhead lamps */}
+    {[-4, 0, 4].map((x) => (
+      <mesh key={x} position={[x, 4.4, 0]}>
+        <boxGeometry args={[1.4, 0.08, 0.3]} />
+        <meshBasicMaterial color="#fffbe6" />
+      </mesh>
+    ))}
+  </group>
+);
+
 export const SETS: Record<string, SetDef> = {
+  mess: {
+    name: 'MESS HALL',
+    uniform: '#FF8A3D',
+    Component: MessHall,
+    marks: {
+      seat: {pos: [-3.8, -0.82], face: Math.PI},
+      across: {pos: [0, -2.38], face: 0},
+      table2: {pos: [1.0, -0.82], face: Math.PI},
+      line: {pos: [3.2, -3.3], face: Math.PI},
+      line2: {pos: [4.6, -3.3], face: Math.PI},
+      aisle: {pos: [-1.4, 0], face: Math.PI / 2},
+      center: {pos: [-1.4, -0.2], face: 0},
+      door: {pos: [6.5, 2.2], face: -2.4},
+      floor: {pos: [-1.2, 0.3], face: 0},
+    },
+    seats: MESS_SEATS,
+    wide: {pos: [6.0, 4.0, 6.6], target: [-1, 0.6, -1.5]},
+    bg: '#d9d4c3',
+    ambience: 'ambience',
+  },
+  yard: {
+    name: 'THE YARD',
+    uniform: '#FF8A3D',
+    Component: Yard,
+    marks: {
+      bench: {pos: [-4.2, -2.0], face: 0},
+      pit: {pos: [-3.0, -1.6], face: -0.8},
+      court: {pos: [3.6, -1.2], face: 0},
+      court2: {pos: [2.0, -0.6], face: 1.2},
+      center: {pos: [0, 0.6], face: 0},
+      fight_a: {pos: [-0.9, 0.2], face: Math.PI / 2},
+      fight_b: {pos: [0.9, 0.2], face: -Math.PI / 2},
+      fence: {pos: [0.5, -4.2], face: 0},
+      gate: {pos: [6.5, 2.2], face: -2.4},
+      floor: {pos: [-0.9, 0.6], face: 0},
+    },
+    seats: YARD_SEATS,
+    wide: {pos: [6.5, 4.2, 7.8], target: [-0.5, 0.8, -2.0]},
+    bg: '#9fd3f5',
+    ambience: 'ambience',
+  },
+  cell: {
+    name: 'CELL BLOCK C',
+    uniform: '#FF8A3D',
+    Component: CellBlock,
+    marks: {
+      bunk: {pos: [-0.7, -3.6], face: 0},
+      cellmate: {pos: [0.6, -3.7], face: -0.6},
+      bars: {pos: [0, -2.9], face: 0},
+      hall: {pos: [0, -1.4], face: Math.PI},
+      hall_l: {pos: [-2.6, -1.4], face: Math.PI / 2},
+      hall_r: {pos: [2.6, -1.4], face: -Math.PI / 2},
+      guard: {pos: [3.4, -0.6], face: -2.2},
+      door: {pos: [6.5, 2.0], face: -2.4},
+    },
+    seats: [],
+    wide: {pos: [4.2, 3.0, 4.4], target: [-0.6, 1.1, -2.6]},
+    bg: '#cfd3d6',
+    ambience: 'ambience',
+  },
+  mission: {
+    name: 'MISSION CONTROL · HOUSTON · 1969',
+    Component: MissionControl,
+    marks: {
+      guidance: {pos: [2.4, -1.85], face: Math.PI}, // the "trench" row, standing at a console
+      flight: {pos: [0, 1.35], face: Math.PI},
+      back: {pos: [0, 3.4], face: Math.PI},
+      door: {pos: [6.6, 3.6], face: -2.4},
+      aisle: {pos: [-6.5, 0.2], face: Math.PI / 2},
+      aisle_front: {pos: [-6.5, -2.0], face: Math.PI / 2},
+      hide: {pos: [0, -0.25], face: Math.PI}, // crouched behind row 2
+      screen: {pos: [0, -3.9], face: 0},
+      lab: {pos: [-3.0, 3.4], face: 0.5},
+    },
+    seats: MC_SEATS,
+    wide: {pos: [6.5, 4.6, 7.2], target: [-0.5, 1.2, -2.2]},
+    bg: '#2b3140',
+    ambience: 'ambience',
+  },
   cafe: {
     name: 'CORNER CAFÉ',
     Component: Cafe,
