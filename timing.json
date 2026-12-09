@@ -1,0 +1,151 @@
+{
+ "shots": [
+  {
+   "dur": 90,
+   "segments": [
+    {
+     "file": "audio/vo/s00_0.mp3",
+     "startFrame": 10,
+     "text": "You wake up with one new rule."
+    }
+   ],
+   "cues": {}
+  },
+  {
+   "dur": 137,
+   "segments": [
+    {
+     "file": "audio/vo/s01_0.mp3",
+     "startFrame": 10,
+     "text": "Every time you say sorry... you lose ten percent of your height."
+    }
+   ],
+   "cues": {}
+  },
+  {
+   "dur": 92,
+   "segments": [
+    {
+     "file": "audio/vo/s02_0.mp3",
+     "startFrame": 10,
+     "text": "Easy. You'll just never say it."
+    }
+   ],
+   "cues": {}
+  },
+  {
+   "dur": 87,
+   "segments": [
+    {
+     "file": "audio/vo/s03_0.mp3",
+     "startFrame": 10,
+     "text": "Then someone walks straight into you."
+    }
+   ],
+   "cues": {
+    "bump": 51
+   }
+  },
+  {
+   "dur": 78,
+   "segments": [
+    {
+     "file": "audio/vo/s04_0.mp3",
+     "startFrame": 15,
+     "text": "Sorry!"
+    }
+   ],
+   "cues": {
+    "sorry0": 15
+   }
+  },
+  {
+   "dur": 177,
+   "segments": [
+    {
+     "file": "audio/vo/s05_0.mp3",
+     "startFrame": 10,
+     "text": "It wasn't even your fault. And just like that, you're a hundred and fifty-eight centimeters."
+    }
+   ],
+   "cues": {}
+  },
+  {
+   "dur": 134,
+   "segments": [
+    {
+     "file": "audio/vo/s06_0.mp3",
+     "startFrame": 10,
+     "text": "This is Bea. She has never spelled a name right in her life."
+    }
+   ],
+   "cues": {}
+  },
+  {
+   "dur": 156,
+   "segments": [
+    {
+     "file": "audio/vo/s07_0.mp3",
+     "startFrame": 10,
+     "text": "Large oat latte for... Krevin?"
+    },
+    {
+     "file": "audio/vo/s07_1.mp3",
+     "startFrame": 85,
+     "text": "You open your mouth to correct her..."
+    }
+   ],
+   "cues": {
+    "krevin": 58
+   }
+  },
+  {
+   "dur": 102,
+   "segments": [
+    {
+     "file": "audio/vo/s08_0.mp3",
+     "startFrame": 9,
+     "text": "Sorry, sorry, I think that's... sorry."
+    }
+   ],
+   "cues": {
+    "sorry1": 9,
+    "sorry2": 23,
+    "sorry3": 65
+   }
+  },
+  {
+   "dur": 96,
+   "segments": [
+    {
+     "file": "audio/vo/s09_0.mp3",
+     "startFrame": 10,
+     "text": "Now the whole caf\u00e9 is staring at you."
+    }
+   ],
+   "cues": {}
+  },
+  {
+   "dur": 179,
+   "segments": [
+    {
+     "file": "audio/vo/s10_0.mp3",
+     "startFrame": 10,
+     "text": "So. Do you apologize to every single person in this room... or never say sorry again?"
+    }
+   ],
+   "cues": {}
+  },
+  {
+   "dur": 114,
+   "segments": [
+    {
+     "file": "audio/vo/s11_0.mp3",
+     "startFrame": 10,
+     "text": "What would you do? Tell me in the comments."
+    }
+   ],
+   "cues": {}
+  }
+ ]
+}

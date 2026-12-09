@@ -1,0 +1,34 @@
+import {Composition, Still} from 'remotion';
+import {Episode} from './Episode';
+import {TOTAL, FPS} from './episode';
+import {NameBoard} from './brand/NameBoard';
+import {BNAvatar, BNBanner, BNLogo, BNSting, BNWatermark, BNWide, BrandBoard, SeriesCard, SeriesThumb} from './brand/BuffNerf';
+import {Avatar, Banner, HeroSheet, Logo, Sting, Thumb, Watermark} from './brand/Brand';
+export const Root = () => (
+  <>
+    <Composition id="Pilot" component={Episode} durationInFrames={TOTAL} fps={FPS} width={1920} height={1080} defaultProps={{captions: true}} />
+    <Composition id="Sting" component={Sting} durationInFrames={75} fps={30} width={1920} height={1080} />
+    <Still id="Avatar" component={Avatar} width={800} height={800} />
+    <Still id="Banner" component={Banner} width={2560} height={1440} />
+    <Still id="Logo" component={Logo} width={2000} height={800} />
+    <Still id="LogoDark" component={Logo} width={2000} height={800} defaultProps={{dark: true}} />
+    <Still id="Watermark" component={Watermark} width={150} height={150} />
+    <Still id="HeroSheet" component={HeroSheet} width={1920} height={1080} />
+    <Still id="BNAvatar" component={BNAvatar} width={800} height={800} />
+    <Still id="BNBanner" component={BNBanner} width={2560} height={1440} />
+    <Still id="BNLogo" component={BNLogo} width={2000} height={1000} />
+    <Still id="BNLogoDark" component={BNLogo} width={2000} height={1000} defaultProps={{dark: true}} />
+    <Still id="BNWide" component={BNWide} width={2200} height={500} />
+    <Still id="BNWatermark" component={BNWatermark} width={150} height={150} />
+    <Still id="BrandBoard" component={BrandBoard} width={1920} height={1080} />
+    <Still id="ThumbBrain" component={SeriesThumb} width={1280} height={720} defaultProps={{k: 'brain'}} />
+    <Still id="ThumbSocial" component={SeriesThumb} width={1280} height={720} defaultProps={{k: 'social'}} />
+    <Still id="ThumbEra" component={SeriesThumb} width={1280} height={720} defaultProps={{k: 'era'}} />
+    <Composition id="BNSting" component={BNSting} durationInFrames={72} fps={30} width={1920} height={1080} />
+    <Composition id="CardBrain" component={SeriesCard} durationInFrames={60} fps={30} width={1920} height={1080} defaultProps={{k: 'brain', title: 'WHAT IF YOU HAD 500 IQ IN A CASINO?', ep: 'EPISODE 1'}} />
+    <Composition id="CardSocial" component={SeriesCard} durationInFrames={60} fps={30} width={1920} height={1080} defaultProps={{k: 'social', title: 'WHAT IF YOU SAW EVERYONE’S RATING?', ep: 'EPISODE 1'}} />
+    <Composition id="CardEra" component={SeriesCard} durationInFrames={60} fps={30} width={1920} height={1080} defaultProps={{k: 'era', title: 'WHAT IF YOUR PHONE WOKE UP IN 1985?', ep: 'EPISODE 1'}} />
+    <Still id="NameBoard" component={NameBoard} width={1920} height={1080} />
+    <Still id="Thumb" component={Thumb} width={1280} height={720} />
+  </>
+);
