@@ -1,0 +1,605 @@
+{
+ "version": 1,
+ "topics": [
+  {
+   "id": "brain-01",
+   "series": "brain",
+   "slug": "iq-casino",
+   "title": "What If You Had 500 IQ in a Casino?",
+   "buff": "You can count every card and calculate every odd instantly.",
+   "nerf": "Every time you win, the casino’s suspicion meter rises; at 100% you’re banned for life.",
+   "setting": [
+    "casino floor",
+    "security office",
+    "parking lot"
+   ],
+   "meter": "CHIPS $100 → $250,000 · SUSPICION 0% → 99%",
+   "fact": "Card counting is legal in the US, but casinos can refuse service to counters (verify Nevada rules).",
+   "short_choice": {
+    "A": "Cash out now with $250,000",
+    "B": "Play one more hand for $1,000,000"
+   },
+   "status": "queued"
+  },
+  {
+   "id": "brain-02",
+   "series": "brain",
+   "slug": "perfect-memory",
+   "title": "What If You Could Never Forget Anything?",
+   "buff": "Perfect recall of every page, face and conversation.",
+   "nerf": "You can’t forget the bad stuff either: every embarrassing moment replays in full HD.",
+   "setting": [
+    "home",
+    "school exam hall",
+    "family dinner"
+   ],
+   "meter": "MEMORIES STORED 0 → 9,999,999 · CRINGE 0% → 100%",
+   "fact": "Highly Superior Autobiographical Memory (HSAM) has only a few dozen documented cases (verify count and source).",
+   "short_choice": {
+    "A": "Delete your best memory to erase your worst",
+    "B": "Keep everything forever"
+   },
+   "status": "queued"
+  },
+  {
+   "id": "brain-03",
+   "series": "brain",
+   "slug": "reaction-10x",
+   "title": "What If Your Reaction Time Was 10x Faster?",
+   "buff": "You react in a fraction of a second; dodging, catching, gaming at superhuman speed.",
+   "nerf": "Time feels 10x slower: a 10-minute wait feels like 100 minutes.",
+   "setting": [
+    "school hallway",
+    "basketball court",
+    "arcade"
+   ],
+   "meter": "REACTION 250ms → 25ms · BOREDOM 0% → 100%",
+   "fact": "Typical human visual reaction time is around 200–250 ms (verify source).",
+   "short_choice": {
+    "A": "Go pro at esports",
+    "B": "Become a stunt double"
+   },
+   "status": "queued"
+  },
+  {
+   "id": "brain-04",
+   "series": "brain",
+   "slug": "learn-1-hour",
+   "title": "What If You Could Learn Any Skill in One Hour?",
+   "buff": "Any skill mastered after one hour of practice.",
+   "nerf": "Each new skill erases one you already had, chosen at random.",
+   "setting": [
+    "home",
+    "music store",
+    "hospital training room"
+   ],
+   "meter": "SKILLS 12 → 12 (always) · LOST: ???",
+   "fact": "The popular “10,000-hour rule” traces back to research by Anders Ericsson (verify and summarise fairly).",
+   "short_choice": {
+    "A": "Learn surgery and forget how to drive",
+    "B": "Learn guitar and forget how to swim"
+   },
+   "status": "queued"
+  },
+  {
+   "id": "brain-05",
+   "series": "brain",
+   "slug": "iq-gameshow",
+   "title": "What If You Had 500 IQ on a Game Show?",
+   "buff": "You know every answer before the host finishes reading.",
+   "nerf": "Each correct answer costs you 10 IQ points, permanently.",
+   "setting": [
+    "TV studio",
+    "green room",
+    "home"
+   ],
+   "meter": "IQ 500 → 110 · WINNINGS $0 → $2,000,000",
+   "fact": "Ken Jennings won 74 consecutive Jeopardy! games in 2004 (verify).",
+   "short_choice": {
+    "A": "Answer the final question and drop to IQ 100",
+    "B": "Walk away a genius with half the money"
+   },
+   "status": "queued"
+  },
+  {
+   "id": "brain-06",
+   "series": "brain",
+   "slug": "speed-reader",
+   "title": "What If You Could Read 1,000 Words Per Second?",
+   "buff": "You read entire libraries in an afternoon.",
+   "nerf": "You can’t stop reading any text you see, ever: signs, labels, screens.",
+   "setting": [
+    "library",
+    "city street",
+    "supermarket"
+   ],
+   "meter": "WORDS READ 0 → 50,000,000 · HEADACHE 0% → 100%",
+   "fact": "Average adult silent reading speed is roughly 240 words per minute (Brysbaert 2019, verify).",
+   "short_choice": {
+    "A": "Wear a blindfold in public",
+    "B": "Live inside a library"
+   },
+   "status": "queued"
+  },
+  {
+   "id": "brain-07",
+   "series": "brain",
+   "slug": "iq-1929",
+   "title": "What If You Had 500 IQ on Wall Street in 1929?",
+   "buff": "You can see the crash coming months ahead.",
+   "nerf": "You must say every prediction out loud before you act on it.",
+   "setting": [
+    "1929 trading floor",
+    "speakeasy",
+    "bank lobby"
+   ],
+   "meter": "PORTFOLIO $1,000 → $5,000,000 · PANIC 0% → 100%",
+   "fact": "The Dow lost roughly 89% from its 1929 peak to its 1932 low (verify).",
+   "short_choice": {
+    "A": "Warn everyone and stay poor",
+    "B": "Stay quiet and get rich"
+   },
+   "status": "queued"
+  },
+  {
+   "id": "brain-08",
+   "series": "brain",
+   "slug": "brain-100",
+   "title": "What If Your Brain Ran at 100%?",
+   "buff": "Full-power thinking: instant maths, perfect focus.",
+   "nerf": "Your brain eats energy like a furnace; you must eat every 20 minutes or shut down.",
+   "setting": [
+    "school",
+    "pizza place",
+    "hospital"
+   ],
+   "meter": "BRAIN POWER 100% · ENERGY 100% → 3%",
+   "fact": "The brain is about 2% of body weight but uses about 20% of the body’s resting energy (verify).",
+   "short_choice": {
+    "A": "Turn it down to 50% forever",
+    "B": "Keep 100% and never stop eating"
+   },
+   "status": "queued"
+  },
+  {
+   "id": "brain-09",
+   "series": "brain",
+   "slug": "no-sleep",
+   "title": "What If You Never Needed Sleep Again?",
+   "buff": "Eight extra hours every day.",
+   "nerf": "Everyone else is asleep while you’re awake, and the nights feel endless and lonely.",
+   "setting": [
+    "bedroom",
+    "24-hour diner",
+    "empty city at night"
+   ],
+   "meter": "HOURS AWAKE 0 → 8,760 · LONELINESS 0% → 100%",
+   "fact": "Randy Gardner stayed awake about 264 hours in 1964 (verify).",
+   "short_choice": {
+    "A": "Use the nights to get rich",
+    "B": "Trade it back for normal sleep"
+   },
+   "status": "queued"
+  },
+  {
+   "id": "brain-10",
+   "series": "brain",
+   "slug": "solve-anything",
+   "title": "What If You Could Solve Any Problem Instantly?",
+   "buff": "Every puzzle, equation and mystery solved in seconds.",
+   "nerf": "You can never explain how you got the answer, so nobody believes you.",
+   "setting": [
+    "university lecture hall",
+    "police station",
+    "TV studio"
+   ],
+   "meter": "PROBLEMS SOLVED 0 → 1,000 · CREDIBILITY 100% → 0%",
+   "fact": "Fermat’s Last Theorem went unproven for about 358 years until Andrew Wiles in 1994–95 (verify).",
+   "short_choice": {
+    "A": "Prove it on live TV",
+    "B": "Solve things secretly forever"
+   },
+   "status": "queued"
+  },
+  {
+   "id": "social-01",
+   "series": "social",
+   "slug": "see-ratings",
+   "title": "What If You Could See Everyone’s Rating of You?",
+   "buff": "A number above every head: what they really think of you, 1–10.",
+   "nerf": "They can see their rating of you too, and they know you can see it.",
+   "setting": [
+    "office",
+    "break room",
+    "after-work party"
+   ],
+   "meter": "AVERAGE RATING 7.2 → 2.1 → ?",
+   "fact": "Research on “the liking gap” suggests people underestimate how much others like them after conversations (Boothby et al. 2018, verify).",
+   "short_choice": {
+    "A": "Turn the numbers off forever",
+    "B": "Keep them and fix every low score"
+   },
+   "status": "queued"
+  },
+  {
+   "id": "social-02",
+   "series": "social",
+   "slug": "hear-lies",
+   "title": "What If You Could Hear Every Lie as a Buzz?",
+   "buff": "Every lie anyone tells makes a loud buzz only you hear.",
+   "nerf": "You can’t lie either; if you try, everyone hears your buzz.",
+   "setting": [
+    "family dinner",
+    "living room",
+    "car ride"
+   ],
+   "meter": "LIES DETECTED 0 → 47 · FAMILY TRUST 100% → ?",
+   "fact": "Diary studies found people report telling about one to two lies a day on average (DePaulo et al. 1996, verify).",
+   "short_choice": {
+    "A": "Expose the biggest lie at the table",
+    "B": "Pretend you heard nothing"
+   },
+   "status": "queued"
+  },
+  {
+   "id": "social-03",
+   "series": "social",
+   "slug": "jealous-glow",
+   "title": "What If You Could See Who’s Jealous of You?",
+   "buff": "Jealous people glow green around you.",
+   "nerf": "The more people glow, the more bad luck finds you.",
+   "setting": [
+    "wedding",
+    "dance floor",
+    "parking lot"
+   ],
+   "meter": "JEALOUSY 0% → 85% · LUCK 100% → 5%",
+   "fact": "Find a solid psychology finding on envy and social comparison (e.g. Festinger’s social comparison theory, 1954).",
+   "short_choice": {
+    "A": "Give your best thing away",
+    "B": "Keep it and risk the bad luck"
+   },
+   "status": "queued"
+  },
+  {
+   "id": "social-04",
+   "series": "social",
+   "slug": "see-salaries",
+   "title": "What If You Could See Everyone’s Salary Above Their Head?",
+   "buff": "Every person’s exact income floats above them.",
+   "nerf": "Everyone can see yours, including your boss and your friends.",
+   "setting": [
+    "office",
+    "job interview room",
+    "friend’s birthday"
+   ],
+   "meter": "YOUR SALARY $48,000 · AWKWARDNESS 0% → 100%",
+   "fact": "Several US states now require salary ranges in job postings (e.g. Colorado from 2021; verify).",
+   "short_choice": {
+    "A": "Ask for a raise in front of everyone",
+    "B": "Quit and start your own company"
+   },
+   "status": "queued"
+  },
+  {
+   "id": "social-05",
+   "series": "social",
+   "slug": "friendship-timer",
+   "title": "What If You Could See How Long You’ll Know Everyone?",
+   "buff": "A countdown over each person: how long they’ll be in your life.",
+   "nerf": "Your best friend’s timer says 3 days.",
+   "setting": [
+    "college orientation",
+    "dorm",
+    "bus stop"
+   ],
+   "meter": "TIMER 3 days → 0",
+   "fact": "Research on friendship churn: e.g. a Dutch study suggesting people replace about half their network every seven years (Mollenhorst 2009, verify).",
+   "short_choice": {
+    "A": "Try to change the timer",
+    "B": "Spend all 3 days with them"
+   },
+   "status": "queued"
+  },
+  {
+   "id": "social-06",
+   "series": "social",
+   "slug": "thought-subtitles",
+   "title": "What If Everyone’s Thoughts Appeared as Subtitles?",
+   "buff": "You read people’s real thoughts like movie subtitles.",
+   "nerf": "Your thoughts show as subtitles too, in a job interview.",
+   "setting": [
+    "job interview room",
+    "elevator",
+    "office"
+   ],
+   "meter": "INTERVIEW SCORE 50% → ?",
+   "fact": "Interviewers form first impressions within minutes (find a fair, sourced figure).",
+   "short_choice": {
+    "A": "Tell the interviewer what they’re thinking",
+    "B": "Close your eyes and think of nothing"
+   },
+   "status": "queued"
+  },
+  {
+   "id": "social-07",
+   "series": "social",
+   "slug": "last-search",
+   "title": "What If You Could See Everyone’s Last Google Search?",
+   "buff": "The last thing anyone searched floats over their head.",
+   "nerf": "Yours floats too, on a first date.",
+   "setting": [
+    "restaurant",
+    "cinema",
+    "street"
+   ],
+   "meter": "CRINGE 0% → 100% · DATE SCORE 5/10",
+   "fact": "Google handles billions of searches per day (find a current, sourced figure).",
+   "short_choice": {
+    "A": "Laugh it off and show your search",
+    "B": "Fake an emergency and leave"
+   },
+   "status": "queued"
+  },
+  {
+   "id": "social-08",
+   "series": "social",
+   "slug": "crush-reveal",
+   "title": "What If You Could See Everyone’s Secret Crush?",
+   "buff": "An arrow points from each person to their crush.",
+   "nerf": "Arrows point both ways, and everyone at the reunion can see them now.",
+   "setting": [
+    "10-year reunion hall",
+    "photo booth",
+    "parking lot"
+   ],
+   "meter": "ARROWS POINTING AT YOU 0 → 3",
+   "fact": "Find a sourced finding about unrequited attraction or crush prevalence among adults.",
+   "short_choice": {
+    "A": "Follow the arrow",
+    "B": "Leave the reunion early"
+   },
+   "status": "queued"
+  },
+  {
+   "id": "social-09",
+   "series": "social",
+   "slug": "trust-bars",
+   "title": "What If You Could See How Much People Trust You?",
+   "buff": "A trust bar over everyone’s head.",
+   "nerf": "Escape room with strangers: the bars drop every time someone gets scared.",
+   "setting": [
+    "escape room",
+    "hallway",
+    "control room"
+   ],
+   "meter": "TEAM TRUST 80% → 10% · TIMER 60:00 → 0:00",
+   "fact": "Commercial escape rooms usually give teams 60 minutes (verify typical format).",
+   "short_choice": {
+    "A": "Take charge and risk the trust",
+    "B": "Let the group vote on every move"
+   },
+   "status": "queued"
+  },
+  {
+   "id": "social-10",
+   "series": "social",
+   "slug": "how-remembered",
+   "title": "What If You Could See How People Remember You?",
+   "buff": "A little movie plays above each person: their memory of you.",
+   "nerf": "Most of them remember the worst thing you ever did.",
+   "setting": [
+    "high school reunion",
+    "old classroom",
+    "diner"
+   ],
+   "meter": "GOOD MEMORIES 50% → ?",
+   "fact": "Negativity bias: people weigh bad events more than good (Baumeister et al. 2001, verify).",
+   "short_choice": {
+    "A": "Apologize to everyone",
+    "B": "Make one big new memory tonight"
+   },
+   "status": "queued"
+  },
+  {
+   "id": "era-01",
+   "series": "era",
+   "slug": "phone-1969",
+   "title": "What If Your Phone Was at the 1969 Moon Landing?",
+   "buff": "Your phone has more computing power than all of mission control.",
+   "nerf": "One battery charge, no chargers, and NASA thinks you’re a spy.",
+   "setting": [
+    "1969 mission control",
+    "NASA hallway",
+    "launch viewing stand"
+   ],
+   "meter": "BATTERY 100% → 1% · SUSPICION 0% → 100%",
+   "fact": "Apollo Guidance Computer: about 2,048 words of RAM and a ~1 MHz-class clock (verify exact specs).",
+   "short_choice": {
+    "A": "Help fix a problem and get arrested",
+    "B": "Stay hidden and just watch history"
+   },
+   "status": "queued"
+  },
+  {
+   "id": "era-02",
+   "series": "era",
+   "slug": "lighter-stone-age",
+   "title": "What If You Brought a Lighter to the Stone Age?",
+   "buff": "Instant fire on demand: you become the tribe’s leader.",
+   "nerf": "The lighter has limited fuel and nobody can ever refill it.",
+   "setting": [
+    "cave camp",
+    "forest",
+    "river valley"
+   ],
+   "meter": "FUEL 100% → 0% · STATUS LOW → CHIEF",
+   "fact": "Evidence of controlled fire at Wonderwerk Cave dates to about one million years ago (verify).",
+   "short_choice": {
+    "A": "Teach them to make fire without it",
+    "B": "Keep the secret and stay chief"
+   },
+   "status": "queued"
+  },
+  {
+   "id": "era-03",
+   "series": "era",
+   "slug": "textbook-1500",
+   "title": "What If You Brought a Science Textbook to the Year 1500?",
+   "buff": "You know about gravity, germs and the solar system.",
+   "nerf": "Saying any of it out loud gets you accused of heresy.",
+   "setting": [
+    "1500s town square",
+    "monastery library",
+    "royal court"
+   ],
+   "meter": "SUSPICION 0% → 100% · PAGES LEFT 300",
+   "fact": "Copernicus published his heliocentric model in 1543 (verify).",
+   "short_choice": {
+    "A": "Give the book to a young scientist",
+    "B": "Burn it and stay safe"
+   },
+   "status": "queued"
+  },
+  {
+   "id": "era-04",
+   "series": "era",
+   "slug": "sanitizer-1847",
+   "title": "What If You Brought Hand Sanitizer to an 1847 Hospital?",
+   "buff": "You know germs cause infection, decades before anyone else.",
+   "nerf": "One small bottle, and the doctors laugh at you.",
+   "setting": [
+    "1840s hospital ward",
+    "lecture theatre",
+    "street"
+   ],
+   "meter": "BOTTLE 100% → 0% · LIVES SAVED 0 → ?",
+   "fact": "Ignaz Semmelweis showed handwashing cut deaths in a Vienna maternity ward in 1847 (verify figures).",
+   "short_choice": {
+    "A": "Use it all on one ward tonight",
+    "B": "Convince one doctor to listen"
+   },
+   "status": "queued"
+  },
+  {
+   "id": "era-05",
+   "series": "era",
+   "slug": "calculator-pyramids",
+   "title": "What If You Brought a Calculator to Build the Pyramids?",
+   "buff": "Perfect angles and maths in seconds.",
+   "nerf": "Solar calculator, and the Pharaoh wants answers at night.",
+   "setting": [
+    "pyramid construction site",
+    "royal palace",
+    "quarry"
+   ],
+   "meter": "BLOCKS PLACED 0 → 2,300,000 · PHARAOH’S PATIENCE 100% → 0%",
+   "fact": "The Great Pyramid of Giza is estimated at about 2.3 million blocks (verify).",
+   "short_choice": {
+    "A": "Reveal the calculator to the Pharaoh",
+    "B": "Pretend the maths is your own genius"
+   },
+   "status": "queued"
+  },
+  {
+   "id": "era-06",
+   "series": "era",
+   "slug": "sneakers-1896",
+   "title": "What If You Ran the 1896 Olympic Marathon in Modern Sneakers?",
+   "buff": "Modern carbon-plate running shoes in the first modern Olympics.",
+   "nerf": "Every rule-breaking advantage raises the judges’ suspicion.",
+   "setting": [
+    "1896 Athens stadium",
+    "marathon road",
+    "village"
+   ],
+   "meter": "SHOE WEAR 0% → 100% · LEAD 0m → 2km",
+   "fact": "Spyridon Louis won the 1896 Olympic marathon in about 2:58 (verify).",
+   "short_choice": {
+    "A": "Win and change history",
+    "B": "Slow down and let Louis win"
+   },
+   "status": "queued"
+  },
+  {
+   "id": "era-07",
+   "series": "era",
+   "slug": "maps-goldrush",
+   "title": "What If You Had Google Maps in the 1849 Gold Rush?",
+   "buff": "Satellite maps show exactly where to dig.",
+   "nerf": "Your battery is dying and everyone wants to steal your “magic map.”",
+   "setting": [
+    "gold rush camp",
+    "river",
+    "saloon"
+   ],
+   "meter": "BATTERY 100% → 2% · GOLD 0oz → 400oz",
+   "fact": "About 300,000 people came to California during the Gold Rush (verify).",
+   "short_choice": {
+    "A": "Share the map with the camp",
+    "B": "Dig alone and get rich"
+   },
+   "status": "queued"
+  },
+  {
+   "id": "era-08",
+   "series": "era",
+   "slug": "map-columbus",
+   "title": "What If You Sailed With Columbus Holding a Modern World Map?",
+   "buff": "You know exactly where the ship is and what’s ahead.",
+   "nerf": "Columbus thinks you’re lying, and the crew is losing faith.",
+   "setting": [
+    "ship deck",
+    "captain’s cabin",
+    "island beach"
+   ],
+   "meter": "CREW TRUST 100% → 10% · DAYS AT SEA 0 → 36",
+   "fact": "Columbus badly underestimated the distance westward to Asia (find sourced figures).",
+   "short_choice": {
+    "A": "Show Columbus the real map",
+    "B": "Let history happen"
+   },
+   "status": "queued"
+  },
+  {
+   "id": "era-09",
+   "series": "era",
+   "slug": "smartwatch-1903",
+   "title": "What If You Wore a Smartwatch to the Wright Brothers’ First Flight?",
+   "buff": "Speed, altitude and wind data on your wrist.",
+   "nerf": "The Wrights want your “instrument,” and the battery won’t last.",
+   "setting": [
+    "Kitty Hawk beach",
+    "workshop shed",
+    "sand dunes"
+   ],
+   "meter": "BATTERY 100% → 0% · FLIGHT 0s → 12s",
+   "fact": "The first powered flight on 17 Dec 1903 lasted 12 seconds over about 120 feet (verify).",
+   "short_choice": {
+    "A": "Give them the watch",
+    "B": "Keep it and just watch history"
+   },
+   "status": "queued"
+  },
+  {
+   "id": "era-10",
+   "series": "era",
+   "slug": "water-1854",
+   "title": "What If You Brought Bottled Water to 1854 London?",
+   "buff": "Clean water in a city with a deadly cholera outbreak.",
+   "nerf": "Only 24 bottles, and a whole street of people who need them.",
+   "setting": [
+    "1850s London street",
+    "water pump",
+    "doctor’s office"
+   ],
+   "meter": "BOTTLES 24 → 0 · HOPE 0% → ?",
+   "fact": "John Snow traced the 1854 Broad Street cholera outbreak to a water pump (verify).",
+   "short_choice": {
+    "A": "Help John Snow prove the pump is the cause",
+    "B": "Hand out every bottle tonight"
+   },
+   "status": "queued"
+  }
+ ]
+}
