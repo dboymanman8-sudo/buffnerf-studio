@@ -16,7 +16,7 @@ timing_path = os.path.join(ep_dir, 'timing.json')
 old = json.load(open(timing_path)) if os.path.exists(timing_path) else {'lines': {}}
 
 STYLE = {'narrator': 0.35}
-SPEED = {'lY7NgNv4OcVdRnP16zq8': 0.94}  # Jay reads fast (~197 wpm); slow him slightly for clarity
+SPEED = {}  # Jay at his natural pace: this style wants ~180+ words a minute
 
 
 def tts(voice_id, text, style):
@@ -48,6 +48,8 @@ def words_from(al):
 lines = {}
 chars_billed = 0
 for line in ep['lines']:
+    if not line['text'].strip():  # silent lines (e.g. chapter stings) have no audio
+        continue
     n = str(line['n'])
     voice = line['voice'] if line['voice'] in ep['voices'] else 'narrator'
     vid = ep['voices'][voice]

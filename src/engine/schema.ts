@@ -50,6 +50,7 @@ export type SceneShot = {
   intro?: {name: string; role: string; trait: string; stat: string; score: number};
   location?: string;
   prompt?: string;
+  stamp?: {text: string; sub?: string; color?: string; at?: At}; // a stamp that slams onto the live scene (no cut-away)
 };
 export type CardShot =
   | {kind: 'title'; at?: At; lines: [string, string]; stamp?: string}

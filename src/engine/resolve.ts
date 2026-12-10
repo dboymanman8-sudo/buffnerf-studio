@@ -3,8 +3,8 @@ import type {At, CamPreset, CastRef, Episode, Line, SceneShot, Shot, Timing} fro
 import {SETS} from './sets';
 
 export const FPS = 30;
-const LEAD = 8; // frames of picture before the voice starts in each line
-const TAIL = 10; // frames after the voice ends
+const LEAD = 3; // frames of picture before the voice starts in each line
+const TAIL = 5; // frames after the voice ends
 
 export type V3 = [number, number, number];
 export type CamMove = {from: {pos: V3; target: V3}; to: {pos: V3; target: V3}; fov: number};
@@ -100,7 +100,7 @@ export const presetCam = (shot: SceneShot, preset: CamPreset, vertical: boolean,
   const spec = {close: {d: 2.0, y: head + 0.1, ty: head - 0.05}, medium: {d: 3.5, y: 1.6, ty: 1.0 * s + 0.15}, low: {d: 2.7, y: 0.55, ty: head}, high: {d: 3.0, y: 3.3, ty: 0.9 * s}}[preset as 'close' | 'medium' | 'low' | 'high'];
   const d = (vertical ? spec.d * 1.25 : spec.d) * Math.max(0.75, s);
   const [dx, dz] = rot(baseFace, d);
-  const [dx2, dz2] = rot(baseFace, d * 0.9);
+  const [dx2, dz2] = rot(baseFace, d * 0.84); // a steady push-in keeps every shot alive
   return {
     from: {pos: [p.x + dx, spec.y, p.z + dz], target: [p.x, spec.ty, p.z]},
     to: {pos: [p.x + dx2, spec.y, p.z + dz2], target: [p.x, spec.ty, p.z]},

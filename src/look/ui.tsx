@@ -1,0 +1,86 @@
+// 2D overlays in the reference style: one counter panel, small pinned tags, speech bubbles, zoom bubbles.
+import React from 'react';
+import {spring, useCurrentFrame, useVideoConfig} from 'remotion';
+
+const F = 'Mont, sans-serif';
+const pop = (f: number, fps: number, d = 0) => spring({frame: f - d, fps, config: {damping: 13, stiffness: 180}});
+
+/** The one number the whole episode counts toward. */
+export const CounterPanel: React.FC<{label: string; value: string; label2?: string; value2?: string; progress: number; icon?: string; accent?: string}> = ({label, value, label2, value2, progress, icon = '▲', accent = '#47E1D0'}) => (
+  <div style={{position: 'absolute', right: 34, top: 28, background: 'rgba(16,18,34,0.78)', border: '1.5px solid rgba(255,255,255,0.14)', borderRadius: 14, padding: '10px 16px 12px', fontFamily: F, color: '#fff', minWidth: 250, boxShadow: '0 6px 20px rgba(0,0,0,0.25)'}}>
+    <div style={{display: 'flex', alignItems: 'center', gap: 14}}>
+      <div style={{width: 34, height: 34, borderRadius: 17, background: accent, color: '#101222', fontWeight: 900, fontSize: 18, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{icon}</div>
+      <div>
+        <div style={{fontSize: 12, fontWeight: 700, letterSpacing: 2, opacity: 0.7}}>{label}</div>
+        <div style={{fontSize: 34, fontWeight: 900, lineHeight: 1}}>{value}</div>
+      </div>
+      {label2 && (
+        <>
+          <div style={{width: 1.5, height: 38, background: 'rgba(255,255,255,0.18)'}} />
+          <div>
+            <div style={{fontSize: 12, fontWeight: 700, letterSpacing: 2, opacity: 0.7}}>{label2}</div>
+            <div style={{fontSize: 26, fontWeight: 800, lineHeight: 1.1, color: accent}}>{value2}</div>
+          </div>
+        </>
+      )}
+    </div>
+    <div style={{marginTop: 10, height: 6, borderRadius: 3, background: 'rgba(255,255,255,0.12)'}}>
+      <div style={{width: `${Math.max(2, Math.min(100, progress * 100))}%`, height: '100%', borderRadius: 3, background: accent}} />
+    </div>
+  </div>
+);
+
+/** A small label pinned to something in the scene (x, y in % of the frame). */
+export const Tag: React.FC<{x: number; y: number; text: string; color?: string; f0?: number}> = ({x, y, text, color = '#47E1D0', f0 = 0}) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const p = pop(f, fps, f0);
+  return (
+    <div style={{position: 'absolute', left: `${x}%`, top: `${y}%`, transform: `translate(-6px, -50%) scale(${p})`, transformOrigin: 'left center', display: 'flex', alignItems: 'center', gap: 8, background: '#fff', borderRadius: 999, padding: '5px 14px 5px 8px', fontFamily: F, fontWeight: 800, fontSize: 19, color: '#16181f', boxShadow: '0 3px 10px rgba(0,0,0,0.18)', whiteSpace: 'nowrap'}}>
+      <span style={{width: 10, height: 10, borderRadius: 5, background: color}} />
+      {text}
+    </div>
+  );
+};
+
+/** Speech or thought bubble near a character (x, y = where the tail points). */
+export const Bubble: React.FC<{x: number; y: number; text: string; thought?: boolean; f0?: number; side?: 'left' | 'right'}> = ({x, y, text, thought, f0 = 0, side = 'right'}) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const p = pop(f, fps, f0);
+  const dx = side === 'right' ? 18 : -18;
+  return (
+    <div style={{position: 'absolute', left: `${x}%`, top: `${y}%`, transform: `translate(${side === 'right' ? '0' : '-100%'}, -100%) translate(${dx}px, -14px) scale(${p})`, transformOrigin: side === 'right' ? 'left bottom' : 'right bottom'}}>
+      <div style={{background: '#fff', borderRadius: thought ? 40 : 16, padding: '10px 18px', fontFamily: F, fontWeight: 700, fontSize: 24, color: '#16181f', boxShadow: '0 4px 14px rgba(0,0,0,0.2)', maxWidth: 360}}>{text}</div>
+      {thought ? (
+        <>
+          <div style={{position: 'absolute', [side === 'right' ? 'left' : 'right']: 6, bottom: -14, width: 12, height: 12, borderRadius: 6, background: '#fff'}} />
+          <div style={{position: 'absolute', [side === 'right' ? 'left' : 'right']: -4, bottom: -26, width: 7, height: 7, borderRadius: 4, background: '#fff'}} />
+        </>
+      ) : (
+        <div style={{position: 'absolute', [side === 'right' ? 'left' : 'right']: 14, bottom: -12, width: 0, height: 0, borderLeft: '10px solid transparent', borderRight: '10px solid transparent', borderTop: '14px solid #fff'}} />
+      )}
+    </div>
+  );
+};
+
+/** A magnifier bubble that zooms into something (an illustration), with a line back to where it comes from. */
+export const ZoomBubble: React.FC<{x: number; y: number; r: number; from: [number, number]; label?: string; children: React.ReactNode; f0?: number; ring?: string}> = ({x, y, r, from, label, children, f0 = 0, ring = '#ffffff'}) => {
+  const f = useCurrentFrame();
+  const {fps, width, height} = useVideoConfig();
+  const p = pop(f, fps, f0);
+  const cx = (x / 100) * width, cy = (y / 100) * height;
+  const fx = (from[0] / 100) * width, fy = (from[1] / 100) * height;
+  return (
+    <>
+      <svg width={width} height={height} style={{position: 'absolute', inset: 0}}>
+        <line x1={fx} y1={fy} x2={fx + (cx - fx) * p} y2={fy + (cy - fy) * p} stroke="#fff" strokeWidth={3} strokeDasharray="8 7" opacity={0.9} />
+        <circle cx={fx} cy={fy} r={7} fill="#fff" />
+      </svg>
+      <div style={{position: 'absolute', left: cx - r, top: cy - r, width: r * 2, height: r * 2, borderRadius: r, overflow: 'hidden', border: `7px solid ${ring}`, boxShadow: '0 10px 30px rgba(0,0,0,0.35)', transform: `scale(${p})`, background: '#1c2033'}}>{children}</div>
+      {label && (
+        <div style={{position: 'absolute', left: cx, top: cy - r - 18, transform: `translate(-50%, -100%) scale(${p})`, background: '#fff', borderRadius: 999, padding: '4px 14px', fontFamily: F, fontWeight: 800, fontSize: 18, color: '#16181f', whiteSpace: 'nowrap'}}>{label}</div>
+      )}
+    </>
+  );
+};

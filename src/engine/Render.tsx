@@ -201,6 +201,23 @@ const StampCard: React.FC<{text: string; sub?: string; bg?: string}> = ({text, s
   );
 };
 
+// A stamp that slams onto the live scene: the story keeps moving behind it.
+const StampOver: React.FC<{f0: number; text: string; sub?: string; color?: string}> = ({f0, text, sub, color = BN.coral}) => {
+  const f = useCurrentFrame() - f0;
+  const {fps, width, height} = useVideoConfig();
+  if (f < 0) return null;
+  const p = spring({frame: f, fps, config: {damping: 9, stiffness: 240}});
+  const vertical = height > width;
+  return (
+    <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', pointerEvents: 'none', background: `rgba(10,10,24,${0.28 * Math.min(1, f / 4)})`}}>
+      <div style={{transform: `scale(${2.2 - 1.2 * p}) rotate(-6deg)`, opacity: Math.min(1, p * 1.4), background: '#fff', border: `10px solid ${BN.ink}`, boxShadow: `10px 10px 0 ${BN.ink}`, borderRadius: 18, padding: vertical ? '14px 34px' : '12px 44px', textAlign: 'center', fontFamily: 'Mont, sans-serif', maxWidth: vertical ? 900 : 1500}}>
+        <div style={{fontWeight: 900, fontSize: vertical ? 92 : 104, lineHeight: 1.02, color}}>{text}</div>
+        {sub && <div style={{fontWeight: 800, fontSize: vertical ? 40 : 38, color: BN.ink, marginTop: 6, letterSpacing: 2}}>{sub}</div>}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 const ChoiceCard2: React.FC<{a: [string, string]; b: [string, string]; poll?: boolean; series: keyof typeof SERIES}> = ({a, b, poll, series}) => {
   const f = useCurrentFrame();
   const {fps, width, height} = useVideoConfig();
@@ -276,7 +293,7 @@ const Karaoke: React.FC<{words: {w: string; s: number; e: number}[]; speaker?: s
   const f = useCurrentFrame();
   const {width, height, fps} = useVideoConfig();
   const vertical = height > width;
-  const t = (f - 8) / fps;
+  const t = (f - 3) / fps; // = LEAD in resolve.ts
   if (!words.length || t < -0.1) return null;
   // phrase chunks: break at punctuation or every 5 words
   const chunks: number[][] = [];
@@ -339,6 +356,7 @@ const ShotOverlay: React.FC<{ts: TShot; ep: Episode; timing?: Timing}> = ({ts, e
         return <KWord key={i} f={Math.max(0, f)} text={w.text} x={w.x ?? 70} y={w.y ?? 30} color={COLORS[w.color ?? 'yellow']} rot={w.rot ?? (i % 2 ? 5 : -5)} size={w.size} />;
       })}
       {shot.prompt && <Prompt text={shot.prompt} />}
+      {shot.stamp && <StampOver f0={Math.max(0, (shot.stamp.at ? atFrame(shot.stamp.at, line, ws, ts.lineDur) : 3) - (shot.stamp.at ? off : 0))} text={shot.stamp.text} sub={shot.stamp.sub} color={shot.stamp.color} />}
     </>
   );
 };
