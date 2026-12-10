@@ -2,9 +2,10 @@
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import {Cafe, Chair, L, Lamp, Plant, Sign, TABLES, Table, canvasTex} from '../set/Cafe';
+import {CellNight, Sky, Floodlights} from '../look/rooms';
 
 export type Mark = {pos: [number, number]; face: number}; // face: radians, 0 = toward camera side (+z)
-export type Seat = {pos: [number, number]; face: number; chair?: string};
+export type Seat = {pos: [number, number]; face: number; chair?: string; stand?: boolean};
 export type SetDef = {
   name: string;
   Component: React.FC;
@@ -14,6 +15,9 @@ export type SetDef = {
   bg: string;
   ambience: string; // sfx tag for room tone
   uniform?: string; // extras all wear this color (e.g. prison jumpsuits)
+  mood?: 'day' | 'night' | 'golden'; // new-look lighting (omit = classic flat lighting)
+  sun?: [number, number, number];
+  fog?: [string, number, number];
 };
 
 const seatsAround = (tables: [number, number][], angles: number[][]): Seat[] =>
@@ -743,3 +747,26 @@ export const SETS: Record<string, SetDef> = {
     ambience: 'ambience',
   },
 };
+
+// ---------- NEW LOOK: prison sets with mood lighting ----------
+const YardNight: React.FC = () => (<group><Yard /><Sky kind="night" /><Floodlights /></group>);
+const YardDawn: React.FC = () => (<group><Yard /><Sky kind="dawn" /></group>);
+// a ring of standing inmates around the weight bench (the climax crowd), open toward the camera
+const RING: Seat[] = Array.from({length: 22}, (_, i) => {
+  const a = -Math.PI * 0.95 + (i / 21) * Math.PI * 1.25;
+  const r = 2.6 + (i % 2) * 0.9;
+  const x = -4.2 + Math.sin(a) * r, z = -2.2 - Math.cos(a) * r * 0.75;
+  return {pos: [x, z] as [number, number], face: Math.atan2(-4.2 - x, -2.2 - z), stand: true};
+});
+Object.assign(SETS, {
+  cell_n: {
+    name: 'CELL C-14 · NIGHT', Component: CellNight, uniform: '#FF8A3D', mood: 'night', sun: [1.0, 4.5, -5.5], fog: ['#1a1d3a', 6, 14],
+    marks: {bunk: {pos: [-1.45, -0.85], face: 0.65}, dex: {pos: [0.45, -0.35], face: -0.9}, center: {pos: [-0.2, 0.3], face: 0.2}, bars: {pos: [2.05, -0.3], face: -1.57}, desk: {pos: [1.3, -1.15], face: 2.8}, floor: {pos: [-0.4, -0.2], face: 0}},
+    seats: [], wide: {pos: [1.15, 1.5, 3.0], target: [-0.75, 0.95, -1.0]}, bg: '#1a1d3a', ambience: 'ambience',
+  },
+  mess_am: {...SETS.mess, marks: {...SETS.mess.marks, me: {pos: [-3.8, -2.38], face: 0}, opp: {pos: [-3.8, -0.82], face: Math.PI}, me2: {pos: [1.0, -2.38], face: 0}, opp2: {pos: [1.0, -0.82], face: Math.PI}}, name: 'MESS HALL · MORNING', mood: 'golden', sun: [-9, 5, 3], fog: ['#f3dcc0', 14, 30]},
+  yard_day: {...SETS.yard, name: 'THE YARD', mood: 'day', sun: [6, 10, 6], wide: {pos: [4.4, 3.1, 5.4], target: [-0.6, 0.9, -1.3]}},
+  yard_night: {...SETS.yard, name: 'THE YARD · NIGHT', Component: YardNight, mood: 'night', sun: [-3, 8, 4], fog: ['#1c1a40', 10, 30], seats: RING, bg: '#0c1033', wide: {pos: [1.2, 3.3, 4.2], target: [-4.0, 0.8, -2.4]},
+    marks: {...SETS.yard.marks, bench: {pos: [-4.2, -2.0], face: 0}, tank: {pos: [-2.9, -2.6], face: -1.2}, dex: {pos: [-1.4, -0.6], face: -2.0}}},
+  yard_dawn: {...SETS.yard, wide: {pos: [4.4, 3.1, 5.4], target: [-0.6, 0.9, -1.3]}, name: 'THE GATE · SUNRISE', Component: YardDawn, mood: 'golden', sun: [9, 3, -8], fog: ['#ffcf9a', 12, 30]},
+} as Record<string, SetDef>);

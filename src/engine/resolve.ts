@@ -97,7 +97,7 @@ export const presetCam = (shot: SceneShot, preset: CamPreset, vertical: boolean,
     return {from: {pos, target: tgt}, to: {pos: pos2, target: tgt}, fov};
   }
   if (subj.pose === 'down' && preset !== 'high') preset = 'high'; // lying on the floor: look down at them
-  const spec = {close: {d: 2.0, y: head + 0.1, ty: head - 0.05}, medium: {d: 3.5, y: 1.6, ty: 1.0 * s + 0.15}, low: {d: 2.7, y: 0.55, ty: head}, high: {d: 3.0, y: 3.3, ty: 0.9 * s}}[preset as 'close' | 'medium' | 'low' | 'high'];
+  const spec = {close: {d: 2.7, y: head + 0.05, ty: head - 0.12}, medium: {d: 4.2, y: 1.6, ty: 1.0 * s + 0.15}, low: {d: 2.7, y: 0.55, ty: head}, high: {d: 3.0, y: 3.3, ty: 0.9 * s}}[preset as 'close' | 'medium' | 'low' | 'high'];
   const d = (vertical ? spec.d * 1.25 : spec.d) * Math.max(0.75, s);
   const [dx, dz] = rot(baseFace, d);
   const [dx2, dz2] = rot(baseFace, d * 0.84); // a steady push-in keeps every shot alive

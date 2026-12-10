@@ -51,11 +51,15 @@ export type SceneShot = {
   location?: string;
   prompt?: string;
   stamp?: {text: string; sub?: string; color?: string; at?: At}; // a stamp that slams onto the live scene (no cut-away)
+  tags?: {text: string; x: number; y: number; color?: string; at?: At}[]; // small labels pinned to the scene (x, y in %)
+  bubble?: {text: string; x: number; y: number; thought?: boolean; side?: 'left' | 'right'; at?: At};
+  zoom?: {art: string; label?: string; x: number; y: number; r: number; from: [number, number]; at?: At}; // magnifier bubble with an illustration
 };
 export type CardShot =
   | {kind: 'title'; at?: At; lines: [string, string]; stamp?: string}
   | {kind: 'number'; at?: At; label: string; from: number; to: number; unit?: string; sub: string; source?: string; bg?: string}
   | {kind: 'stamp'; at?: At; text: string; sub?: string; bg?: string}
+  | {kind: 'pick'; at?: At; title: string; options: [string, string][]}
   | {kind: 'chapter'; at?: At; n: number; title: string}
   | {kind: 'series'; at?: At}
   | {kind: 'choice'; at?: At; a: [string, string]; b: [string, string]; poll?: boolean};
@@ -71,6 +75,7 @@ export type Line = {
   minSeconds?: number;
   sfx?: {at: At; tag: string}[];
   music?: string; // switch music bed at this line
+  talker?: string; // cast id whose mouth moves while the narrator quotes them
 };
 
 export type CastDef = {name?: string; look: Look; voice?: string; scale?: number};
@@ -88,6 +93,8 @@ export type Episode = {
   voices: Record<string, string>; // voice name -> ElevenLabs voice id
   lines: Line[];
   music?: string;
+  style?: 'ink' | 'clean'; // clean = the reference look (no outlines, slimmer rig)
+  counter?: {key: string; label: string; key2?: string; label2?: string; max: number; icon?: string}; // one panel replaces the HUD pills
 };
 
 /** Written by voice.py */

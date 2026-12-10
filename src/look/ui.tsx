@@ -36,8 +36,8 @@ export const Tag: React.FC<{x: number; y: number; text: string; color?: string; 
   const {fps} = useVideoConfig();
   const p = pop(f, fps, f0);
   return (
-    <div style={{position: 'absolute', left: `${x}%`, top: `${y}%`, transform: `translate(-6px, -50%) scale(${p})`, transformOrigin: 'left center', display: 'flex', alignItems: 'center', gap: 8, background: '#fff', borderRadius: 999, padding: '5px 14px 5px 8px', fontFamily: F, fontWeight: 800, fontSize: 19, color: '#16181f', boxShadow: '0 3px 10px rgba(0,0,0,0.18)', whiteSpace: 'nowrap'}}>
-      <span style={{width: 10, height: 10, borderRadius: 5, background: color}} />
+    <div style={{position: 'absolute', left: `${x}%`, top: `${y}%`, transform: `translate(-6px, -50%) scale(${p})`, transformOrigin: 'left center', display: 'flex', alignItems: 'center', gap: 8, background: '#fff', borderRadius: 999, padding: '6px 16px 6px 10px', fontFamily: F, fontWeight: 800, fontSize: 24, color: '#16181f', boxShadow: '0 3px 10px rgba(0,0,0,0.18)', whiteSpace: 'nowrap'}}>
+      <span style={{width: 12, height: 12, borderRadius: 6, background: color}} />
       {text}
     </div>
   );

@@ -1,0 +1,4314 @@
+{
+ "id": "ep01v2-lose-level",
+ "series": "power",
+ "title": "What If You Leveled Up Every Time You LOST a Fight... in PRISON?",
+ "format": "long",
+ "captions": true,
+ "style": "clean",
+ "counter": {
+  "key": "LEVEL",
+  "label": "LEVEL",
+  "key2": "LOSSES",
+  "label2": "LOSSES",
+  "max": 100,
+  "icon": "▲"
+ },
+ "sources": [
+  {
+   "claim": "Grip strength predicts mortality better than systolic BP (PURE, ~140k adults, 17 countries)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/25982160/"
+  },
+  {
+   "claim": "Hypercorrection effect",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/27648988/"
+  },
+  {
+   "claim": "~20% learning gain from mistakes; students thought they learned less",
+   "url": "https://hum.su.se/cmlink/portaler-nod/arkiv-nyheter-mm-nod/arkiv-ceul/aktuell-h%C3%B6gskolepedagogisk-forskning-arkiv/when-getting-it-wrong-actually-helps-1.615176"
+  },
+  {
+   "claim": "Reaction time ~250 ms average; ~100-120 ms fighter pilots / F1",
+   "url": "https://www.pubnub.com/blog/how-fast-is-realtime-human-perception-and-technology/"
+  },
+  {
+   "claim": "Wolff's law; weightlifters' bone density",
+   "url": "https://en.wikipedia.org/wiki/Wolff%27s_law"
+  },
+  {
+   "claim": "VO2max +20.6% after 6 weeks of near-maximal training",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/18580415/"
+  },
+  {
+   "claim": "Athletes: higher pain tolerance, same threshold (Tesarz 2012 meta-analysis)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/22607985/"
+  },
+  {
+   "claim": "Protégé effect: expecting to teach improves learning (Nestojko 2014)",
+   "url": "https://source.washu.edu/2014/07/expecting-to-teach-enhances-learning-recall/"
+  }
+ ],
+ "spine": [
+  {
+   "key": "LEVEL",
+   "label": "LEVEL",
+   "side": "left",
+   "start": 1
+  },
+  {
+   "key": "LOSSES",
+   "label": "LOSSES",
+   "side": "right",
+   "start": 0
+  }
+ ],
+ "cast": {
+  "you": {
+   "look": {
+    "shirt": "#FFD23F"
+   }
+  },
+  "pip": {
+   "name": "Pip",
+   "look": {
+    "shirt": "#FF8A3D",
+    "pants": "#FF8A3D",
+    "skin": "#e8b48f",
+    "hair": "bald",
+    "hairColor": "#d9d9d9",
+    "beard": true,
+    "glasses": true
+   },
+   "scale": 0.88
+  },
+  "dex": {
+   "name": "Dex",
+   "look": {
+    "shirt": "#FF8A3D",
+    "pants": "#FF8A3D",
+    "skin": "#5a3a22",
+    "hair": "curly",
+    "hairColor": "#111111"
+   }
+  },
+  "slick": {
+   "name": "Slick",
+   "look": {
+    "shirt": "#FF8A3D",
+    "pants": "#FF8A3D",
+    "skin": "#f1c9a5",
+    "hair": "side",
+    "hairColor": "#a0662f"
+   }
+  },
+  "tank": {
+   "name": "Tank",
+   "look": {
+    "shirt": "#FF8A3D",
+    "pants": "#FF8A3D",
+    "skin": "#6b4226",
+    "hair": "buzz",
+    "hairColor": "#1a1a1a",
+    "beard": true
+   },
+   "scale": 1.28
+  },
+  "reyes": {
+   "name": "Officer Reyes",
+   "look": {
+    "shirt": "#2f4a7a",
+    "pants": "#1b1f3b",
+    "skin": "#8d5524",
+    "hair": "bun",
+    "hairColor": "#111111",
+    "cap": "#1b1f3b"
+   }
+  },
+  "hammer": {
+   "look": {
+    "shirt": "#FF8A3D",
+    "pants": "#FF8A3D",
+    "skin": "#d9a77c",
+    "hair": "buzz",
+    "hairColor": "#6b4a2b",
+    "beard": true,
+    "glasses": true
+   }
+  },
+  "big": {
+   "look": {
+    "shirt": "#FF8A3D",
+    "pants": "#FF8A3D",
+    "skin": "#c68642",
+    "hair": "spiky",
+    "hairColor": "#2a1a10"
+   },
+   "scale": 1.2
+  }
+ },
+ "voices": {
+  "narrator": "lY7NgNv4OcVdRnP16zq8"
+ },
+ "lines": [
+  {
+   "n": 1,
+   "voice": "narrator",
+   "text": "The whole yard is silent. Three hundred inmates, one weight bench, and you, standing under the floodlights at level ninety-nine.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_night",
+     "cam": "wide",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bench",
+       "face": 0.3,
+       "mood": "worried"
+      },
+      {
+       "id": "tank",
+       "mark": "tank",
+       "face": "you",
+       "mood": "angry",
+       "pose": "guard"
+      }
+     ],
+     "crowd": {
+      "mood": "shocked",
+      "lookAt": "you"
+     },
+     "location": "THE YARD · DAY 89"
+    }
+   ],
+   "spine": {
+    "LEVEL": 99,
+    "LOSSES": 212
+   }
+  },
+  {
+   "n": 2,
+   "voice": "narrator",
+   "text": "Across from you is Tank. Twelve years in here, and he has never lost. Not once.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_night",
+     "cam": "low",
+     "cast": [
+      {
+       "id": "tank",
+       "mark": "tank",
+       "face": "camera",
+       "mood": "angry",
+       "pose": "guard"
+      }
+     ],
+     "subject": "tank",
+     "crowd": false,
+     "tags": [
+      {
+       "text": "UNDEFEATED · 12 YEARS",
+       "x": 57,
+       "y": 30,
+       "color": "#FF5A5F",
+       "at": {
+        "cue": "lost"
+       }
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "lost": {
+     "word": "lost"
+    }
+   }
+  },
+  {
+   "n": 3,
+   "voice": "narrator",
+   "text": "Here's the problem. If you beat him, nothing happens. But if you lose, you hit level one hundred.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_night",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bench",
+       "face": "camera",
+       "mood": "worried"
+      }
+     ],
+     "subject": "you",
+     "crowd": false,
+     "bubble": {
+      "text": "Level 100…?",
+      "x": 56,
+      "y": 26,
+      "thought": true,
+      "side": "right",
+      "at": {
+       "cue": "hundred"
+      }
+     }
+    }
+   ],
+   "cues": {
+    "hundred": {
+     "word": "hundred"
+    }
+   }
+  },
+  {
+   "n": 4,
+   "voice": "narrator",
+   "text": "And nobody, not even you, knows what level one hundred does.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_night",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bench",
+       "face": "tank",
+       "mood": "worried"
+      },
+      {
+       "id": "tank",
+       "mark": "tank",
+       "face": "you",
+       "mood": "smug",
+       "pose": "guard"
+      }
+     ],
+     "subject": "you",
+     "crowd": {
+      "mood": "shocked",
+      "lookAt": "you"
+     }
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "voice": "narrator",
+   "text": "To understand how you ended up begging the toughest man in prison to beat you up, let's rewind to day one.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_night",
+     "cam": "wide",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bench",
+       "face": 0.3,
+       "mood": "worried"
+      },
+      {
+       "id": "tank",
+       "mark": "tank",
+       "face": "you",
+       "mood": "angry",
+       "pose": "guard"
+      }
+     ],
+     "crowd": {
+      "mood": "shocked",
+      "lookAt": "you"
+     }
+    },
+    {
+     "kind": "title",
+     "at": {
+      "cue": "rewind"
+     },
+     "lines": [
+      "WHAT IF YOU LEVELED UP",
+      "EVERY TIME YOU LOST?"
+     ],
+     "stamp": "IN PRISON"
+    }
+   ],
+   "spine": {
+    "LEVEL": {
+     "value": 1,
+     "at": {
+      "cue": "rewind"
+     }
+    },
+    "LOSSES": {
+     "value": 0,
+     "at": {
+      "cue": "rewind"
+     }
+    }
+   },
+   "cues": {
+    "rewind": {
+     "word": "rewind"
+    }
+   }
+  },
+  {
+   "n": 6,
+   "voice": "narrator",
+   "text": "Day one. You're doing ninety days for something very dumb. You borrowed a police horse to get to a job interview.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess_am",
+     "cam": "wide",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "door",
+       "mood": "worried",
+       "walkTo": "me"
+      }
+     ],
+     "crowd": {
+      "lookAt": "you"
+     },
+     "location": "MESS HALL · DAY 1 · 7:02 AM"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "voice": "narrator",
+   "text": "You were still late.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess_am",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "me",
+       "face": "camera",
+       "mood": "sad",
+       "pose": "sit"
+      }
+     ],
+     "subject": "you",
+     "crowd": false,
+     "tags": [
+      {
+       "text": "CRIME: BORROWED A POLICE HORSE",
+       "x": 56,
+       "y": 34,
+       "color": "#FF5A5F"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "voice": "narrator",
+   "text": "And physically? You are the most average person in the building.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess_am",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "me",
+       "face": "camera",
+       "mood": "neutral",
+       "pose": "sit"
+      }
+     ],
+     "subject": "you"
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "voice": "narrator",
+   "text": "You can't open a ketchup packet without your teeth.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess_am",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "me",
+       "face": "camera",
+       "mood": "angry",
+       "pose": "sit",
+       "gaze": [
+        0,
+        -0.5
+       ]
+      }
+     ],
+     "subject": "you",
+     "crowd": false,
+     "tags": [
+      {
+       "text": "WEAK GRIP",
+       "x": 58,
+       "y": 58,
+       "color": "#FF5A5F"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "voice": "narrator",
+   "text": "You can't do a single pull-up. And two flights of stairs leave you breathing like you just ran a marathon.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_day",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "pit",
+       "face": "camera",
+       "mood": "sad",
+       "pose": "armsUp"
+      }
+     ],
+     "subject": "you",
+     "crowd": false,
+     "tags": [
+      {
+       "text": "0 PULL-UPS",
+       "x": 58,
+       "y": 30,
+       "color": "#FF5A5F"
+      }
+     ]
+    },
+    {
+     "kind": "scene",
+     "set": "yard_day",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "pit",
+       "face": "camera",
+       "mood": "worried"
+      }
+     ],
+     "subject": "you",
+     "crowd": false,
+     "at": {
+      "cue": "stairs"
+     },
+     "tags": [
+      {
+       "text": "OUT OF BREATH",
+       "x": 58,
+       "y": 40,
+       "color": "#FF5A5F",
+       "at": {
+        "cue": "breathing"
+       }
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "stairs": {
+     "word": "stairs"
+    },
+    "breathing": {
+     "word": "breathing"
+    }
+   }
+  },
+  {
+   "n": 11,
+   "voice": "narrator",
+   "text": "So your plan is simple. Keep your head down. Eat your mystery loaf. Talk to nobody.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess_am",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "me",
+       "face": "camera",
+       "mood": "neutral",
+       "pose": "sit",
+       "gaze": [
+        0,
+        -0.4
+       ]
+      }
+     ],
+     "subject": "you",
+     "crowd": false,
+     "tags": [
+      {
+       "text": "MYSTERY LOAF",
+       "x": 60,
+       "y": 66,
+       "color": "#FF8A3D",
+       "at": {
+        "cue": "loaf"
+       }
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "loaf": {
+     "word": "loaf"
+    }
+   }
+  },
+  {
+   "n": 12,
+   "voice": "narrator",
+   "text": "Then an old man sits down across from you. His name is Pip. He's eighty-one, and he wants your tray.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess_am",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "me",
+       "face": "pip",
+       "mood": "worried",
+       "pose": "sit"
+      },
+      {
+       "id": "pip",
+       "mark": "aisle",
+       "mood": "smug",
+       "walkTo": "opp"
+      }
+     ],
+     "subject": "pip"
+    },
+    {
+     "kind": "scene",
+     "set": "mess_am",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "pip",
+       "mark": "opp",
+       "face": "camera",
+       "mood": "smug",
+       "pose": "point"
+      }
+     ],
+     "subject": "pip",
+     "crowd": false,
+     "at": {
+      "cue": "pip"
+     },
+     "tags": [
+      {
+       "text": "PIP · AGE 81",
+       "x": 58,
+       "y": 30,
+       "color": "#47E1D0"
+      }
+     ],
+     "bubble": {
+      "text": "Nice tray, kid.",
+      "x": 60,
+      "y": 22,
+      "thought": false,
+      "side": "right",
+      "at": {
+       "cue": "tray"
+      }
+     }
+    }
+   ],
+   "cues": {
+    "tray": {
+     "word": "tray"
+    },
+    "pip": {
+     "word": "pip"
+    }
+   }
+  },
+  {
+   "n": 13,
+   "voice": "narrator",
+   "text": "You figure you can take him. You cannot take him.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess_am",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "me",
+       "face": "camera",
+       "mood": "smug",
+       "pose": "sit"
+      }
+     ],
+     "subject": "you",
+     "crowd": false
+    },
+    {
+     "kind": "scene",
+     "set": "mess_am",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "me",
+       "face": "camera",
+       "mood": "shocked",
+       "pose": "sit"
+      }
+     ],
+     "subject": "you",
+     "crowd": false,
+     "at": {
+      "cue": "cannot"
+     }
+    }
+   ],
+   "cues": {
+    "cannot": {
+     "word": "cannot"
+    }
+   }
+  },
+  {
+   "n": 14,
+   "voice": "narrator",
+   "text": "One flick to the forehead, and you're on the floor staring at the ceiling, while Pip eats your breakfast.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess_am",
+     "cam": "high",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "floor",
+       "mood": "shocked",
+       "pose": "down"
+      },
+      {
+       "id": "pip",
+       "mark": "center",
+       "face": "you",
+       "mood": "happy"
+      }
+     ],
+     "subject": "you",
+     "crowd": {
+      "mood": "shocked",
+      "lookAt": "you"
+     }
+    }
+   ],
+   "spine": {
+    "LOSSES": {
+     "value": 1,
+     "at": {
+      "cue": "flick"
+     }
+    }
+   },
+   "sfx": [
+    {
+     "at": {
+      "cue": "flick"
+     },
+     "tag": "bump"
+    }
+   ],
+   "cues": {
+    "flick": {
+     "word": "flick"
+    }
+   }
+  },
+  {
+   "n": 15,
+   "voice": "narrator",
+   "text": "And then you hear it.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess_am",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "floor",
+       "mood": "shocked",
+       "pose": "down"
+      }
+     ],
+     "subject": "you",
+     "crowd": false
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "voice": "narrator",
+   "text": "Ding.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess_am",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "floor",
+       "mood": "shocked",
+       "pose": "down"
+      }
+     ],
+     "subject": "you",
+     "crowd": false,
+     "stamp": {
+      "text": "DING!",
+      "color": "#3DDC84",
+      "at": {
+       "cue": "ding"
+      },
+      "sub": "LEVEL 2"
+     }
+    }
+   ],
+   "spine": {
+    "LEVEL": {
+     "value": 2,
+     "at": {
+      "cue": "ding"
+     }
+    }
+   },
+   "sfx": [
+    {
+     "at": "start",
+     "tag": "tick"
+    }
+   ],
+   "minSeconds": 1.8,
+   "cues": {
+    "ding": {
+     "word": "ding"
+    }
+   }
+  },
+  {
+   "n": 17,
+   "voice": "narrator",
+   "text": "The next morning, you grab a ketchup packet, and it just opens. No teeth. Your forearms feel tight, like they've been training all night.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess_am",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "me",
+       "face": "camera",
+       "mood": "shocked",
+       "pose": "sit",
+       "gaze": [
+        0,
+        -0.5
+       ]
+      }
+     ],
+     "subject": "you",
+     "crowd": false,
+     "location": "DAY 2 · 7:05 AM",
+     "bubble": {
+      "text": "Wait… what?",
+      "x": 38,
+      "y": 26,
+      "thought": true,
+      "side": "left",
+      "at": {
+       "cue": "opens"
+      }
+     }
+    },
+    {
+     "kind": "scene",
+     "set": "mess_am",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "me",
+       "face": "camera",
+       "mood": "happy",
+       "pose": "flex"
+      }
+     ],
+     "subject": "you",
+     "crowd": false,
+     "at": {
+      "cue": "forearms"
+     },
+     "zoom": {
+      "art": "forearm",
+      "label": "+12% GRIP",
+      "x": 72,
+      "y": 50,
+      "r": 175,
+      "from": [
+       42,
+       52
+      ],
+      "at": {
+       "cue": "forearms"
+      }
+     }
+    }
+   ],
+   "cues": {
+    "forearms": {
+     "word": "forearms"
+    },
+    "opens": {
+     "word": "opens"
+    }
+   }
+  },
+  {
+   "n": 18,
+   "voice": "narrator",
+   "text": "And here's the crazy part. Grip strength is one of the best health signals doctors have.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess_am",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "me",
+       "face": "camera",
+       "mood": "happy",
+       "pose": "flex"
+      }
+     ],
+     "subject": "you",
+     "crowd": false,
+     "zoom": {
+      "art": "grip",
+      "label": "REAL SCIENCE",
+      "x": 72,
+      "y": 50,
+      "r": 175,
+      "from": [
+       42,
+       52
+      ],
+      "at": {
+       "cue": "grip"
+      }
+     }
+    }
+   ],
+   "cues": {
+    "grip": {
+     "word": "grip"
+    }
+   }
+  },
+  {
+   "n": 19,
+   "voice": "narrator",
+   "text": "In a study of almost one hundred and forty thousand adults across seventeen countries, a weaker grip predicted early death better than blood pressure did.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_day",
+     "cam": "wide",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "center",
+       "face": "camera",
+       "mood": "neutral"
+      }
+     ],
+     "crowd": false,
+     "tags": [
+      {
+       "text": "140,000 ADULTS · 17 COUNTRIES",
+       "x": 8,
+       "y": 20,
+       "color": "#FFD23F",
+       "at": {
+        "cue": "adults"
+       }
+      },
+      {
+       "text": "BETTER THAN BLOOD PRESSURE",
+       "x": 8,
+       "y": 30,
+       "color": "#3DDC84",
+       "at": {
+        "cue": "blood"
+       }
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "blood": {
+     "word": "blood"
+    },
+    "adults": {
+     "word": "adults"
+    }
+   }
+  },
+  {
+   "n": 20,
+   "voice": "narrator",
+   "text": "One loss to a grandpa, and your body is already better at staying alive.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess_am",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "pip",
+       "mark": "opp2",
+       "face": "camera",
+       "mood": "smug",
+       "pose": "sit"
+      }
+     ],
+     "subject": "pip",
+     "crowd": false,
+     "tags": [
+      {
+       "text": "PIP",
+       "x": 40,
+       "y": 70,
+       "color": "#47E1D0"
+      }
+     ],
+     "bubble": {
+      "text": "You're welcome.",
+      "x": 60,
+      "y": 24,
+      "thought": false,
+      "side": "right",
+      "at": {
+       "cue": "grandpa"
+      }
+     }
+    }
+   ],
+   "cues": {
+    "grandpa": {
+     "word": "grandpa"
+    }
+   }
+  },
+  {
+   "n": 21,
+   "voice": "narrator",
+   "text": "That night, your cellmate Dex won't stop talking. Dex swears he's innocent, does four hundred push-ups a night, and is the only person in here who's nice to you.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell_n",
+     "cam": "wide",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bunk",
+       "face": "dex",
+       "mood": "neutral",
+       "pose": "sit"
+      },
+      {
+       "id": "dex",
+       "mark": "dex",
+       "face": "you",
+       "mood": "happy",
+       "pose": "point"
+      }
+     ],
+     "location": "CELL C-14 · 10:40 PM"
+    },
+    {
+     "kind": "scene",
+     "set": "cell_n",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "dex",
+       "mark": "dex",
+       "face": "camera",
+       "mood": "happy"
+      }
+     ],
+     "subject": "dex",
+     "at": {
+      "cue": "innocent"
+     },
+     "tags": [
+      {
+       "text": "DEX · YOUR CELLMATE",
+       "x": 58,
+       "y": 30,
+       "color": "#47E1D0"
+      },
+      {
+       "text": "400 PUSH-UPS A NIGHT",
+       "x": 58,
+       "y": 40,
+       "color": "#FFD23F",
+       "at": {
+        "cue": "push-ups"
+       }
+      }
+     ]
+    }
+   ],
+   "talker": "dex",
+   "cues": {
+    "push-ups": {
+     "word": "push-ups"
+    },
+    "innocent": {
+     "word": "innocent"
+    }
+   }
+  },
+  {
+   "n": 22,
+   "voice": "narrator",
+   "text": "So you run experiments on him.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell_n",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bunk",
+       "face": "camera",
+       "mood": "smug",
+       "pose": "sit"
+      }
+     ],
+     "subject": "you",
+     "bubble": {
+      "text": "Science time.",
+      "x": 38,
+      "y": 24,
+      "thought": true,
+      "side": "left"
+     }
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "voice": "narrator",
+   "text": "Test one. You arm wrestle Dex and let him win on purpose. Nothing. No ding. Faking it doesn't count.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell_n",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bunk",
+       "face": "dex",
+       "mood": "smug",
+       "pose": "holdUp"
+      },
+      {
+       "id": "dex",
+       "mark": "center",
+       "face": "you",
+       "mood": "happy",
+       "pose": "holdUp"
+      }
+     ],
+     "subject": "you",
+     "tags": [
+      {
+       "text": "FAKE LOSS",
+       "x": 30,
+       "y": 30,
+       "color": "#FF5A5F",
+       "at": {
+        "cue": "purpose"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "scene",
+     "set": "cell_n",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bunk",
+       "face": "camera",
+       "mood": "sad",
+       "pose": "sit"
+      }
+     ],
+     "subject": "you",
+     "at": {
+      "cue": "nothing"
+     },
+     "stamp": {
+      "text": "FAKE LOSS = 0 XP",
+      "color": "#FF5A5F",
+      "at": {
+       "cue": "faking"
+      }
+     }
+    }
+   ],
+   "cues": {
+    "nothing": {
+     "word": "nothing"
+    },
+    "faking": {
+     "word": "faking"
+    },
+    "purpose": {
+     "word": "purpose"
+    }
+   }
+  },
+  {
+   "n": 24,
+   "voice": "narrator",
+   "text": "Test two. You try your absolute hardest, and Dex still slams your hand into the bunk.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell_n",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "dex",
+       "mark": "center",
+       "face": "you",
+       "mood": "smug",
+       "pose": "holdUp"
+      },
+      {
+       "id": "you",
+       "mark": "bunk",
+       "face": "dex",
+       "mood": "angry",
+       "pose": "holdUp"
+      }
+     ],
+     "subject": "dex"
+    }
+   ],
+   "spine": {
+    "LOSSES": {
+     "value": 2,
+     "at": {
+      "cue": "slams"
+     }
+    }
+   },
+   "sfx": [
+    {
+     "at": {
+      "cue": "slams"
+     },
+     "tag": "bump"
+    }
+   ],
+   "cues": {
+    "slams": {
+     "word": "slams"
+    }
+   }
+  },
+  {
+   "n": 25,
+   "voice": "narrator",
+   "text": "Ding. Level three.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell_n",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bunk",
+       "face": "camera",
+       "mood": "happy",
+       "pose": "sit"
+      }
+     ],
+     "subject": "you",
+     "stamp": {
+      "text": "DING!",
+      "color": "#3DDC84",
+      "at": {
+       "cue": "ding"
+      },
+      "sub": "LEVEL 3"
+     }
+    }
+   ],
+   "spine": {
+    "LEVEL": {
+     "value": 3,
+     "at": {
+      "cue": "ding"
+     }
+    }
+   },
+   "minSeconds": 1.8,
+   "cues": {
+    "ding": {
+     "word": "ding"
+    }
+   }
+  },
+  {
+   "n": 26,
+   "voice": "narrator",
+   "text": "So that's the rule. You have to really try, and you still have to lose.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell_n",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "center",
+       "face": "camera",
+       "mood": "smug",
+       "pose": "flex"
+      }
+     ],
+     "subject": "you",
+     "tags": [
+      {
+       "text": "RULE: REALLY TRY",
+       "x": 58,
+       "y": 30,
+       "color": "#3DDC84",
+       "at": {
+        "cue": "try"
+       }
+      },
+      {
+       "text": "…AND STILL LOSE",
+       "x": 58,
+       "y": 40,
+       "color": "#FF5A5F",
+       "at": {
+        "cue": "lose"
+       }
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "try": {
+     "word": "try"
+    },
+    "lose": {
+     "word": "lose"
+    }
+   }
+  },
+  {
+   "n": 27,
+   "voice": "narrator",
+   "text": "Most people think losing makes you weaker. Wrong.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell_n",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "center",
+       "face": "camera",
+       "mood": "smug"
+      }
+     ],
+     "subject": "you",
+     "stamp": {
+      "text": "WRONG.",
+      "color": "#FF5A5F",
+      "at": {
+       "cue": "wrong"
+      }
+     }
+    }
+   ],
+   "cues": {
+    "wrong": {
+     "word": "wrong"
+    }
+   }
+  },
+  {
+   "n": 28,
+   "voice": "narrator",
+   "text": "Psychologists call it the hypercorrection effect. When you're sure you're right and turn out to be wrong, you're more likely to fix that mistake for good.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell_n",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "center",
+       "face": "camera",
+       "mood": "neutral"
+      }
+     ],
+     "subject": "you",
+     "zoom": {
+      "art": "brain",
+      "label": "HYPERCORRECTION",
+      "x": 72,
+      "y": 50,
+      "r": 175,
+      "from": [
+       44,
+       38
+      ],
+      "at": {
+       "cue": "hypercorrection"
+      }
+     }
+    }
+   ],
+   "cues": {
+    "hypercorrection": {
+     "word": "hypercorrection"
+    }
+   }
+  },
+  {
+   "n": 29,
+   "voice": "narrator",
+   "text": "In one classroom study, students who learned through their mistakes improved by about twenty percent. And they thought they'd learned less.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell_n",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "dex",
+       "mark": "dex",
+       "face": "camera",
+       "mood": "shocked"
+      }
+     ],
+     "subject": "dex",
+     "zoom": {
+      "art": "study",
+      "label": "ONE CLASSROOM STUDY",
+      "x": 28,
+      "y": 50,
+      "r": 175,
+      "from": [
+       48,
+       40
+      ],
+      "at": {
+       "cue": "students"
+      }
+     }
+    }
+   ],
+   "cues": {
+    "students": {
+     "word": "students"
+    }
+   }
+  },
+  {
+   "n": 30,
+   "voice": "narrator",
+   "text": "There's even a name for messing up on purpose so you learn faster. The derring effect. Researchers found that making mistakes deliberately, and then fixing them, can boost learning.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell_n",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "center",
+       "face": "camera",
+       "mood": "smug"
+      }
+     ],
+     "subject": "you",
+     "tags": [
+      {
+       "text": "THE DERRING EFFECT",
+       "x": 58,
+       "y": 30,
+       "color": "#8B5CF6",
+       "at": {
+        "cue": "derring"
+       }
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "derring": {
+     "word": "derring"
+    }
+   }
+  },
+  {
+   "n": 31,
+   "voice": "narrator",
+   "text": "Your power is just that, turned all the way up.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell_n",
+     "cam": "low",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "center",
+       "face": "camera",
+       "mood": "smug",
+       "pose": "flex"
+      }
+     ],
+     "subject": "you"
+    }
+   ]
+  },
+  {
+   "n": 32,
+   "voice": "narrator",
+   "text": "Once you know the rules, losing becomes the best part of your day.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_day",
+     "cam": "wide",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "center",
+       "face": 0.4,
+       "mood": "happy",
+       "pose": "armsUp"
+      }
+     ],
+     "location": "THE YARD · DAY 9"
+    }
+   ]
+  },
+  {
+   "n": 33,
+   "voice": "narrator",
+   "text": "You lose a race to the showers. A staring contest with Officer Reyes. An argument with a vending machine.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_day",
+     "cam": "wide",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "court2",
+       "mood": "angry",
+       "walkTo": "gate"
+      },
+      {
+       "id": "dex",
+       "mark": "court",
+       "mood": "happy",
+       "walkTo": "fence"
+      }
+     ]
+    },
+    {
+     "kind": "scene",
+     "set": "cell_n",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "center",
+       "face": "reyes",
+       "mood": "shocked"
+      },
+      {
+       "id": "reyes",
+       "mark": "bars",
+       "face": "you",
+       "mood": "neutral"
+      }
+     ],
+     "subject": "reyes",
+     "at": {
+      "cue": "staring"
+     },
+     "tags": [
+      {
+       "text": "REYES HAS NOT BLINKED",
+       "x": 56,
+       "y": 30,
+       "color": "#FF5A5F"
+      }
+     ]
+    },
+    {
+     "kind": "scene",
+     "set": "mess_am",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "line",
+       "face": "camera",
+       "mood": "angry"
+      }
+     ],
+     "subject": "you",
+     "crowd": false,
+     "at": {
+      "cue": "argument"
+     }
+    }
+   ],
+   "spine": {
+    "LOSSES": {
+     "value": 9,
+     "at": {
+      "cue": "machine"
+     }
+    }
+   },
+   "cues": {
+    "argument": {
+     "word": "argument"
+    },
+    "staring": {
+     "word": "staring"
+    },
+    "machine": {
+     "word": "machine"
+    }
+   }
+  },
+  {
+   "n": 34,
+   "voice": "narrator",
+   "text": "Ding. Ding. Ding. Level ten.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess_am",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "line",
+       "face": "camera",
+       "mood": "happy",
+       "pose": "flex"
+      }
+     ],
+     "subject": "you",
+     "crowd": false,
+     "stamp": {
+      "text": "DING!",
+      "color": "#3DDC84",
+      "at": {
+       "cue": "ten"
+      },
+      "sub": "LEVEL 10"
+     }
+    }
+   ],
+   "spine": {
+    "LEVEL": {
+     "value": 10,
+     "at": {
+      "cue": "ten"
+     }
+    }
+   },
+   "cues": {
+    "ten": {
+     "word": "ten"
+    }
+   }
+  },
+  {
+   "n": 35,
+   "voice": "narrator",
+   "text": "The next morning, a tray slides off the counter. You catch it before it hits the floor, without even looking.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess_am",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "line2",
+       "face": "camera",
+       "mood": "smug",
+       "pose": "holdUp",
+       "gaze": [
+        0.6,
+        0
+       ]
+      }
+     ],
+     "subject": "you",
+     "crowd": {
+      "mood": "shocked",
+      "lookAt": "you"
+     },
+     "bubble": {
+      "text": "Whoa.",
+      "x": 62,
+      "y": 30,
+      "thought": false,
+      "side": "right",
+      "at": {
+       "cue": "catch"
+      }
+     }
+    }
+   ],
+   "cues": {
+    "catch": {
+     "word": "catch"
+    }
+   }
+  },
+  {
+   "n": 36,
+   "voice": "narrator",
+   "text": "The average person reacts to something they see in about a quarter of a second. Fighter pilots and Formula One drivers get down to around a tenth.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess_am",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "line2",
+       "face": "camera",
+       "mood": "smug",
+       "pose": "holdUp"
+      }
+     ],
+     "subject": "you",
+     "crowd": false,
+     "zoom": {
+      "art": "stopwatch",
+      "label": "REACTION TIME",
+      "x": 72,
+      "y": 50,
+      "r": 175,
+      "from": [
+       44,
+       48
+      ],
+      "at": {
+       "cue": "quarter"
+      }
+     }
+    }
+   ],
+   "cues": {
+    "quarter": {
+     "word": "quarter"
+    }
+   }
+  },
+  {
+   "n": 37,
+   "voice": "narrator",
+   "text": "You're getting there, one loss at a time.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess_am",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "line2",
+       "face": "camera",
+       "mood": "happy"
+      }
+     ],
+     "subject": "you",
+     "crowd": false
+    }
+   ]
+  },
+  {
+   "n": 38,
+   "voice": "narrator",
+   "text": "Word gets around. Slick starts a betting pool on how fast you'll lose each fight. You lose so fast, Slick gets rich.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess_am",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "slick",
+       "mark": "center",
+       "face": "camera",
+       "mood": "happy",
+       "pose": "armsUp"
+      }
+     ],
+     "subject": "slick",
+     "crowd": {
+      "mood": "happy",
+      "lookAt": "slick"
+     },
+     "tags": [
+      {
+       "text": "BETTING POOL: OPEN",
+       "x": 56,
+       "y": 28,
+       "color": "#FFD23F",
+       "at": {
+        "cue": "pool"
+       }
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "pool": {
+     "word": "pool"
+    }
+   }
+  },
+  {
+   "n": 39,
+   "voice": "narrator",
+   "text": "Level eighteen. You lose forty games of chess in a row to a hustler named Slick.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess_am",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "slick",
+       "mark": "opp2",
+       "face": "you",
+       "mood": "smug",
+       "pose": "point"
+      },
+      {
+       "id": "you",
+       "mark": "me2",
+       "face": "slick",
+       "mood": "worried",
+       "pose": "sit"
+      }
+     ],
+     "subject": "slick",
+     "tags": [
+      {
+       "text": "SLICK · NEVER LOST A GAME",
+       "x": 56,
+       "y": 28,
+       "color": "#FFD23F"
+      }
+     ]
+    }
+   ],
+   "spine": {
+    "LEVEL": {
+     "value": 18,
+     "at": {
+      "cue": "eighteen"
+     }
+    },
+    "LOSSES": {
+     "value": 48,
+     "at": {
+      "cue": "forty"
+     }
+    }
+   },
+   "cues": {
+    "forty": {
+     "word": "forty"
+    },
+    "eighteen": {
+     "word": "eighteen"
+    }
+   }
+  },
+  {
+   "n": 40,
+   "voice": "narrator",
+   "text": "Forty-one, champ? he grins. Yes. Yes, you do. Ding, ding, ding.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess_am",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "slick",
+       "mark": "opp2",
+       "face": "camera",
+       "mood": "happy",
+       "pose": "sit"
+      }
+     ],
+     "subject": "slick",
+     "crowd": false,
+     "bubble": {
+      "text": "Forty-one, champ?",
+      "x": 60,
+      "y": 22,
+      "thought": false,
+      "side": "right"
+     }
+    },
+    {
+     "kind": "scene",
+     "set": "mess_am",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "me2",
+       "face": "camera",
+       "mood": "happy",
+       "pose": "sit"
+      }
+     ],
+     "subject": "you",
+     "crowd": false,
+     "at": {
+      "cue": "yes"
+     },
+     "stamp": {
+      "text": "DING!",
+      "color": "#3DDC84",
+      "at": {
+       "cue": "ding#3"
+      },
+      "sub": "LEVEL 21"
+     }
+    }
+   ],
+   "spine": {
+    "LEVEL": {
+     "value": 21,
+     "at": {
+      "cue": "ding#3"
+     }
+    },
+    "LOSSES": {
+     "value": 51,
+     "at": {
+      "cue": "ding#3"
+     }
+    }
+   },
+   "talker": "slick",
+   "cues": {
+    "yes": {
+     "word": "yes"
+    },
+    "ding#3": {
+     "word": "ding",
+     "nth": 2
+    }
+   }
+  },
+  {
+   "n": 41,
+   "voice": "narrator",
+   "text": "Level twenty-five. Remember the pull-up? You jump to the bar in the yard and do thirty in a row.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_day",
+     "cam": "low",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "pit",
+       "face": "camera",
+       "mood": "smug",
+       "pose": "armsUp"
+      }
+     ],
+     "subject": "you",
+     "location": "THE YARD · DAY 23",
+     "tags": [
+      {
+       "text": "30 PULL-UPS",
+       "x": 58,
+       "y": 30,
+       "color": "#3DDC84",
+       "at": {
+        "cue": "thirty"
+       }
+      }
+     ]
+    }
+   ],
+   "spine": {
+    "LEVEL": {
+     "value": 25,
+     "at": {
+      "cue": "twenty-five"
+     }
+    }
+   },
+   "cues": {
+    "thirty": {
+     "word": "thirty"
+    },
+    "twenty-five": {
+     "word": "twenty-five"
+    }
+   }
+  },
+  {
+   "n": 42,
+   "voice": "narrator",
+   "text": "The basketball game stops. Dex drops his ball. Bro, he whispers. Since when?",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_day",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "dex",
+       "mark": "court",
+       "face": "camera",
+       "mood": "shocked"
+      }
+     ],
+     "subject": "dex",
+     "crowd": false,
+     "bubble": {
+      "text": "Bro… since when?",
+      "x": 60,
+      "y": 24,
+      "thought": false,
+      "side": "right",
+      "at": {
+       "cue": "whispers"
+      }
+     }
+    }
+   ],
+   "talker": "dex",
+   "cues": {
+    "whispers": {
+     "word": "whispers"
+    }
+   }
+  },
+  {
+   "n": 43,
+   "voice": "narrator",
+   "text": "Level thirty. A guy twice your size shoves you into a wall during lunch, and you just stay standing.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess_am",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "big",
+       "mark": "center",
+       "face": "you",
+       "mood": "angry",
+       "pose": "punch"
+      },
+      {
+       "id": "you",
+       "mark": "aisle",
+       "face": "big",
+       "mood": "smug",
+       "pose": "guard"
+      }
+     ],
+     "subject": "you",
+     "crowd": {
+      "mood": "shocked",
+      "lookAt": "you"
+     }
+    }
+   ],
+   "spine": {
+    "LEVEL": {
+     "value": 30,
+     "at": {
+      "cue": "thirty"
+     }
+    },
+    "LOSSES": {
+     "value": 70,
+     "at": {
+      "cue": "thirty"
+     }
+    }
+   },
+   "sfx": [
+    {
+     "at": {
+      "cue": "shoves"
+     },
+     "tag": "bump"
+    }
+   ],
+   "cues": {
+    "thirty": {
+     "word": "thirty"
+    },
+    "shoves": {
+     "word": "shoves"
+    }
+   }
+  },
+  {
+   "n": 44,
+   "voice": "narrator",
+   "text": "Your bones feel solid, like they've been reinforced overnight.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess_am",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "aisle",
+       "face": "camera",
+       "mood": "smug"
+      }
+     ],
+     "subject": "you",
+     "crowd": false,
+     "zoom": {
+      "art": "bone",
+      "label": "BONE DENSITY",
+      "x": 72,
+      "y": 50,
+      "r": 175,
+      "from": [
+       44,
+       50
+      ],
+      "at": {
+       "cue": "bones"
+      }
+     }
+    }
+   ],
+   "cues": {
+    "bones": {
+     "word": "bones"
+    }
+   }
+  },
+  {
+   "n": 45,
+   "voice": "narrator",
+   "text": "That's real too. It's called Wolff's law. Bones remodel themselves to handle whatever loads you put on them. It's why weightlifters often have denser bones.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_day",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bench",
+       "face": "camera",
+       "mood": "happy",
+       "pose": "armsUp"
+      }
+     ],
+     "subject": "you",
+     "crowd": false,
+     "tags": [
+      {
+       "text": "WOLFF'S LAW",
+       "x": 58,
+       "y": 30,
+       "color": "#FFD23F",
+       "at": {
+        "cue": "wolff's"
+       }
+      },
+      {
+       "text": "WEIGHTLIFTERS: DENSER BONES",
+       "x": 58,
+       "y": 40,
+       "color": "#3DDC84",
+       "at": {
+        "cue": "weightlifters"
+       }
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "weightlifters": {
+     "word": "weightlifters"
+    }
+   }
+  },
+  {
+   "n": 46,
+   "voice": "narrator",
+   "text": "Your body is just doing it ten times faster.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_day",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bench",
+       "face": "camera",
+       "mood": "smug"
+      }
+     ],
+     "subject": "you",
+     "crowd": false
+    }
+   ]
+  },
+  {
+   "n": 47,
+   "voice": "narrator",
+   "text": "Level forty. You lose a footrace around the yard to a guy who runs every single morning.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_day",
+     "cam": "wide",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "gate",
+       "mood": "angry",
+       "walkTo": "court2"
+      },
+      {
+       "id": "dex",
+       "mark": "fence",
+       "mood": "happy",
+       "walkTo": "court"
+      }
+     ],
+     "location": "THE YARD · DAY 31"
+    }
+   ],
+   "spine": {
+    "LEVEL": {
+     "value": 40,
+     "at": {
+      "cue": "forty"
+     }
+    },
+    "LOSSES": {
+     "value": 94,
+     "at": {
+      "cue": "footrace"
+     }
+    }
+   },
+   "cues": {
+    "footrace": {
+     "word": "footrace"
+    },
+    "forty": {
+     "word": "forty"
+    }
+   }
+  },
+  {
+   "n": 48,
+   "voice": "narrator",
+   "text": "And the stairs? You take them two at a time, all the way up, and you're not even breathing hard.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell_n",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "center",
+       "face": "camera",
+       "mood": "happy",
+       "pose": "flex"
+      }
+     ],
+     "subject": "you",
+     "tags": [
+      {
+       "text": "STAIRS: EASY",
+       "x": 58,
+       "y": 30,
+       "color": "#3DDC84",
+       "at": {
+        "cue": "stairs"
+       }
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "stairs": {
+     "word": "stairs"
+    }
+   }
+  },
+  {
+   "n": 49,
+   "voice": "narrator",
+   "text": "That's your lungs and heart adapting. In one study, six weeks of hard training raised people's maximum oxygen use by about twenty percent.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell_n",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "center",
+       "face": "camera",
+       "mood": "happy"
+      }
+     ],
+     "subject": "you",
+     "zoom": {
+      "art": "lungs",
+      "label": "VO2 MAX",
+      "x": 72,
+      "y": 50,
+      "r": 175,
+      "from": [
+       44,
+       50
+      ],
+      "at": {
+       "cue": "lungs"
+      }
+     }
+    }
+   ],
+   "cues": {
+    "lungs": {
+     "word": "lungs"
+    }
+   }
+  },
+  {
+   "n": 50,
+   "voice": "narrator",
+   "text": "Level fifty. You lose a sparring match so badly that the whole yard winces. And you get up laughing.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_day",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "big",
+       "mark": "fight_b",
+       "face": "you",
+       "mood": "smug",
+       "pose": "guard"
+      },
+      {
+       "id": "you",
+       "mark": "fight_a",
+       "face": "big",
+       "mood": "happy",
+       "pose": "down"
+      }
+     ],
+     "subject": "you",
+     "crowd": {
+      "mood": "shocked",
+      "lookAt": "you"
+     }
+    },
+    {
+     "kind": "scene",
+     "set": "yard_day",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "fight_a",
+       "face": "camera",
+       "mood": "happy"
+      }
+     ],
+     "subject": "you",
+     "crowd": false,
+     "at": {
+      "cue": "laughing"
+     }
+    }
+   ],
+   "spine": {
+    "LEVEL": {
+     "value": 50,
+     "at": {
+      "cue": "fifty"
+     }
+    },
+    "LOSSES": {
+     "value": 121,
+     "at": {
+      "cue": "sparring"
+     }
+    }
+   },
+   "sfx": [
+    {
+     "at": {
+      "cue": "badly"
+     },
+     "tag": "bump"
+    }
+   ],
+   "cues": {
+    "fifty": {
+     "word": "fifty"
+    },
+    "sparring": {
+     "word": "sparring"
+    },
+    "badly": {
+     "word": "badly"
+    },
+    "laughing": {
+     "word": "laughing"
+    }
+   }
+  },
+  {
+   "n": 51,
+   "voice": "narrator",
+   "text": "Scientists found that athletes can stand a lot more pain than everyone else, even though they feel it start at the same point. You're turning into one.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_day",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "fight_a",
+       "face": "camera",
+       "mood": "smug",
+       "pose": "flex"
+      }
+     ],
+     "subject": "you",
+     "crowd": false,
+     "zoom": {
+      "art": "pain",
+      "label": "PAIN TOLERANCE",
+      "x": 72,
+      "y": 50,
+      "r": 175,
+      "from": [
+       44,
+       48
+      ],
+      "at": {
+       "cue": "pain"
+      }
+     }
+    }
+   ],
+   "cues": {
+    "pain": {
+     "word": "pain"
+    }
+   }
+  },
+  {
+   "n": 52,
+   "voice": "narrator",
+   "text": "You stop dreading the yard. You start looking forward to it. Every bruise is a level, and every level is better than the last.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_day",
+     "cam": "wide",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "center",
+       "face": 0.3,
+       "mood": "happy",
+       "pose": "armsUp"
+      },
+      {
+       "id": "dex",
+       "mark": "court",
+       "face": "you",
+       "mood": "happy",
+       "pose": "armsUp"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 53,
+   "voice": "narrator",
+   "text": "Then comes day forty-eight. You're level sixty, and you lose a sparring match on purpose. And nothing happens.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell_n",
+     "cam": "wide",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bunk",
+       "face": "camera",
+       "mood": "neutral",
+       "pose": "sit"
+      }
+     ],
+     "location": "CELL C-14 · DAY 48"
+    }
+   ],
+   "spine": {
+    "LEVEL": {
+     "value": 60,
+     "at": {
+      "cue": "sixty"
+     }
+    }
+   },
+   "cues": {
+    "sixty": {
+     "word": "sixty"
+    }
+   }
+  },
+  {
+   "n": 54,
+   "voice": "narrator",
+   "text": "Because your opponent didn't win. He tapped out.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_day",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "big",
+       "mark": "fight_b",
+       "face": "you",
+       "mood": "worried",
+       "pose": "holdUp"
+      },
+      {
+       "id": "you",
+       "mark": "fight_a",
+       "face": "big",
+       "mood": "shocked"
+      }
+     ],
+     "subject": "big",
+     "crowd": false,
+     "bubble": {
+      "text": "I give up!",
+      "x": 60,
+      "y": 22,
+      "thought": false,
+      "side": "right",
+      "at": {
+       "cue": "tapped"
+      }
+     }
+    }
+   ],
+   "cues": {
+    "tapped": {
+     "word": "tapped"
+    }
+   }
+  },
+  {
+   "n": 55,
+   "voice": "narrator",
+   "text": "That's when it hits you. Nobody in this prison can beat you anymore.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell_n",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bunk",
+       "face": "camera",
+       "mood": "worried",
+       "pose": "sit"
+      }
+     ],
+     "subject": "you",
+     "stamp": {
+      "text": "NOBODY CAN BEAT YOU",
+      "color": "#FF5A5F",
+      "at": {
+       "cue": "nobody"
+      }
+     }
+    }
+   ],
+   "cues": {
+    "nobody": {
+     "word": "nobody"
+    }
+   }
+  },
+  {
+   "n": 56,
+   "voice": "narrator",
+   "text": "And if nobody can beat you, you can never level up again.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell_n",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bunk",
+       "face": "camera",
+       "mood": "sad",
+       "pose": "sit"
+      }
+     ],
+     "subject": "you",
+     "bubble": {
+      "text": "…uh oh.",
+      "x": 38,
+      "y": 26,
+      "thought": true,
+      "side": "left"
+     }
+    }
+   ]
+  },
+  {
+   "n": 57,
+   "voice": "narrator",
+   "text": "Pip won't arm wrestle you. I'm eighty-one, kid, he says. I'd like to see eighty-two.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess_am",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "pip",
+       "mark": "opp",
+       "face": "camera",
+       "mood": "worried",
+       "pose": "sit"
+      }
+     ],
+     "subject": "pip",
+     "crowd": false,
+     "bubble": {
+      "text": "I'd like to see 82.",
+      "x": 60,
+      "y": 24,
+      "thought": false,
+      "side": "right",
+      "at": {
+       "cue": "eighty-two"
+      }
+     }
+    }
+   ],
+   "talker": "pip",
+   "cues": {
+    "eighty-two": {
+     "word": "eighty-two"
+    }
+   }
+  },
+  {
+   "n": 58,
+   "voice": "narrator",
+   "text": "Slick won't play chess with you. Even the basketball guys suddenly can't hear you.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_day",
+     "cam": "wide",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "center",
+       "face": "camera",
+       "mood": "sad",
+       "pose": "shrug"
+      }
+     ],
+     "crowd": {
+      "mood": "worried",
+      "lookAt": "you"
+     }
+    }
+   ]
+  },
+  {
+   "n": 59,
+   "voice": "narrator",
+   "text": "You're the strongest person in the building, and you've never felt more stuck.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell_n",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bars",
+       "face": "camera",
+       "mood": "sad"
+      }
+     ],
+     "subject": "you"
+    }
+   ]
+  },
+  {
+   "n": 60,
+   "voice": "narrator",
+   "text": "And there's one name everybody whispers. Tank. Pip tells you the story over breakfast.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess_am",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "pip",
+       "mark": "opp2",
+       "face": "camera",
+       "mood": "neutral",
+       "pose": "sit"
+      },
+      {
+       "id": "you",
+       "mark": "me2",
+       "face": "pip",
+       "mood": "neutral",
+       "pose": "sit"
+      }
+     ],
+     "subject": "pip"
+    }
+   ]
+  },
+  {
+   "n": 61,
+   "voice": "narrator",
+   "text": "Tank was a pro boxer once. He lost one fight on live TV, in front of millions of people, and he swore he would never lose again.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess_am",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "pip",
+       "mark": "opp2",
+       "face": "camera",
+       "mood": "worried",
+       "pose": "sit"
+      }
+     ],
+     "subject": "pip",
+     "crowd": false,
+     "bubble": {
+      "text": "Never lost since.",
+      "x": 60,
+      "y": 22,
+      "thought": false,
+      "side": "right",
+      "at": {
+       "cue": "never"
+      }
+     }
+    }
+   ],
+   "talker": "pip",
+   "cues": {
+    "never": {
+     "word": "never"
+    }
+   }
+  },
+  {
+   "n": 62,
+   "voice": "narrator",
+   "text": "Twelve years later, he still hasn't. Tank isn't afraid of anyone in here. He's afraid of losing.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_day",
+     "cam": "low",
+     "cast": [
+      {
+       "id": "tank",
+       "mark": "court",
+       "face": "camera",
+       "mood": "angry",
+       "pose": "guard"
+      }
+     ],
+     "subject": "tank",
+     "crowd": false,
+     "tags": [
+      {
+       "text": "AFRAID OF: LOSING",
+       "x": 58,
+       "y": 30,
+       "color": "#FF5A5F",
+       "at": {
+        "cue": "afraid"
+       }
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "afraid": {
+     "word": "afraid"
+    }
+   }
+  },
+  {
+   "n": 63,
+   "voice": "narrator",
+   "text": "So you get creative. If you can't lose a fight, you'll lose at something else.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell_n",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bars",
+       "face": "camera",
+       "mood": "smug"
+      }
+     ],
+     "subject": "you",
+     "bubble": {
+      "text": "New plan.",
+      "x": 38,
+      "y": 24,
+      "thought": true,
+      "side": "left"
+     }
+    }
+   ]
+  },
+  {
+   "n": 64,
+   "voice": "narrator",
+   "text": "You join the knitting club and lose to a man named Hammer. Ding. Tiny level.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess_am",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "hammer",
+       "mark": "opp2",
+       "face": "camera",
+       "mood": "happy",
+       "pose": "holdUp"
+      },
+      {
+       "id": "you",
+       "mark": "me2",
+       "face": "hammer",
+       "mood": "sad",
+       "pose": "sit"
+      }
+     ],
+     "subject": "hammer",
+     "location": "KNITTING CLUB · TUESDAY",
+     "tags": [
+      {
+       "text": "HAMMER",
+       "x": 58,
+       "y": 30,
+       "color": "#FFD23F"
+      }
+     ],
+     "stamp": {
+      "text": "DING!",
+      "color": "#3DDC84",
+      "at": {
+       "cue": "ding"
+      },
+      "sub": "LEVEL 61"
+     }
+    }
+   ],
+   "spine": {
+    "LEVEL": {
+     "value": 61,
+     "at": {
+      "cue": "ding"
+     }
+    },
+    "LOSSES": {
+     "value": 160,
+     "at": {
+      "cue": "hammer"
+     }
+    }
+   },
+   "cues": {
+    "hammer": {
+     "word": "hammer"
+    },
+    "ding": {
+     "word": "ding"
+    }
+   }
+  },
+  {
+   "n": 65,
+   "voice": "narrator",
+   "text": "You try arm wrestling your own left hand. Nothing happens. It turns out you can't lose to yourself.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell_n",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bunk",
+       "face": "camera",
+       "mood": "angry",
+       "pose": "holdUp"
+      }
+     ],
+     "subject": "you",
+     "bubble": {
+      "text": "Come ON.",
+      "x": 38,
+      "y": 24,
+      "thought": false,
+      "side": "left",
+      "at": {
+       "cue": "nothing"
+      }
+     }
+    }
+   ],
+   "cues": {
+    "nothing": {
+     "word": "nothing"
+    }
+   }
+  },
+  {
+   "n": 66,
+   "voice": "narrator",
+   "text": "You enter the cooking contest. Your mystery loaf loses to a different mystery loaf. Ding.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess_am",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "line",
+       "face": "camera",
+       "mood": "sad"
+      },
+      {
+       "id": "hammer",
+       "mark": "line2",
+       "face": "camera",
+       "mood": "happy",
+       "pose": "armsUp"
+      }
+     ],
+     "subject": "you",
+     "tags": [
+      {
+       "text": "LOAF VS LOAF",
+       "x": 56,
+       "y": 30,
+       "color": "#FF8A3D",
+       "at": {
+        "cue": "loaf#2"
+       }
+      }
+     ],
+     "stamp": {
+      "text": "DING!",
+      "color": "#3DDC84",
+      "at": {
+       "cue": "ding"
+      },
+      "sub": "LEVEL 62"
+     }
+    }
+   ],
+   "spine": {
+    "LEVEL": {
+     "value": 62,
+     "at": {
+      "cue": "ding"
+     }
+    },
+    "LOSSES": {
+     "value": 161,
+     "at": {
+      "cue": "ding"
+     }
+    }
+   },
+   "cues": {
+    "ding": {
+     "word": "ding"
+    },
+    "loaf#2": {
+     "word": "loaf",
+     "nth": 1
+    }
+   }
+  },
+  {
+   "n": 67,
+   "voice": "narrator",
+   "text": "You try out for the prison choir. They don't let you finish. Ding, ding.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess_am",
+     "cam": "wide",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "center",
+       "face": "camera",
+       "mood": "happy",
+       "pose": "armsUp"
+      }
+     ],
+     "crowd": {
+      "mood": "shocked",
+      "lookAt": "you"
+     },
+     "stamp": {
+      "text": "DING!",
+      "color": "#3DDC84",
+      "at": {
+       "cue": "ding#2"
+      },
+      "sub": "LEVEL 64"
+     }
+    }
+   ],
+   "spine": {
+    "LEVEL": {
+     "value": 64,
+     "at": {
+      "cue": "ding#2"
+     }
+    },
+    "LOSSES": {
+     "value": 163,
+     "at": {
+      "cue": "ding"
+     }
+    }
+   },
+   "cues": {
+    "ding#2": {
+     "word": "ding",
+     "nth": 1
+    },
+    "ding": {
+     "word": "ding"
+    }
+   }
+  },
+  {
+   "n": 68,
+   "voice": "narrator",
+   "text": "Dex watches you count your levels on the wall. Bro, he says. These are baby levels.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell_n",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "dex",
+       "mark": "dex",
+       "face": "you",
+       "mood": "worried",
+       "pose": "point"
+      },
+      {
+       "id": "you",
+       "mark": "bunk",
+       "face": "dex",
+       "mood": "neutral",
+       "pose": "sit"
+      }
+     ],
+     "subject": "dex",
+     "bubble": {
+      "text": "These are baby levels.",
+      "x": 60,
+      "y": 22,
+      "thought": false,
+      "side": "right",
+      "at": {
+       "cue": "baby"
+      }
+     }
+    }
+   ],
+   "talker": "dex",
+   "cues": {
+    "baby": {
+     "word": "baby"
+    }
+   }
+  },
+  {
+   "n": 69,
+   "voice": "narrator",
+   "text": "To really grow, you need a real loss, against someone stronger than you. And there's only one person left.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell_n",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "dex",
+       "mark": "dex",
+       "face": "camera",
+       "mood": "worried"
+      }
+     ],
+     "subject": "dex"
+    },
+    {
+     "kind": "scene",
+     "set": "yard_night",
+     "cam": "low",
+     "cast": [
+      {
+       "id": "tank",
+       "mark": "tank",
+       "face": "camera",
+       "mood": "angry",
+       "pose": "guard"
+      }
+     ],
+     "subject": "tank",
+     "crowd": false,
+     "at": {
+      "cue": "only"
+     }
+    }
+   ],
+   "talker": "dex",
+   "cues": {
+    "only": {
+     "word": "only"
+    }
+   }
+  },
+  {
+   "n": 70,
+   "voice": "narrator",
+   "text": "Tank has refused to fight you for three weeks. If he beats you, you get stronger than him. If you beat him, he loses the yard.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_day",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "tank",
+       "mark": "court",
+       "face": "you",
+       "mood": "angry",
+       "pose": "point"
+      },
+      {
+       "id": "you",
+       "mark": "court2",
+       "face": "tank",
+       "mood": "happy",
+       "pose": "guard"
+      }
+     ],
+     "subject": "tank",
+     "location": "THE YARD · DAY 66",
+     "tags": [
+      {
+       "text": "TANK · YARD BOSS",
+       "x": 58,
+       "y": 26,
+       "color": "#FF5A5F"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 71,
+   "voice": "narrator",
+   "text": "Either way, he loses.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_day",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "tank",
+       "mark": "court",
+       "face": "camera",
+       "mood": "smug"
+      }
+     ],
+     "subject": "tank",
+     "crowd": false
+    }
+   ]
+  },
+  {
+   "n": 72,
+   "voice": "narrator",
+   "text": "But Tank never said anything about a contest.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cell_n",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bars",
+       "face": "camera",
+       "mood": "smug"
+      }
+     ],
+     "subject": "you",
+     "bubble": {
+      "text": "A contest…",
+      "x": 38,
+      "y": 24,
+      "thought": true,
+      "side": "left",
+      "at": {
+       "cue": "contest"
+      }
+     }
+    }
+   ],
+   "cues": {
+    "contest": {
+     "word": "contest"
+    }
+   }
+  },
+  {
+   "n": 73,
+   "voice": "narrator",
+   "text": "So you find him in the weight pit and make him an offer. One bench press. Whoever lifts more, wins.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_day",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "pit",
+       "face": "tank",
+       "mood": "smug",
+       "pose": "point"
+      },
+      {
+       "id": "tank",
+       "mark": "bench",
+       "face": "you",
+       "mood": "neutral"
+      }
+     ],
+     "subject": "you",
+     "location": "WEIGHT PIT · DAY 67"
+    }
+   ]
+  },
+  {
+   "n": 74,
+   "voice": "narrator",
+   "text": "Tank stares at you for a long time. A contest, he says. Not a fight. Fine. Everybody gets to watch me win.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_day",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "tank",
+       "mark": "bench",
+       "face": "camera",
+       "mood": "smug"
+      }
+     ],
+     "subject": "tank",
+     "crowd": false,
+     "bubble": {
+      "text": "Everybody watches me win.",
+      "x": 60,
+      "y": 22,
+      "thought": false,
+      "side": "right",
+      "at": {
+       "cue": "everybody"
+      }
+     }
+    }
+   ],
+   "talker": "tank",
+   "cues": {
+    "everybody": {
+     "word": "everybody"
+    }
+   }
+  },
+  {
+   "n": 75,
+   "voice": "narrator",
+   "text": "For the next three weeks, you lose at everything you can find. Spelling bees. Push-up contests. Rock, paper, scissors with the warden's nephew. Level ninety-nine.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "mess_am",
+     "cam": "wide",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "center",
+       "face": "camera",
+       "mood": "happy",
+       "pose": "armsUp"
+      }
+     ],
+     "crowd": {
+      "mood": "happy",
+      "lookAt": "you"
+     }
+    },
+    {
+     "kind": "scene",
+     "set": "cell_n",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "center",
+       "face": "camera",
+       "mood": "smug",
+       "pose": "flex"
+      }
+     ],
+     "subject": "you",
+     "at": {
+      "cue": "ninety-nine"
+     },
+     "stamp": {
+      "text": "DING!",
+      "color": "#3DDC84",
+      "at": {
+       "cue": "ninety-nine"
+      },
+      "sub": "LEVEL 99"
+     }
+    }
+   ],
+   "spine": {
+    "LEVEL": {
+     "value": 99,
+     "at": {
+      "cue": "ninety-nine"
+     }
+    },
+    "LOSSES": {
+     "value": 212,
+     "at": {
+      "cue": "ninety-nine"
+     }
+    }
+   },
+   "cues": {
+    "ninety-nine": {
+     "word": "ninety-nine"
+    }
+   }
+  },
+  {
+   "n": 76,
+   "voice": "narrator",
+   "text": "So here you are, back under the floodlights. Three hundred inmates. One bench.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_night",
+     "cam": "wide",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bench",
+       "face": 0.3,
+       "mood": "smug"
+      },
+      {
+       "id": "tank",
+       "mark": "tank",
+       "face": "you",
+       "mood": "smug",
+       "pose": "flex"
+      }
+     ],
+     "crowd": {
+      "mood": "shocked",
+      "lookAt": "tank"
+     },
+     "location": "THE YARD · DAY 89"
+    }
+   ],
+   "spine": {
+    "LEVEL": {
+     "value": 99,
+     "at": {
+      "cue": "floodlights"
+     }
+    },
+    "LOSSES": {
+     "value": 212,
+     "at": {
+      "cue": "floodlights"
+     }
+    }
+   },
+   "cues": {
+    "floodlights": {
+     "word": "floodlights"
+    }
+   }
+  },
+  {
+   "n": 77,
+   "voice": "narrator",
+   "text": "Tank lifts four hundred and five pounds. The yard explodes.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_night",
+     "cam": "low",
+     "cast": [
+      {
+       "id": "tank",
+       "mark": "bench",
+       "face": "camera",
+       "mood": "happy",
+       "pose": "armsUp"
+      }
+     ],
+     "subject": "tank",
+     "crowd": {
+      "mood": "happy",
+      "lookAt": "tank"
+     },
+     "tags": [
+      {
+       "text": "405 LBS",
+       "x": 58,
+       "y": 26,
+       "color": "#FFD23F",
+       "at": {
+        "cue": "four"
+       }
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "cue": "explodes"
+     },
+     "tag": "gasp"
+    }
+   ],
+   "cues": {
+    "explodes": {
+     "word": "explodes"
+    },
+    "four": {
+     "word": "four"
+    }
+   }
+  },
+  {
+   "n": 78,
+   "voice": "narrator",
+   "text": "Then he looks at you. And for the first time in twelve years, the toughest man in prison looks nervous. Because if you somehow beat him, everybody sees him lose.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_night",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "tank",
+       "mark": "tank",
+       "face": "camera",
+       "mood": "worried"
+      }
+     ],
+     "subject": "tank",
+     "crowd": false
+    }
+   ]
+  },
+  {
+   "n": 79,
+   "voice": "narrator",
+   "text": "You lie down, grip the bar, and give it everything you have.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_night",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bench",
+       "face": "camera",
+       "mood": "angry",
+       "pose": "armsUp"
+      }
+     ],
+     "subject": "you",
+     "crowd": false
+    }
+   ]
+  },
+  {
+   "n": 80,
+   "voice": "narrator",
+   "text": "Three hundred and ninety.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_night",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bench",
+       "face": "camera",
+       "mood": "sad",
+       "pose": "armsUp"
+      }
+     ],
+     "subject": "you",
+     "crowd": {
+      "mood": "shocked",
+      "lookAt": "you"
+     },
+     "tags": [
+      {
+       "text": "390 LBS",
+       "x": 58,
+       "y": 30,
+       "color": "#FF5A5F"
+      }
+     ]
+    }
+   ],
+   "minSeconds": 1.6
+  },
+  {
+   "n": 81,
+   "voice": "narrator",
+   "text": "You lost. For real. To the strongest man in the building.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_night",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "tank",
+       "mark": "tank",
+       "face": "you",
+       "mood": "shocked"
+      },
+      {
+       "id": "you",
+       "mark": "bench",
+       "face": "tank",
+       "mood": "happy"
+      }
+     ],
+     "subject": "you",
+     "crowd": {
+      "mood": "shocked",
+      "lookAt": "you"
+     }
+    }
+   ],
+   "spine": {
+    "LOSSES": {
+     "value": 213,
+     "at": {
+      "cue": "lost"
+     }
+    }
+   },
+   "cues": {
+    "lost": {
+     "word": "lost"
+    }
+   }
+  },
+  {
+   "n": 82,
+   "voice": "narrator",
+   "text": "Ding.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_night",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bench",
+       "face": "camera",
+       "mood": "shocked"
+      }
+     ],
+     "subject": "you",
+     "crowd": false,
+     "stamp": {
+      "text": "DING!",
+      "color": "#3DDC84",
+      "at": {
+       "cue": "ding"
+      },
+      "sub": "LEVEL 100"
+     }
+    }
+   ],
+   "spine": {
+    "LEVEL": {
+     "value": 100,
+     "at": {
+      "cue": "ding"
+     }
+    }
+   },
+   "sfx": [
+    {
+     "at": "start",
+     "tag": "tick"
+    }
+   ],
+   "minSeconds": 2.2,
+   "cues": {
+    "ding": {
+     "word": "ding"
+    }
+   }
+  },
+  {
+   "n": 83,
+   "voice": "narrator",
+   "text": "You brace yourself for something huge. Super strength. Lasers. Something.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_night",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bench",
+       "face": "camera",
+       "mood": "shocked",
+       "pose": "flex"
+      }
+     ],
+     "subject": "you",
+     "crowd": {
+      "mood": "shocked",
+      "lookAt": "you"
+     }
+    }
+   ]
+  },
+  {
+   "n": 84,
+   "voice": "narrator",
+   "text": "Instead, nothing. You feel exactly the same.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_night",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bench",
+       "face": "camera",
+       "mood": "neutral"
+      }
+     ],
+     "subject": "you",
+     "crowd": false,
+     "bubble": {
+      "text": "…huh?",
+      "x": 38,
+      "y": 26,
+      "thought": true,
+      "side": "left",
+      "at": {
+       "cue": "nothing"
+      }
+     }
+    }
+   ],
+   "cues": {
+    "nothing": {
+     "word": "nothing"
+    }
+   }
+  },
+  {
+   "n": 85,
+   "voice": "narrator",
+   "text": "Then Tank sits down next to you, out of breath, and asks the question nobody has ever asked you. How do you do it?",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_night",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "tank",
+       "mark": "tank",
+       "face": "you",
+       "mood": "worried"
+      },
+      {
+       "id": "you",
+       "mark": "bench",
+       "face": "tank",
+       "mood": "neutral"
+      }
+     ],
+     "subject": "tank",
+     "crowd": false,
+     "bubble": {
+      "text": "How do you do it?",
+      "x": 60,
+      "y": 22,
+      "thought": false,
+      "side": "right",
+      "at": {
+       "cue": "how"
+      }
+     }
+    }
+   ],
+   "talker": "tank",
+   "cues": {
+    "how": {
+     "word": "how"
+    }
+   }
+  },
+  {
+   "n": 86,
+   "voice": "narrator",
+   "text": "How do you lose like that, and come back stronger?",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_night",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "tank",
+       "mark": "tank",
+       "face": "camera",
+       "mood": "worried"
+      }
+     ],
+     "subject": "tank",
+     "crowd": false
+    }
+   ],
+   "talker": "tank"
+  },
+  {
+   "n": 87,
+   "voice": "narrator",
+   "text": "So you show him. Then Pip. Then Slick. Then half the yard.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_day",
+     "cam": "wide",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "center",
+       "face": "camera",
+       "mood": "happy",
+       "pose": "point"
+      },
+      {
+       "id": "tank",
+       "mark": "court",
+       "face": "you",
+       "mood": "happy"
+      },
+      {
+       "id": "pip",
+       "mark": "court2",
+       "face": "you",
+       "mood": "happy"
+      }
+     ],
+     "crowd": {
+      "mood": "happy",
+      "lookAt": "you"
+     },
+     "zoom": {
+      "art": "teach",
+      "label": "CLASS IS IN SESSION",
+      "x": 72,
+      "y": 50,
+      "r": 175,
+      "from": [
+       45,
+       55
+      ],
+      "at": {
+       "cue": "show"
+      }
+     }
+    }
+   ],
+   "cues": {
+    "show": {
+     "word": "show"
+    }
+   }
+  },
+  {
+   "n": 88,
+   "voice": "narrator",
+   "text": "And here's the twist. We always imagine the final level of getting stronger is never losing again. We get it completely backwards.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_day",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "center",
+       "face": "camera",
+       "mood": "smug"
+      }
+     ],
+     "subject": "you",
+     "crowd": false,
+     "stamp": {
+      "text": "BACKWARDS.",
+      "color": "#FF5A5F",
+      "at": {
+       "cue": "backwards"
+      }
+     }
+    }
+   ],
+   "cues": {
+    "backwards": {
+     "word": "backwards"
+    }
+   }
+  },
+  {
+   "n": 89,
+   "voice": "narrator",
+   "text": "Psychologists found that people who expect to teach something learn it better than people who expect to be tested. It's called the protégé effect.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_day",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "center",
+       "face": "camera",
+       "mood": "happy",
+       "pose": "point"
+      }
+     ],
+     "subject": "you",
+     "crowd": false,
+     "zoom": {
+      "art": "teach",
+      "label": "PROTÉGÉ EFFECT",
+      "x": 72,
+      "y": 50,
+      "r": 175,
+      "from": [
+       44,
+       44
+      ],
+      "at": {
+       "cue": "teach"
+      }
+     }
+    }
+   ],
+   "cues": {
+    "teach": {
+     "word": "teach"
+    }
+   }
+  },
+  {
+   "n": 90,
+   "voice": "narrator",
+   "text": "Level one hundred was never about you getting stronger. It was about you making everyone around you stronger.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_day",
+     "cam": "wide",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "center",
+       "face": 0.3,
+       "mood": "happy",
+       "pose": "armsUp"
+      },
+      {
+       "id": "tank",
+       "mark": "court",
+       "face": "you",
+       "mood": "happy",
+       "pose": "flex"
+      },
+      {
+       "id": "dex",
+       "mark": "court2",
+       "face": "you",
+       "mood": "happy",
+       "pose": "flex"
+      }
+     ],
+     "crowd": {
+      "mood": "happy",
+      "lookAt": "you"
+     }
+    }
+   ]
+  },
+  {
+   "n": 91,
+   "voice": "narrator",
+   "text": "Day ninety. The gate opens at sunrise.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_dawn",
+     "cam": "wide",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "center",
+       "mood": "happy",
+       "walkTo": "gate"
+      },
+      {
+       "id": "dex",
+       "mark": "court2",
+       "face": "you",
+       "mood": "happy"
+      }
+     ],
+     "location": "THE GATE · DAY 90"
+    }
+   ]
+  },
+  {
+   "n": 92,
+   "voice": "narrator",
+   "text": "Dex hugs you so hard you hear something crack. Teach me one more time when I get out, he says.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_dawn",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "dex",
+       "mark": "court2",
+       "face": "you",
+       "mood": "happy",
+       "pose": "armsUp"
+      },
+      {
+       "id": "you",
+       "mark": "gate",
+       "face": "dex",
+       "mood": "happy"
+      }
+     ],
+     "subject": "dex",
+     "bubble": {
+      "text": "Teach me one more time.",
+      "x": 60,
+      "y": 22,
+      "thought": false,
+      "side": "right",
+      "at": {
+       "cue": "teach"
+      }
+     }
+    }
+   ],
+   "talker": "dex",
+   "cues": {
+    "teach": {
+     "word": "teach"
+    }
+   }
+  },
+  {
+   "n": 93,
+   "voice": "narrator",
+   "text": "You step outside a free person. And there, tied to the fence for some reason, is the police horse.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_dawn",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "gate",
+       "face": "camera",
+       "mood": "happy"
+      }
+     ],
+     "subject": "you",
+     "crowd": false
+    },
+    {
+     "kind": "scene",
+     "set": "yard_dawn",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "gate",
+       "face": "camera",
+       "mood": "shocked"
+      }
+     ],
+     "subject": "you",
+     "crowd": false,
+     "at": {
+      "cue": "horse"
+     },
+     "tags": [
+      {
+       "text": "THE POLICE HORSE",
+       "x": 30,
+       "y": 40,
+       "color": "#FF5A5F",
+       "at": {
+        "cue": "horse"
+       }
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "horse": {
+     "word": "horse"
+    }
+   }
+  },
+  {
+   "n": 94,
+   "voice": "narrator",
+   "text": "It kicks you right in the shin.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_dawn",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "gate",
+       "face": "camera",
+       "mood": "shocked",
+       "pose": "down"
+      }
+     ],
+     "subject": "you",
+     "crowd": false
+    }
+   ],
+   "sfx": [
+    {
+     "at": {
+      "cue": "kicks"
+     },
+     "tag": "bump"
+    }
+   ],
+   "cues": {
+    "kicks": {
+     "word": "kicks"
+    }
+   }
+  },
+  {
+   "n": 95,
+   "voice": "narrator",
+   "text": "Ding. Level one hundred and one.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_dawn",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "gate",
+       "face": "camera",
+       "mood": "happy",
+       "pose": "down"
+      }
+     ],
+     "subject": "you",
+     "crowd": false,
+     "stamp": {
+      "text": "DING!",
+      "color": "#3DDC84",
+      "at": {
+       "cue": "ding"
+      },
+      "sub": "LEVEL 101"
+     }
+    }
+   ],
+   "spine": {
+    "LEVEL": {
+     "value": 101,
+     "at": {
+      "cue": "ding"
+     }
+    },
+    "LOSSES": {
+     "value": 214,
+     "at": {
+      "cue": "ding"
+     }
+    }
+   },
+   "cues": {
+    "ding": {
+     "word": "ding"
+    }
+   }
+  },
+  {
+   "n": 96,
+   "voice": "narrator",
+   "text": "Turns out there's no max level.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_dawn",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "gate",
+       "face": "camera",
+       "mood": "happy",
+       "pose": "flex"
+      }
+     ],
+     "subject": "you",
+     "crowd": false
+    }
+   ]
+  },
+  {
+   "n": 97,
+   "voice": "narrator",
+   "text": "And honestly, that's true outside prison too. Every expert you've ever looked up to has lost more times than you've even tried.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "yard_dawn",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "gate",
+       "face": -0.6,
+       "mood": "happy",
+       "gaze": [
+        0.4,
+        0.3
+       ]
+      }
+     ],
+     "subject": "you",
+     "crowd": false
+    }
+   ]
+  },
+  {
+   "n": 98,
+   "voice": "narrator",
+   "text": "If you could stop at one level, which would you pick? Level ten reflexes, level thirty bones, or level one hundred? Tell me down in the comments, and subscribe so you don't miss the next What If.",
+   "shots": [
+    {
+     "kind": "pick",
+     "title": "WHICH LEVEL WOULD YOU STOP AT?",
+     "options": [
+      [
+       "LEVEL 10",
+       "Lightning reflexes"
+      ],
+      [
+       "LEVEL 30",
+       "Unbreakable bones"
+      ],
+      [
+       "LEVEL 100",
+       "Make everyone stronger"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

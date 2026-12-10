@@ -2,12 +2,15 @@ import React from 'react';
 import {AbsoluteFill, CalculateMetadataFunction, Sequence, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
-import {Character, HAIR, Hair, Look, Mood, SKIN} from '../rig/Character';
+import {RIG, Character, HAIR, Hair, Look, Mood, SKIN} from '../rig/Character';
 import {Chair} from '../set/Cafe';
 import {useFonts} from '../brand/Brand';
 import {SeriesCard, Mark} from '../brand/BuffNerf';
 import {BN, SERIES} from '../brand/mark';
 import {Caption, IntroCard, KWord, Location, NumberCard, Prompt, TitleCard} from '../overlays';
+import {MoodLights} from '../look/kit';
+import {CounterPanel, Tag, Bubble, ZoomBubble} from '../look/ui';
+import {ART} from '../look/art';
 import {SETS} from './sets';
 import {CamMove, TShot, Timeline, V3, atFrame, castPos, resolve, spineAt} from './resolve';
 import type {CardShot, CastRef, Episode, SceneShot, Timing, Word} from './schema';
@@ -102,14 +105,23 @@ const Scene: React.FC<{ts: TShot; ep: Episode; tl: Timeline; timing?: Timing}> =
   return (
     <ThreeCanvas width={width} height={height} style={{background: set.bg, filter: 'saturate(1.08) contrast(1.05)'}} gl={{antialias: true}} shadows>
       <Cam cam={ts.cam!} t={tm} aspect={width / height} />
-      <ambientLight intensity={0.55} />
-      <hemisphereLight args={['#e6eeff', '#c7a27e', 1.15]} />
-      <directionalLight position={[5, 10, 7]} intensity={2.3} color="#fff1dc" castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-camera-left={-11} shadow-camera-right={11} shadow-camera-top={11} shadow-camera-bottom={-11} shadow-bias={-0.0004} shadow-radius={4} />
-      <directionalLight position={[-6, 4, 3]} intensity={0.45} color="#bcd4ff" />
+      {set.mood ? (
+        <>
+          <MoodLights mood={set.mood} sun={set.sun} />
+          {set.fog && <fog attach="fog" args={set.fog} />}
+        </>
+      ) : (
+        <>
+          <ambientLight intensity={0.55} />
+          <hemisphereLight args={['#e6eeff', '#c7a27e', 1.15]} />
+          <directionalLight position={[5, 10, 7]} intensity={2.3} color="#fff1dc" castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-camera-left={-11} shadow-camera-right={11} shadow-camera-top={11} shadow-camera-bottom={-11} shadow-bias={-0.0004} shadow-radius={4} />
+          <directionalLight position={[-6, 4, 3]} intensity={0.45} color="#bcd4ff" />
+        </>
+      )}
       <set.Component />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.006, -0.5]} receiveShadow>
         <planeGeometry args={[22, 18]} />
-        <shadowMaterial opacity={0.22} />
+        <shadowMaterial opacity={set.mood === 'night' ? 0.35 : 0.22} />
       </mesh>
       {shot.crowd !== false &&
         set.seats.map((s, i) => {
@@ -123,7 +135,7 @@ const Scene: React.FC<{ts: TShot; ep: Episode; tl: Timeline; timing?: Timing}> =
           return (
             <group key={i}>
               {s.chair && <Chair x={s.pos[0]} z={s.pos[1]} rotY={s.face + Math.PI} color={s.chair} />}
-              <Character look={look} position={[s.pos[0], 0, s.pos[1]]} rotY={s.face + (toHero - s.face) * turn} pose="sit" mood={crowdMood} t={g / 30 + i} blink={(g + i * 17) % 130 < 4} />
+              <Character look={look} position={[s.pos[0], 0, s.pos[1]]} rotY={s.face + (toHero - s.face) * turn} pose={s.stand ? 'stand' : 'sit'} mood={crowdMood} t={g / 30 + i} blink={(g + i * 17) % 130 < 4} />
             </group>
           );
         })}
@@ -147,8 +159,8 @@ const Scene: React.FC<{ts: TShot; ep: Episode; tl: Timeline; timing?: Timing}> =
         const look = c.id === 'you' ? HERO : ep.cast[c.id]?.look ?? NPC[hash(c.id) % NPC.length];
         // Mouth flaps while this character's line is being spoken
         let talk = 0;
-        if (line.voice === c.id) {
-          const w = ws.find((x: any) => lf >= 8 + x.s * 30 && lf <= 8 + x.e * 30);
+        if (line.voice === c.id || line.talker === c.id) {
+          const w = ws.find((x: any) => lf >= 3 + x.s * 30 && lf <= 3 + x.e * 30);
           if (w) talk = 0.35 + 0.65 * Math.abs(Math.sin(lf * 0.95));
         }
         return (
@@ -218,6 +230,32 @@ const StampOver: React.FC<{f0: number; text: string; sub?: string; color?: strin
   );
 };
 
+// Ending question: pick one of three moments from the story (no sequel bait).
+const PickCard: React.FC<{title: string; options: [string, string][]}> = ({title, options}) => {
+  const f = useCurrentFrame();
+  const {fps, width, height} = useVideoConfig();
+  const vertical = height > width;
+  const cols = [BN.mint, BN.yellow, BN.coral];
+  return (
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 40%, #2a2f6a 0%, #12142e 75%)', alignItems: 'center', justifyContent: 'center', fontFamily: 'Mont, sans-serif'}}>
+      <div style={{fontWeight: 900, fontSize: vertical ? 64 : 60, color: '#fff', marginBottom: 46, textAlign: 'center', padding: '0 40px'}}>{title}</div>
+      <div style={{display: 'flex', flexDirection: vertical ? 'column' : 'row', gap: 34}}>
+        {options.map(([big, small], i) => {
+          const p = spring({frame: f - 6 - i * 6, fps, config: {damping: 12}});
+          return (
+            <div key={i} style={{transform: `translateY(${(1 - p) * 60}px)`, opacity: p, width: vertical ? 760 : 400, background: '#fff', borderRadius: 22, padding: '30px 26px', textAlign: 'center', boxShadow: `0 10px 0 ${cols[i]}`}}>
+              <div style={{width: 62, height: 62, borderRadius: 31, background: cols[i], margin: '0 auto 14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900, fontSize: 30, color: BN.ink}}>{i + 1}</div>
+              <div style={{fontWeight: 900, fontSize: 40, color: BN.ink}}>{big}</div>
+              <div style={{fontWeight: 700, fontSize: 24, color: '#555b70', marginTop: 6}}>{small}</div>
+            </div>
+          );
+        })}
+      </div>
+      <div style={{marginTop: 50, fontWeight: 800, fontSize: 30, color: '#c9cde6'}}>TELL ME IN THE COMMENTS ↓</div>
+    </AbsoluteFill>
+  );
+};
+
 const ChoiceCard2: React.FC<{a: [string, string]; b: [string, string]; poll?: boolean; series: keyof typeof SERIES}> = ({a, b, poll, series}) => {
   const f = useCurrentFrame();
   const {fps, width, height} = useVideoConfig();
@@ -250,6 +288,8 @@ const Card: React.FC<{shot: CardShot; ep: Episode}> = ({shot, ep}) => {
       return <TitleCard lines={shot.lines} stamp={shot.stamp ?? ''} />;
     case 'number':
       return <NumberCard label={shot.label} from={shot.from} to={shot.to} unit={shot.unit ?? ''} sub={shot.sub} bg={shot.bg ?? '#1f4d3a'} source={shot.source} />;
+    case 'pick':
+      return <PickCard title={shot.title} options={shot.options} />;
     case 'stamp':
       return <StampCard text={shot.text} sub={shot.sub} bg={shot.bg} />;
     case 'chapter':
@@ -259,6 +299,14 @@ const Card: React.FC<{shot: CardShot; ep: Episode}> = ({shot, ep}) => {
     case 'choice':
       return <ChoiceCard2 a={shot.a} b={shot.b} poll={shot.poll} series={ep.series} />;
   }
+};
+
+const Counter: React.FC<{ep: Episode; tl: Timeline}> = ({ep, tl}) => {
+  const g = useCurrentFrame();
+  const c = ep.counter!;
+  const v = spineAt(tl, c.key, g).value;
+  const v2 = c.key2 ? spineAt(tl, c.key2, g).value : undefined;
+  return <CounterPanel label={c.label} value={String(Math.round(v))} label2={c.label2} value2={v2 !== undefined ? String(Math.round(v2)) : undefined} progress={v / c.max} icon={c.icon} />;
 };
 
 const HUD: React.FC<{ep: Episode; tl: Timeline}> = ({ep, tl}) => {
@@ -356,12 +404,20 @@ const ShotOverlay: React.FC<{ts: TShot; ep: Episode; timing?: Timing}> = ({ts, e
         return <KWord key={i} f={Math.max(0, f)} text={w.text} x={w.x ?? 70} y={w.y ?? 30} color={COLORS[w.color ?? 'yellow']} rot={w.rot ?? (i % 2 ? 5 : -5)} size={w.size} />;
       })}
       {shot.prompt && <Prompt text={shot.prompt} />}
+      {(shot.tags ?? []).map((tg, i) => <Tag key={`t${i}`} x={tg.x} y={tg.y} text={tg.text} color={tg.color} f0={tg.at ? atFrame(tg.at, line, ws, ts.lineDur) - off : 6 + i * 6} />)}
+      {shot.bubble && <Bubble x={shot.bubble.x} y={shot.bubble.y} text={shot.bubble.text} thought={shot.bubble.thought} side={shot.bubble.side} f0={shot.bubble.at ? atFrame(shot.bubble.at, line, ws, ts.lineDur) - off : 4} />}
+      {shot.zoom && (
+        <ZoomBubble x={shot.zoom.x} y={shot.zoom.y} r={shot.zoom.r} from={shot.zoom.from} label={shot.zoom.label} f0={shot.zoom.at ? atFrame(shot.zoom.at, line, ws, ts.lineDur) - off : 6}>
+          {React.createElement(ART[shot.zoom.art] ?? ART.forearm)}
+        </ZoomBubble>
+      )}
       {shot.stamp && <StampOver f0={Math.max(0, (shot.stamp.at ? atFrame(shot.stamp.at, line, ws, ts.lineDur) : 3) - (shot.stamp.at ? off : 0))} text={shot.stamp.text} sub={shot.stamp.sub} color={shot.stamp.color} />}
     </>
   );
 };
 
 export const EpisodeVideo: React.FC<EpisodeProps> = ({episode, timing}) => {
+  RIG.clean = episode.style === 'clean';
   const ready = useFonts();
   const tl = React.useMemo(() => resolve(episode, timing), [episode, timing]);
   if (!ready) return null;
@@ -386,7 +442,7 @@ export const EpisodeVideo: React.FC<EpisodeProps> = ({episode, timing}) => {
             <Karaoke words={timing?.lines?.[String(episode.lines[i].n)]?.words ?? estWords(l.text)} speaker={l.voice === 'narrator' ? undefined : episode.cast[l.voice]?.name ?? l.voice} />
           </Sequence>
         ))}
-      <HUD ep={episode} tl={tl} />
+      {episode.counter ? <Counter ep={episode} tl={tl} /> : <HUD ep={episode} tl={tl} />}
       <Bug />
     </AbsoluteFill>
   );

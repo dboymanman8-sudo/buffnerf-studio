@@ -7,7 +7,8 @@ import * as THREE from 'three';
 import {Character, RIG} from '../rig/Character';
 import {HERO} from '../engine/Render';
 import {useFonts} from '../brand/Brand';
-import {MoodLights, Glow, DeskLamp, StringLights, CityWindow, Photos, Books, KitBox as B} from './kit';
+import {MoodLights} from './kit';
+import {CellNight} from './rooms';
 import {CounterPanel, Tag, Bubble, ZoomBubble} from './ui';
 import {Forearm} from './art/Forearm';
 
@@ -20,48 +21,6 @@ const Cam: React.FC = () => {
   scene.fog = new THREE.Fog('#1a1d3a', 6, 14);
   return null;
 };
-const Wall: React.FC<{p: [number, number, number]; r?: [number, number, number]; w: number}> = ({p, r = [0, 0, 0], w}) => (
-  <group position={p} rotation={r}>
-    <mesh position={[0, 0.55, 0]} receiveShadow><planeGeometry args={[w, 1.1]} /><meshStandardMaterial color="#4f7f86" roughness={0.95} /></mesh>
-    <mesh position={[0, 1.12, 0.003]}><planeGeometry args={[w, 0.05]} /><meshStandardMaterial color="#e9e2cf" /></mesh>
-    <mesh position={[0, 2.2, 0]} receiveShadow><planeGeometry args={[w, 2.2]} /><meshStandardMaterial color="#cfc6b2" roughness={0.95} /></mesh>
-  </group>
-);
-export const CellNight: React.FC = () => (
-  <group>
-    <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[10, 8]} /><meshStandardMaterial color="#6f7488" roughness={1} /></mesh>
-    <Wall p={[0, 0, -2.2]} w={6} />
-    <Wall p={[-2.6, 0, 0]} r={[0, Math.PI / 2, 0]} w={6} />
-    <CityWindow p={[0.7, 2.35, -2.18]} w={1.25} h={0.8} bars={4} />
-    {/* bunk */}
-    <B p={[-2.0, 0.32, -1.05]} s={[0.95, 0.08, 2.1]} c="#3b4054" />
-    {[[-2.42, -2.05], [-1.58, -2.05], [-2.42, -0.05], [-1.58, -0.05]].map(([x, z], i) => <B key={i} p={[x, 0.16, z]} s={[0.06, 0.32, 0.06]} c="#3b4054" />)}
-    <B p={[-2.0, 0.42, -1.05]} s={[0.88, 0.12, 2.0]} c="#ece6d6" />
-    <B p={[-2.0, 0.5, -0.7]} s={[0.92, 0.06, 1.3]} c="#3f6f9f" />
-    <B p={[-2.0, 0.53, -1.85]} s={[0.6, 0.12, 0.32]} c="#f4f0e6" />
-    <Photos p={[-2.58, 1.75, -1.3]} rotY={Math.PI / 2} n={5} />
-    <StringLights a={[-2.55, 2.55, -2.1]} b={[-2.55, 2.5, 0.2]} sag={0.18} n={12} />
-    {/* desk corner */}
-    <B p={[1.75, 0.74, -1.75]} s={[1.1, 0.05, 0.6]} c="#8a5a3c" />
-    {[[1.25, -2.0], [2.25, -2.0], [1.25, -1.5], [2.25, -1.5]].map(([x, z], i) => <B key={i} p={[x, 0.37, z]} s={[0.05, 0.74, 0.05]} c="#6d4630" />)}
-    <DeskLamp p={[2.05, 0.765, -1.85]} light={3.4} />
-    <Books p={[1.45, 0.765, -1.8]} n={4} rotY={0.2} />
-    <B p={[1.75, 0.83, -1.62]} s={[0.22, 0.13, 0.1]} c="#c0392b" />
-    {/* cell bars on the right */}
-    {Array.from({length: 9}, (_, i) => (
-      <mesh key={i} position={[2.6, 1.6, -2.0 + i * 0.42]} castShadow>
-        <cylinderGeometry args={[0.03, 0.03, 3.2, 8]} />
-        <meshStandardMaterial color="#2a2d3d" />
-      </mesh>
-    ))}
-    {/* bare bulb */}
-    <mesh position={[0.2, 2.95, -0.6]}><cylinderGeometry args={[0.004, 0.004, 0.5, 4]} /><meshBasicMaterial color="#111" /></mesh>
-    <mesh position={[0.2, 2.68, -0.6]}><sphereGeometry args={[0.05, 10, 8]} /><meshBasicMaterial color="#fff1c9" toneMapped={false} /></mesh>
-    <Glow p={[0.2, 2.68, -0.58]} c="#ffd08a" size={1.0} o={0.55} />
-    <pointLight position={[0.2, 2.6, -0.6]} intensity={2.2} distance={6} decay={1.5} color="#ffc777" />
-  </group>
-);
-
 export const StyleTest: React.FC = () => {
   RIG.clean = true;
   if (!useFonts()) return null;

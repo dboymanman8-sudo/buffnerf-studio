@@ -128,14 +128,21 @@ const Eye: React.FC<{x: number; f: (typeof FACE)['neutral']; gaze: [number, numb
           <meshBasicMaterial color="#ffffff" />
         </mesh>
       )}
-      {lid > 0 && (
-        <mesh position={[0, eh - (lid * eh * 2) / 2, z + 0.064]}>
-          <boxGeometry args={[ew * 2.3, lid * eh * 2 + 0.01, 0.02]} />
-          <meshBasicMaterial color={lidColor} />
-        </mesh>
-      )}
+      {lid > 0 &&
+        (RIG.clean ? (
+          // a lid shaped like the eye itself, sliding down over it: no boxy edges
+          <mesh position={[0, eh * (1 - 2 * lid), z + 0.004]} scale={[ew * 1.1, Math.max(0.005, eh * 1.08 - eh * (1 - 2 * lid)), 0.064]}>
+            <sphereGeometry args={[1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />
+            <meshBasicMaterial color={classic ? '#0d0d12' : lidColor} />
+          </mesh>
+        ) : (
+          <mesh position={[0, eh - (lid * eh * 2) / 2, z + 0.064]}>
+            <boxGeometry args={[ew * 2.3, lid * eh * 2 + 0.01, 0.02]} />
+            <meshBasicMaterial color={lidColor} />
+          </mesh>
+        ))}
       <mesh position={[0, browY, browZ]} rotation={[classic ? -0.3 : -0.45, side * 0.25, -side * f.brow]}>
-        <boxGeometry args={[classic ? 0.17 : 0.17, classic ? 0.05 : 0.042, 0.025]} />
+        <boxGeometry args={[classic ? 0.16 : 0.17, classic ? (RIG.clean ? 0.028 : 0.05) : 0.042, RIG.clean && classic ? 0.008 : 0.025]} />
         <meshBasicMaterial color={browColor} />
       </mesh>
     </group>
