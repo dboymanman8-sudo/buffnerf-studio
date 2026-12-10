@@ -48,11 +48,11 @@ export const atFrame = (at: At | undefined, line: Line, words: {w: string; s: nu
 };
 
 // ---------- cast positions ----------
-export const castPos = (c: CastRef, setKey: string): {x: number; z: number; face: number} => {
+export const castPos = (c: CastRef, setKey: string): {x: number; z: number; face: number; y: number} => {
   const set = SETS[setKey];
   const m = c.mark ? set?.marks[c.mark] : undefined;
   const [x, z] = c.pos ?? m?.pos ?? [0, 0];
-  return {x, z, face: m?.face ?? 0};
+  return {x, z, face: m?.face ?? 0, y: m?.y ?? 0};
 };
 
 const faceAngle = (c: CastRef, shot: SceneShot, x: number, z: number, dflt: number, camPos?: V3) => {
@@ -79,7 +79,7 @@ export const presetCam = (shot: SceneShot, preset: CamPreset, vertical: boolean,
   const subj = shot.cast.find((c) => c.id === shot.subject)!;
   const p = castPos(subj, shot.set);
   const s = scaleOf(subj.id);
-  const head = 1.58 * s;
+  const head = 1.58 * s + p.y;
   // Camera sits in front of the subject's face (subject is turned toward it by the renderer when face === 'camera')
   // Subject facing another character → 3/4 view of their face; facing 'camera' → camera picks a flattering angle off the mark.
   const towardOther = typeof subj.face === 'string' && subj.face !== 'camera' ? faceAngle(subj, shot, p.x, p.z, p.face) : undefined;
@@ -96,14 +96,14 @@ export const presetCam = (shot: SceneShot, preset: CamPreset, vertical: boolean,
     const pos2: V3 = [pos[0] + (tgt[0] - pos[0]) * 0.06, pos[1], pos[2] + (tgt[2] - pos[2]) * 0.06];
     return {from: {pos, target: tgt}, to: {pos: pos2, target: tgt}, fov};
   }
-  if (subj.pose === 'down' && preset !== 'high') preset = 'high'; // lying on the floor: look down at them
+  if (['down', 'bench', 'benchFail', 'pushup'].includes(subj.pose ?? '') && preset !== 'high') preset = 'high'; // lying down: look down at them
   const spec = {close: {d: 2.7, y: head + 0.05, ty: head - 0.12}, medium: {d: 4.2, y: 1.6, ty: 1.0 * s + 0.15}, low: {d: 2.7, y: 0.55, ty: head}, high: {d: 3.0, y: 3.3, ty: 0.9 * s}}[preset as 'close' | 'medium' | 'low' | 'high'];
   const d = (vertical ? spec.d * 1.25 : spec.d) * Math.max(0.75, s);
   const [dx, dz] = rot(baseFace, d);
   const [dx2, dz2] = rot(baseFace, d * 0.84); // a steady push-in keeps every shot alive
   return {
-    from: {pos: [p.x + dx, spec.y, p.z + dz], target: [p.x, spec.ty, p.z]},
-    to: {pos: [p.x + dx2, spec.y, p.z + dz2], target: [p.x, spec.ty, p.z]},
+    from: {pos: [p.x + dx, spec.y + (preset === 'close' ? 0 : p.y), p.z + dz], target: [p.x, spec.ty + (preset === 'close' ? 0 : p.y), p.z]},
+    to: {pos: [p.x + dx2, spec.y + (preset === 'close' ? 0 : p.y), p.z + dz2], target: [p.x, spec.ty + (preset === 'close' ? 0 : p.y), p.z]},
     fov,
   };
 };

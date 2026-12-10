@@ -53,6 +53,7 @@ export type SceneShot = {
   stamp?: {text: string; sub?: string; color?: string; at?: At}; // a stamp that slams onto the live scene (no cut-away)
   tags?: {text: string; x: number; y: number; color?: string; at?: At}[]; // small labels pinned to the scene (x, y in %)
   bubble?: {text: string; x: number; y: number; thought?: boolean; side?: 'left' | 'right'; at?: At};
+  props?: {kind: string; pos: [number, number]; y?: number; face?: number; scale?: number; pose?: string; text?: string}[]; // extra props for this shot
   zoom?: {art: string; label?: string; x: number; y: number; r: number; from: [number, number]; at?: At}; // magnifier bubble with an illustration
 };
 export type CardShot =

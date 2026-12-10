@@ -11,6 +11,7 @@ import {Caption, IntroCard, KWord, Location, NumberCard, Prompt, TitleCard} from
 import {MoodLights} from '../look/kit';
 import {CounterPanel, Tag, Bubble, ZoomBubble} from '../look/ui';
 import {ART} from '../look/art';
+import {PROPS} from '../look/props';
 import {SETS} from './sets';
 import {CamMove, TShot, Timeline, V3, atFrame, castPos, resolve, spineAt} from './resolve';
 import type {CardShot, CastRef, Episode, SceneShot, Timing, Word} from './schema';
@@ -141,6 +142,15 @@ const Scene: React.FC<{ts: TShot; ep: Episode; tl: Timeline; timing?: Timing}> =
             </group>
           );
         })}
+      {(shot.props ?? []).map((pr, i) => {
+        const P = PROPS[pr.kind];
+        if (!P) return null;
+        return (
+          <group key={`p${i}`} position={[pr.pos[0], pr.y ?? 0, pr.pos[1]]} rotation={[0, pr.face ?? 0, 0]} scale={pr.scale ?? 1}>
+            <P pose={pr.pose} text={pr.text} t={g / 30} k={tm} />
+          </group>
+        );
+      })}
       {shot.cast.map((c) => {
         const w = castWorld(c);
         let rotY = w.face;
@@ -180,9 +190,9 @@ const Scene: React.FC<{ts: TShot; ep: Episode; tl: Timeline; timing?: Timing}> =
           <Character
             key={c.id}
             look={look}
-            position={[w.x, 0, w.z]}
+            position={[w.x, castPos(c, shot.set).y, w.z]}
             rotY={rotY}
-            pose={w.walking ? 'walk' : c.pose ?? 'stand'}
+            pose={w.walking ? (c.pose === 'run' ? 'run' : 'walk') : c.pose === 'run' ? 'stand' : c.pose ?? 'stand'}
             mood={mood}
             gaze={c.gaze ?? [0, 0]}
             prop={c.prop ?? null}
@@ -190,6 +200,7 @@ const Scene: React.FC<{ts: TShot; ep: Episode; tl: Timeline; timing?: Timing}> =
             t={g / 30}
             blink={(g + hash(c.id) * 5) % 110 < 4 && mood !== 'shocked'}
             talk={talk}
+            k={tm}
             gesture={line.voice === c.id || line.talker === c.id ? interpolate(lf, [0, 10, ts.lineDur - 10, ts.lineDur], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 0}
           />
         );

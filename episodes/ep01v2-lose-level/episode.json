@@ -375,8 +375,45 @@
       "lookAt": "you"
      },
      "location": "MESS HALL · DAY 1 · 7:02 AM"
+    },
+    {
+     "kind": "scene",
+     "set": "mess_am",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "me",
+       "face": "camera",
+       "mood": "worried",
+       "pose": "sit"
+      }
+     ],
+     "subject": "you",
+     "at": {
+      "cue": "borrowed"
+     },
+     "zoom": {
+      "art": "horseRide",
+      "label": "FLASHBACK",
+      "x": 72,
+      "y": 50,
+      "r": 175,
+      "from": [
+       44,
+       40
+      ],
+      "at": {
+       "cue": "borrowed"
+      }
+     }
     }
-   ]
+   ],
+   "cues": {
+    "borrowed": {
+     "word": "borrowed"
+    }
+   }
   },
   {
    "n": 7,
@@ -439,18 +476,19 @@
     {
      "kind": "scene",
      "set": "mess_am",
-     "cam": "close",
+     "cam": "medium",
      "cast": [
       {
        "id": "you",
        "mark": "me",
        "face": "camera",
        "mood": "angry",
-       "pose": "sit",
+       "pose": "holdUp",
        "gaze": [
-        0,
-        -0.5
-       ]
+        0.3,
+        0.2
+       ],
+       "prop": "packet"
       }
      ],
      "subject": "you",
@@ -458,8 +496,8 @@
      "tags": [
       {
        "text": "WEAK GRIP",
-       "x": 58,
-       "y": 58,
+       "x": 60,
+       "y": 66,
        "color": "#FF5A5F"
       }
      ]
@@ -478,10 +516,10 @@
      "cast": [
       {
        "id": "you",
-       "mark": "pit",
+       "mark": "pullbar",
        "face": "camera",
-       "mood": "sad",
-       "pose": "armsUp"
+       "mood": "worried",
+       "pose": "hang"
       }
      ],
      "subject": "you",
@@ -489,7 +527,7 @@
      "tags": [
       {
        "text": "0 PULL-UPS",
-       "x": 58,
+       "x": 60,
        "y": 30,
        "color": "#FF5A5F"
       }
@@ -498,13 +536,14 @@
     {
      "kind": "scene",
      "set": "yard_day",
-     "cam": "close",
+     "cam": "medium",
      "cast": [
       {
        "id": "you",
-       "mark": "pit",
+       "mark": "stairs_top",
        "face": "camera",
-       "mood": "worried"
+       "mood": "sad",
+       "pose": "tired"
       }
      ],
      "subject": "you",
@@ -515,8 +554,8 @@
      "tags": [
       {
        "text": "OUT OF BREATH",
-       "x": 58,
-       "y": 40,
+       "x": 60,
+       "y": 34,
        "color": "#FF5A5F",
        "at": {
         "cue": "breathing"
@@ -642,11 +681,11 @@
     }
    ],
    "cues": {
-    "tray": {
-     "word": "tray"
-    },
     "pip": {
      "word": "pip"
+    },
+    "tray": {
+     "word": "tray"
     }
    }
   },
@@ -705,6 +744,29 @@
     {
      "kind": "scene",
      "set": "mess_am",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "pip",
+       "mark": "opp",
+       "face": "you",
+       "mood": "smug",
+       "pose": "flick"
+      },
+      {
+       "id": "you",
+       "mark": "me",
+       "face": "pip",
+       "mood": "shocked",
+       "pose": "sit"
+      }
+     ],
+     "subject": "pip",
+     "crowd": false
+    },
+    {
+     "kind": "scene",
+     "set": "mess_am",
      "cam": "high",
      "cast": [
       {
@@ -716,14 +778,19 @@
       {
        "id": "pip",
        "mark": "center",
-       "face": "you",
-       "mood": "happy"
+       "face": "camera",
+       "mood": "happy",
+       "pose": "holdUp",
+       "prop": "tray"
       }
      ],
      "subject": "you",
      "crowd": {
       "mood": "shocked",
       "lookAt": "you"
+     },
+     "at": {
+      "cue": "floor"
      }
     }
    ],
@@ -746,6 +813,9 @@
    "cues": {
     "flick": {
      "word": "flick"
+    },
+    "floor": {
+     "word": "floor"
     }
    }
   },
@@ -829,18 +899,19 @@
     {
      "kind": "scene",
      "set": "mess_am",
-     "cam": "close",
+     "cam": "medium",
      "cast": [
       {
        "id": "you",
        "mark": "me",
        "face": "camera",
        "mood": "shocked",
-       "pose": "sit",
+       "pose": "holdUp",
        "gaze": [
-        0,
-        -0.5
-       ]
+        0.3,
+        0.2
+       ],
+       "prop": "packet"
       }
      ],
      "subject": "you",
@@ -892,11 +963,11 @@
     }
    ],
    "cues": {
-    "forearms": {
-     "word": "forearms"
-    },
     "opens": {
      "word": "opens"
+    },
+    "forearms": {
+     "word": "forearms"
     }
    }
   },
@@ -1067,16 +1138,41 @@
     {
      "kind": "scene",
      "set": "cell_n",
-     "cam": "close",
+     "cam": {
+      "from": {
+       "pos": [
+        1.6,
+        1.3,
+        1.5
+       ],
+       "target": [
+        -0.2,
+        0.35,
+        -0.1
+       ]
+      },
+      "to": {
+       "pos": [
+        1.456,
+        1.3,
+        1.3719999999999999
+       ],
+       "target": [
+        -0.2,
+        0.35,
+        -0.1
+       ]
+      }
+     },
      "cast": [
       {
        "id": "dex",
-       "mark": "dex",
-       "face": "camera",
-       "mood": "happy"
+       "mark": "center",
+       "face": -1.57,
+       "mood": "happy",
+       "pose": "pushup"
       }
      ],
-     "subject": "dex",
      "at": {
       "cue": "innocent"
      },
@@ -1084,13 +1180,13 @@
       {
        "text": "DEX · YOUR CELLMATE",
        "x": 58,
-       "y": 30,
+       "y": 26,
        "color": "#47E1D0"
       },
       {
        "text": "400 PUSH-UPS A NIGHT",
        "x": 58,
-       "y": 40,
+       "y": 36,
        "color": "#FFD23F",
        "at": {
         "cue": "push-ups"
@@ -1101,11 +1197,11 @@
    ],
    "talker": "dex",
    "cues": {
-    "push-ups": {
-     "word": "push-ups"
-    },
     "innocent": {
      "word": "innocent"
+    },
+    "push-ups": {
+     "word": "push-ups"
     }
    }
   },
@@ -1146,33 +1242,64 @@
     {
      "kind": "scene",
      "set": "cell_n",
-     "cam": "medium",
+     "cam": {
+      "from": {
+       "pos": [
+        1.3,
+        2.6,
+        2.2
+       ],
+       "target": [
+        -0.4,
+        0.95,
+        -0.35
+       ]
+      },
+      "to": {
+       "pos": [
+        1.1640000000000001,
+        2.6,
+        1.9960000000000002
+       ],
+       "target": [
+        -0.4,
+        0.95,
+        -0.35
+       ]
+      }
+     },
      "cast": [
       {
        "id": "you",
-       "mark": "bunk",
-       "face": "dex",
+       "mark": "aw_a",
        "mood": "smug",
-       "pose": "holdUp"
+       "pose": "wrestleLose"
       },
       {
        "id": "dex",
-       "mark": "center",
-       "face": "you",
+       "mark": "aw_b",
        "mood": "happy",
-       "pose": "holdUp"
+       "pose": "wrestle"
       }
      ],
-     "subject": "you",
      "tags": [
       {
        "text": "FAKE LOSS",
        "x": 30,
-       "y": 30,
+       "y": 26,
        "color": "#FF5A5F",
        "at": {
         "cue": "purpose"
        }
+      }
+     ],
+     "props": [
+      {
+       "kind": "crate",
+       "pos": [
+        -0.4,
+        -0.35
+       ]
       }
      ]
     },
@@ -1203,14 +1330,14 @@
     }
    ],
    "cues": {
-    "nothing": {
-     "word": "nothing"
-    },
     "faking": {
      "word": "faking"
     },
     "purpose": {
      "word": "purpose"
+    },
+    "nothing": {
+     "word": "nothing"
     }
    }
   },
@@ -1222,24 +1349,55 @@
     {
      "kind": "scene",
      "set": "cell_n",
-     "cam": "medium",
+     "cam": {
+      "from": {
+       "pos": [
+        1.3,
+        2.6,
+        2.2
+       ],
+       "target": [
+        -0.4,
+        0.95,
+        -0.35
+       ]
+      },
+      "to": {
+       "pos": [
+        1.1640000000000001,
+        2.6,
+        1.9960000000000002
+       ],
+       "target": [
+        -0.4,
+        0.95,
+        -0.35
+       ]
+      }
+     },
      "cast": [
       {
-       "id": "dex",
-       "mark": "center",
-       "face": "you",
-       "mood": "smug",
-       "pose": "holdUp"
+       "id": "you",
+       "mark": "aw_a",
+       "mood": "angry",
+       "pose": "wrestleLose"
       },
       {
-       "id": "you",
-       "mark": "bunk",
-       "face": "dex",
-       "mood": "angry",
-       "pose": "holdUp"
+       "id": "dex",
+       "mark": "aw_b",
+       "mood": "smug",
+       "pose": "wrestle"
       }
      ],
-     "subject": "dex"
+     "props": [
+      {
+       "kind": "crate",
+       "pos": [
+        -0.4,
+        -0.35
+       ]
+      }
+     ]
     }
    ],
    "spine": {
@@ -1350,11 +1508,11 @@
     }
    ],
    "cues": {
-    "try": {
-     "word": "try"
-    },
     "lose": {
      "word": "lose"
+    },
+    "try": {
+     "word": "try"
     }
    }
   },
@@ -1560,21 +1718,49 @@
     {
      "kind": "scene",
      "set": "yard_day",
-     "cam": "wide",
+     "cam": {
+      "from": {
+       "pos": [
+        0.5,
+        2.2,
+        6.0
+       ],
+       "target": [
+        1.5,
+        0.9,
+        0.0
+       ]
+      },
+      "to": {
+       "pos": [
+        0.58,
+        2.2,
+        5.52
+       ],
+       "target": [
+        1.5,
+        0.9,
+        0.0
+       ]
+      }
+     },
      "cast": [
       {
-       "id": "you",
-       "mark": "court2",
-       "mood": "angry",
+       "id": "dex",
+       "mark": "fight_a",
+       "mood": "happy",
+       "pose": "run",
        "walkTo": "gate"
       },
       {
-       "id": "dex",
-       "mark": "court",
-       "mood": "happy",
-       "walkTo": "fence"
+       "id": "you",
+       "mark": "center",
+       "mood": "angry",
+       "pose": "run",
+       "walkTo": "court2"
       }
-     ]
+     ],
+     "crowd": false
     },
     {
      "kind": "scene",
@@ -1610,19 +1796,53 @@
     {
      "kind": "scene",
      "set": "mess_am",
-     "cam": "close",
+     "cam": {
+      "from": {
+       "pos": [
+        -4.4,
+        1.7,
+        4.9
+       ],
+       "target": [
+        -6.9,
+        1.15,
+        2.4
+       ]
+      },
+      "to": {
+       "pos": [
+        -4.6000000000000005,
+        1.7,
+        4.7
+       ],
+       "target": [
+        -6.9,
+        1.15,
+        2.4
+       ]
+      }
+     },
      "cast": [
       {
        "id": "you",
-       "mark": "line",
-       "face": "camera",
-       "mood": "angry"
+       "mark": "vending",
+       "mood": "angry",
+       "pose": "point"
       }
      ],
-     "subject": "you",
      "crowd": false,
      "at": {
       "cue": "argument"
+     },
+     "bubble": {
+      "text": "Give me my chips!",
+      "x": 62,
+      "y": 26,
+      "thought": false,
+      "side": "right",
+      "at": {
+       "cue": "argument"
+      }
      }
     }
    ],
@@ -1635,14 +1855,14 @@
     }
    },
    "cues": {
-    "argument": {
-     "word": "argument"
+    "machine": {
+     "word": "machine"
     },
     "staring": {
      "word": "staring"
     },
-    "machine": {
-     "word": "machine"
+    "argument": {
+     "word": "argument"
     }
    }
   },
@@ -1705,11 +1925,12 @@
        "mark": "line2",
        "face": "camera",
        "mood": "smug",
-       "pose": "holdUp",
+       "pose": "catch",
        "gaze": [
-        0.6,
+        -0.6,
         0
-       ]
+       ],
+       "prop": "tray"
       }
      ],
      "subject": "you",
@@ -1750,7 +1971,8 @@
        "mark": "line2",
        "face": "camera",
        "mood": "smug",
-       "pose": "holdUp"
+       "pose": "catch",
+       "prop": "tray"
       }
      ],
      "subject": "you",
@@ -1814,7 +2036,8 @@
        "mark": "center",
        "face": "camera",
        "mood": "happy",
-       "pose": "armsUp"
+       "pose": "holdUp",
+       "prop": "cash"
       }
      ],
      "subject": "slick",
@@ -1856,14 +2079,14 @@
        "mark": "opp2",
        "face": "you",
        "mood": "smug",
-       "pose": "point"
+       "pose": "chess"
       },
       {
        "id": "you",
        "mark": "me2",
        "face": "slick",
        "mood": "worried",
-       "pose": "sit"
+       "pose": "chess"
       }
      ],
      "subject": "slick",
@@ -1873,6 +2096,16 @@
        "x": 56,
        "y": 28,
        "color": "#FFD23F"
+      }
+     ],
+     "props": [
+      {
+       "kind": "chess",
+       "pos": [
+        1.0,
+        -1.6
+       ],
+       "y": 0.78
       }
      ]
     }
@@ -1892,11 +2125,11 @@
     }
    },
    "cues": {
-    "forty": {
-     "word": "forty"
-    },
     "eighteen": {
      "word": "eighteen"
+    },
+    "forty": {
+     "word": "forty"
     }
    }
   },
@@ -1915,7 +2148,7 @@
        "mark": "opp2",
        "face": "camera",
        "mood": "happy",
-       "pose": "sit"
+       "pose": "chess"
       }
      ],
      "subject": "slick",
@@ -1926,7 +2159,17 @@
       "y": 22,
       "thought": false,
       "side": "right"
-     }
+     },
+     "props": [
+      {
+       "kind": "chess",
+       "pos": [
+        1.0,
+        -1.6
+       ],
+       "y": 0.78
+      }
+     ]
     },
     {
      "kind": "scene",
@@ -1938,7 +2181,7 @@
        "mark": "me2",
        "face": "camera",
        "mood": "happy",
-       "pose": "sit"
+       "pose": "chess"
       }
      ],
      "subject": "you",
@@ -1953,7 +2196,17 @@
        "cue": "ding#3"
       },
       "sub": "LEVEL 21"
-     }
+     },
+     "props": [
+      {
+       "kind": "chess",
+       "pos": [
+        1.0,
+        -1.6
+       ],
+       "y": 0.78
+      }
+     ]
     }
    ],
    "spine": {
@@ -1972,12 +2225,12 @@
    },
    "talker": "slick",
    "cues": {
-    "yes": {
-     "word": "yes"
-    },
     "ding#3": {
      "word": "ding",
      "nth": 2
+    },
+    "yes": {
+     "word": "yes"
     }
    }
   },
@@ -1989,14 +2242,14 @@
     {
      "kind": "scene",
      "set": "yard_day",
-     "cam": "low",
+     "cam": "medium",
      "cast": [
       {
        "id": "you",
-       "mark": "pit",
+       "mark": "pullbar",
        "face": "camera",
        "mood": "smug",
-       "pose": "armsUp"
+       "pose": "pullup"
       }
      ],
      "subject": "you",
@@ -2004,7 +2257,7 @@
      "tags": [
       {
        "text": "30 PULL-UPS",
-       "x": 58,
+       "x": 60,
        "y": 30,
        "color": "#3DDC84",
        "at": {
@@ -2023,11 +2276,11 @@
     }
    },
    "cues": {
-    "thirty": {
-     "word": "thirty"
-    },
     "twenty-five": {
      "word": "twenty-five"
+    },
+    "thirty": {
+     "word": "thirty"
     }
    }
   },
@@ -2059,7 +2312,16 @@
       "at": {
        "cue": "whispers"
       }
-     }
+     },
+     "props": [
+      {
+       "kind": "ball",
+       "pos": [
+        3.95,
+        -0.95
+       ]
+      }
+     ]
     }
    ],
    "talker": "dex",
@@ -2124,11 +2386,11 @@
     }
    ],
    "cues": {
-    "thirty": {
-     "word": "thirty"
-    },
     "shoves": {
      "word": "shoves"
+    },
+    "thirty": {
+     "word": "thirty"
     }
    }
   },
@@ -2251,21 +2513,49 @@
     {
      "kind": "scene",
      "set": "yard_day",
-     "cam": "wide",
+     "cam": {
+      "from": {
+       "pos": [
+        0.5,
+        2.2,
+        6.0
+       ],
+       "target": [
+        1.5,
+        0.9,
+        0.0
+       ]
+      },
+      "to": {
+       "pos": [
+        0.58,
+        2.2,
+        5.52
+       ],
+       "target": [
+        1.5,
+        0.9,
+        0.0
+       ]
+      }
+     },
      "cast": [
       {
-       "id": "you",
-       "mark": "gate",
-       "mood": "angry",
-       "walkTo": "court2"
+       "id": "big",
+       "mark": "fight_a",
+       "mood": "happy",
+       "pose": "run",
+       "walkTo": "gate"
       },
       {
-       "id": "dex",
-       "mark": "fence",
-       "mood": "happy",
-       "walkTo": "court"
+       "id": "you",
+       "mark": "center",
+       "mood": "angry",
+       "pose": "run",
+       "walkTo": "court2"
       }
      ],
+     "crowd": false,
      "location": "THE YARD · DAY 31"
     }
    ],
@@ -2299,22 +2589,23 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "cell_n",
+     "set": "yard_day",
      "cam": "medium",
      "cast": [
       {
        "id": "you",
-       "mark": "center",
+       "mark": "stairs_top",
        "face": "camera",
        "mood": "happy",
        "pose": "flex"
       }
      ],
      "subject": "you",
+     "crowd": false,
      "tags": [
       {
        "text": "STAIRS: EASY",
-       "x": 58,
+       "x": 60,
        "y": 30,
        "color": "#3DDC84",
        "at": {
@@ -2446,11 +2737,11 @@
     "fifty": {
      "word": "fifty"
     },
-    "sparring": {
-     "word": "sparring"
-    },
     "badly": {
      "word": "badly"
+    },
+    "sparring": {
+     "word": "sparring"
     },
     "laughing": {
      "word": "laughing"
@@ -2715,6 +3006,38 @@
    "shots": [
     {
      "kind": "scene",
+     "set": "mess_am",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "slick",
+       "mark": "opp2",
+       "face": 0.0,
+       "mood": "worried",
+       "pose": "shrug"
+      },
+      {
+       "id": "you",
+       "mark": "me2",
+       "face": "slick",
+       "mood": "sad",
+       "pose": "chess"
+      }
+     ],
+     "subject": "slick",
+     "props": [
+      {
+       "kind": "chess",
+       "pos": [
+        1.0,
+        -1.6
+       ],
+       "y": 0.78
+      }
+     ]
+    },
+    {
+     "kind": "scene",
      "set": "yard_day",
      "cam": "wide",
      "cast": [
@@ -2729,9 +3052,17 @@
      "crowd": {
       "mood": "worried",
       "lookAt": "you"
+     },
+     "at": {
+      "cue": "basketball"
      }
     }
-   ]
+   ],
+   "cues": {
+    "basketball": {
+     "word": "basketball"
+    }
+   }
   },
   {
    "n": 59,
@@ -2812,11 +3143,28 @@
       "at": {
        "cue": "never"
       }
+     },
+     "zoom": {
+      "art": "tvbox",
+      "label": "LIVE TV · 12 YEARS AGO",
+      "x": 72,
+      "y": 50,
+      "r": 175,
+      "from": [
+       48,
+       50
+      ],
+      "at": {
+       "cue": "live"
+      }
      }
     }
    ],
    "talker": "pip",
    "cues": {
+    "live": {
+     "word": "live"
+    },
     "never": {
      "word": "never"
     }
@@ -2902,16 +3250,18 @@
       {
        "id": "hammer",
        "mark": "opp2",
-       "face": "camera",
+       "face": "you",
        "mood": "happy",
-       "pose": "holdUp"
+       "pose": "knit",
+       "prop": "knit"
       },
       {
        "id": "you",
        "mark": "me2",
        "face": "hammer",
        "mood": "sad",
-       "pose": "sit"
+       "pose": "knit",
+       "prop": "knit"
       }
      ],
      "subject": "hammer",
@@ -2949,11 +3299,11 @@
     }
    },
    "cues": {
-    "hammer": {
-     "word": "hammer"
-    },
     "ding": {
      "word": "ding"
+    },
+    "hammer": {
+     "word": "hammer"
     }
    }
   },
@@ -2972,7 +3322,7 @@
        "mark": "bunk",
        "face": "camera",
        "mood": "angry",
-       "pose": "holdUp"
+       "pose": "clasp"
       }
      ],
      "subject": "you",
@@ -3055,12 +3405,12 @@
     }
    },
    "cues": {
-    "ding": {
-     "word": "ding"
-    },
     "loaf#2": {
      "word": "loaf",
      "nth": 1
+    },
+    "ding": {
+     "word": "ding"
     }
    }
   },
@@ -3072,19 +3422,30 @@
     {
      "kind": "scene",
      "set": "mess_am",
-     "cam": "wide",
+     "cam": "medium",
      "cast": [
       {
        "id": "you",
        "mark": "center",
        "face": "camera",
        "mood": "happy",
-       "pose": "armsUp"
+       "pose": "sing"
       }
      ],
+     "subject": "you",
      "crowd": {
       "mood": "shocked",
       "lookAt": "you"
+     },
+     "bubble": {
+      "text": "♪ LAAA ♪",
+      "x": 56,
+      "y": 40,
+      "thought": false,
+      "side": "right",
+      "at": {
+       "cue": "choir"
+      }
      },
      "stamp": {
       "text": "DING!",
@@ -3111,12 +3472,15 @@
     }
    },
    "cues": {
+    "ding": {
+     "word": "ding"
+    },
     "ding#2": {
      "word": "ding",
      "nth": 1
     },
-    "ding": {
-     "word": "ding"
+    "choir": {
+     "word": "choir"
     }
    }
   },
@@ -3128,7 +3492,32 @@
     {
      "kind": "scene",
      "set": "cell_n",
-     "cam": "medium",
+     "cam": {
+      "from": {
+       "pos": [
+        0.9,
+        1.6,
+        1.9
+       ],
+       "target": [
+        -1.9,
+        1.2,
+        -0.6
+       ]
+      },
+      "to": {
+       "pos": [
+        0.676,
+        1.6,
+        1.7
+       ],
+       "target": [
+        -1.9,
+        1.2,
+        -0.6
+       ]
+      }
+     },
      "cast": [
       {
        "id": "dex",
@@ -3140,12 +3529,11 @@
       {
        "id": "you",
        "mark": "bunk",
-       "face": "dex",
+       "face": -1.2,
        "mood": "neutral",
        "pose": "sit"
       }
      ],
-     "subject": "dex",
      "bubble": {
       "text": "These are baby levels.",
       "x": 60,
@@ -3155,7 +3543,18 @@
       "at": {
        "cue": "baby"
       }
-     }
+     },
+     "props": [
+      {
+       "kind": "tally",
+       "pos": [
+        -2.57,
+        -0.5
+       ],
+       "y": 1.55,
+       "face": 1.5708
+      }
+     ]
     }
    ],
    "talker": "dex",
@@ -3503,17 +3902,40 @@
     {
      "kind": "scene",
      "set": "yard_night",
-     "cam": "low",
+     "cam": {
+      "from": {
+       "pos": [
+        -2.3,
+        1.9,
+        -0.6
+       ],
+       "target": [
+        -4.0,
+        0.7,
+        -2.6
+       ]
+      },
+      "to": {
+       "pos": [
+        -2.436,
+        1.9,
+        -0.76
+       ],
+       "target": [
+        -4.0,
+        0.7,
+        -2.6
+       ]
+      }
+     },
      "cast": [
       {
        "id": "tank",
-       "mark": "bench",
-       "face": "camera",
+       "mark": "benchlie",
        "mood": "happy",
-       "pose": "armsUp"
+       "pose": "bench"
       }
      ],
-     "subject": "tank",
      "crowd": {
       "mood": "happy",
       "lookAt": "tank"
@@ -3578,18 +4000,44 @@
     {
      "kind": "scene",
      "set": "yard_night",
-     "cam": "close",
+     "cam": {
+      "from": {
+       "pos": [
+        -2.3,
+        1.9,
+        -0.6
+       ],
+       "target": [
+        -4.0,
+        0.7,
+        -2.6
+       ]
+      },
+      "to": {
+       "pos": [
+        -2.436,
+        1.9,
+        -0.76
+       ],
+       "target": [
+        -4.0,
+        0.7,
+        -2.6
+       ]
+      }
+     },
      "cast": [
       {
        "id": "you",
-       "mark": "bench",
-       "face": "camera",
+       "mark": "benchlie",
        "mood": "angry",
-       "pose": "armsUp"
+       "pose": "benchFail"
       }
      ],
-     "subject": "you",
-     "crowd": false
+     "crowd": {
+      "mood": "shocked",
+      "lookAt": "you"
+     }
     }
    ]
   },
@@ -3601,17 +4049,40 @@
     {
      "kind": "scene",
      "set": "yard_night",
-     "cam": "medium",
+     "cam": {
+      "from": {
+       "pos": [
+        -2.3,
+        1.9,
+        -0.6
+       ],
+       "target": [
+        -4.0,
+        0.7,
+        -2.6
+       ]
+      },
+      "to": {
+       "pos": [
+        -2.436,
+        1.9,
+        -0.76
+       ],
+       "target": [
+        -4.0,
+        0.7,
+        -2.6
+       ]
+      }
+     },
      "cast": [
       {
        "id": "you",
-       "mark": "bench",
-       "face": "camera",
+       "mark": "benchlie",
        "mood": "sad",
-       "pose": "armsUp"
+       "pose": "benchFail"
       }
      ],
-     "subject": "you",
      "crowd": {
       "mood": "shocked",
       "lookAt": "you"
@@ -3680,16 +4151,40 @@
     {
      "kind": "scene",
      "set": "yard_night",
-     "cam": "close",
+     "cam": {
+      "from": {
+       "pos": [
+        -2.3,
+        1.9,
+        -0.6
+       ],
+       "target": [
+        -4.0,
+        0.7,
+        -2.6
+       ]
+      },
+      "to": {
+       "pos": [
+        -2.436,
+        1.9,
+        -0.76
+       ],
+       "target": [
+        -4.0,
+        0.7,
+        -2.6
+       ]
+      }
+     },
      "cast": [
       {
        "id": "you",
-       "mark": "bench",
-       "face": "camera",
-       "mood": "shocked"
+       "mark": "benchlie",
+       "mood": "shocked",
+       "pose": "benchFail"
       }
      ],
-     "subject": "you",
      "crowd": false,
      "stamp": {
       "text": "DING!",
@@ -3797,18 +4292,20 @@
      "cast": [
       {
        "id": "tank",
-       "mark": "tank",
-       "face": "you",
-       "mood": "worried"
+       "mark": "bsit_b",
+       "face": -0.6,
+       "mood": "worried",
+       "pose": "sit"
       },
       {
        "id": "you",
-       "mark": "bench",
-       "face": "tank",
-       "mood": "neutral"
+       "mark": "bsit_a",
+       "face": 0.5,
+       "mood": "neutral",
+       "pose": "sit"
       }
      ],
-     "subject": "tank",
+     "subject": "you",
      "crowd": false,
      "bubble": {
       "text": "How do you do it?",
@@ -3841,9 +4338,10 @@
      "cast": [
       {
        "id": "tank",
-       "mark": "tank",
+       "mark": "bsit_b",
        "face": "camera",
-       "mood": "worried"
+       "mood": "worried",
+       "pose": "sit"
       }
      ],
      "subject": "tank",
@@ -3860,53 +4358,84 @@
     {
      "kind": "scene",
      "set": "yard_day",
-     "cam": "wide",
+     "cam": {
+      "from": {
+       "pos": [
+        3.6,
+        2.7,
+        3.4
+       ],
+       "target": [
+        1.2,
+        1.0,
+        -2.4
+       ]
+      },
+      "to": {
+       "pos": [
+        3.408,
+        2.7,
+        2.936
+       ],
+       "target": [
+        1.2,
+        1.0,
+        -2.4
+       ]
+      }
+     },
      "cast": [
       {
        "id": "you",
-       "mark": "center",
-       "face": "camera",
+       "mark": "board",
+       "face": -0.5,
        "mood": "happy",
-       "pose": "point"
+       "pose": "teach"
       },
       {
        "id": "tank",
-       "mark": "court",
-       "face": "you",
-       "mood": "happy"
+       "pos": [
+        0.6,
+        -0.9
+       ],
+       "face": 3.0,
+       "mood": "happy",
+       "pose": "sit"
       },
       {
        "id": "pip",
-       "mark": "court2",
-       "face": "you",
-       "mood": "happy"
+       "pos": [
+        1.5,
+        -0.7
+       ],
+       "face": 3.1,
+       "mood": "happy",
+       "pose": "sit"
+      },
+      {
+       "id": "slick",
+       "pos": [
+        2.4,
+        -0.9
+       ],
+       "face": 3.3,
+       "mood": "happy",
+       "pose": "sit"
       }
      ],
-     "crowd": {
-      "mood": "happy",
-      "lookAt": "you"
-     },
-     "zoom": {
-      "art": "teach",
-      "label": "CLASS IS IN SESSION",
-      "x": 72,
-      "y": 50,
-      "r": 175,
-      "from": [
-       45,
-       55
-      ],
-      "at": {
-       "cue": "show"
+     "crowd": false,
+     "props": [
+      {
+       "kind": "chalkboard",
+       "pos": [
+        1.4,
+        -2.9
+       ],
+       "face": 0.2
       }
-     }
+     ]
     }
-   ],
-   "cues": {
-    "show": {
-     "word": "show"
-    }
-   }
+   ]
   },
   {
    "n": 88,
@@ -3954,10 +4483,10 @@
      "cast": [
       {
        "id": "you",
-       "mark": "center",
+       "mark": "board",
        "face": "camera",
        "mood": "happy",
-       "pose": "point"
+       "pose": "teach"
       }
      ],
      "subject": "you",
@@ -3975,7 +4504,17 @@
       "at": {
        "cue": "teach"
       }
-     }
+     },
+     "props": [
+      {
+       "kind": "chalkboard",
+       "pos": [
+        1.4,
+        -2.9
+       ],
+       "face": 0.2
+      }
+     ]
     }
    ],
    "cues": {
@@ -4058,27 +4597,51 @@
     {
      "kind": "scene",
      "set": "yard_dawn",
-     "cam": "medium",
+     "cam": {
+      "from": {
+       "pos": [
+        5.35,
+        1.9,
+        5.0
+       ],
+       "target": [
+        5.35,
+        1.35,
+        1.9
+       ]
+      },
+      "to": {
+       "pos": [
+        5.35,
+        1.9,
+        4.752
+       ],
+       "target": [
+        5.35,
+        1.35,
+        1.9
+       ]
+      }
+     },
      "cast": [
       {
        "id": "dex",
-       "mark": "court2",
-       "face": "you",
+       "mark": "hug_b",
        "mood": "happy",
-       "pose": "armsUp"
+       "pose": "hug"
       },
       {
        "id": "you",
-       "mark": "gate",
-       "face": "dex",
-       "mood": "happy"
+       "mark": "hug_a",
+       "mood": "happy",
+       "pose": "hug"
       }
      ],
-     "subject": "dex",
+     "crowd": false,
      "bubble": {
       "text": "Teach me one more time.",
-      "x": 60,
-      "y": 22,
+      "x": 58,
+      "y": 20,
       "thought": false,
       "side": "right",
       "at": {
@@ -4088,9 +4651,20 @@
     }
    ],
    "talker": "dex",
+   "sfx": [
+    {
+     "at": {
+      "cue": "crack"
+     },
+     "tag": "bump"
+    }
+   ],
    "cues": {
     "teach": {
      "word": "teach"
+    },
+    "crack": {
+     "word": "crack"
     }
    }
   },
@@ -4106,7 +4680,7 @@
      "cast": [
       {
        "id": "you",
-       "mark": "gate",
+       "mark": "gate2",
        "face": "camera",
        "mood": "happy"
       }
@@ -4117,16 +4691,40 @@
     {
      "kind": "scene",
      "set": "yard_dawn",
-     "cam": "close",
+     "cam": {
+      "from": {
+       "pos": [
+        2.9,
+        1.8,
+        1.5
+       ],
+       "target": [
+        6.4,
+        1.1,
+        1.4
+       ]
+      },
+      "to": {
+       "pos": [
+        3.1799999999999997,
+        1.8,
+        1.492
+       ],
+       "target": [
+        6.4,
+        1.1,
+        1.4
+       ]
+      }
+     },
      "cast": [
       {
        "id": "you",
-       "mark": "gate",
-       "face": "camera",
+       "mark": "gate2",
+       "face": 3.3,
        "mood": "shocked"
       }
      ],
-     "subject": "you",
      "crowd": false,
      "at": {
       "cue": "horse"
@@ -4135,11 +4733,22 @@
       {
        "text": "THE POLICE HORSE",
        "x": 30,
-       "y": 40,
+       "y": 30,
        "color": "#FF5A5F",
        "at": {
         "cue": "horse"
        }
+      }
+     ],
+     "props": [
+      {
+       "kind": "horse",
+       "pos": [
+        6.55,
+        0.75
+       ],
+       "face": 3.1416,
+       "pose": "stand"
       }
      ]
     }
@@ -4158,18 +4767,106 @@
     {
      "kind": "scene",
      "set": "yard_dawn",
-     "cam": "medium",
+     "cam": {
+      "from": {
+       "pos": [
+        2.9,
+        1.8,
+        1.5
+       ],
+       "target": [
+        6.4,
+        1.1,
+        1.4
+       ]
+      },
+      "to": {
+       "pos": [
+        3.1799999999999997,
+        1.8,
+        1.492
+       ],
+       "target": [
+        6.4,
+        1.1,
+        1.4
+       ]
+      }
+     },
      "cast": [
       {
        "id": "you",
-       "mark": "gate",
-       "face": "camera",
+       "mark": "gate2",
+       "face": 3.3,
+       "mood": "shocked"
+      }
+     ],
+     "crowd": false,
+     "props": [
+      {
+       "kind": "horse",
+       "pos": [
+        6.55,
+        0.75
+       ],
+       "face": 3.1416,
+       "pose": "kick"
+      }
+     ]
+    },
+    {
+     "kind": "scene",
+     "set": "yard_dawn",
+     "cam": {
+      "from": {
+       "pos": [
+        3.4,
+        1.6,
+        1.7
+       ],
+       "target": [
+        6.5,
+        0.7,
+        1.7
+       ]
+      },
+      "to": {
+       "pos": [
+        3.648,
+        1.6,
+        1.7
+       ],
+       "target": [
+        6.5,
+        0.7,
+        1.7
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mark": "gate2",
+       "face": 3.3,
        "mood": "shocked",
        "pose": "down"
       }
      ],
-     "subject": "you",
-     "crowd": false
+     "crowd": false,
+     "at": {
+      "cue": "shin"
+     },
+     "props": [
+      {
+       "kind": "horse",
+       "pos": [
+        6.55,
+        0.75
+       ],
+       "face": 3.1416,
+       "pose": "stand"
+      }
+     ]
     }
    ],
    "sfx": [
@@ -4181,6 +4878,9 @@
     }
    ],
    "cues": {
+    "shin": {
+     "word": "shin"
+    },
     "kicks": {
      "word": "kicks"
     }
@@ -4194,17 +4894,41 @@
     {
      "kind": "scene",
      "set": "yard_dawn",
-     "cam": "medium",
+     "cam": {
+      "from": {
+       "pos": [
+        3.4,
+        1.6,
+        1.7
+       ],
+       "target": [
+        6.5,
+        0.7,
+        1.7
+       ]
+      },
+      "to": {
+       "pos": [
+        3.648,
+        1.6,
+        1.7
+       ],
+       "target": [
+        6.5,
+        0.7,
+        1.7
+       ]
+      }
+     },
      "cast": [
       {
        "id": "you",
-       "mark": "gate",
-       "face": "camera",
+       "mark": "gate2",
+       "face": 3.3,
        "mood": "happy",
        "pose": "down"
       }
      ],
-     "subject": "you",
      "crowd": false,
      "stamp": {
       "text": "DING!",
@@ -4213,7 +4937,18 @@
        "cue": "ding"
       },
       "sub": "LEVEL 101"
-     }
+     },
+     "props": [
+      {
+       "kind": "horse",
+       "pos": [
+        6.55,
+        0.75
+       ],
+       "face": 3.1416,
+       "pose": "stand"
+      }
+     ]
     }
    ],
    "spine": {

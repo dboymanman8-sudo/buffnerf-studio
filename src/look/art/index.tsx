@@ -143,4 +143,52 @@ const Grip: React.FC = () => (
   </svg>
 );
 
-export const ART: Record<string, React.FC> = {forearm: Forearm, brain: Brain, study: Study, stopwatch: Stopwatch, bone: Bone, lungs: Lungs, pain: Pain, teach: Teach, grip: Grip};
+/** Flashback: you riding a police horse to a job interview. */
+const HorseRide: React.FC = () => {
+  const f = useCurrentFrame();
+  const bounce = Math.abs(Math.sin(f / 4)) * 4;
+  return (
+    <svg viewBox="0 0 200 200" width="100%" height="100%">
+      <rect width="200" height="200" fill="#ffe7b8" />
+      <rect y="130" width="200" height="70" fill="#9aa3ad" />
+      {[10, 60, 120, 170].map((x, i) => <rect key={i} x={x - ((f * 3) % 60)} y={60 + (i % 2) * 15} width="34" height={70 - (i % 2) * 15} fill={['#e8a87c', '#c38d9e', '#85dcb0', '#e27d60'][i]} />)}
+      <g transform={`translate(0 ${-bounce})`}>
+        <ellipse cx="96" cy="128" rx="44" ry="20" fill="#7a4a2a" />
+        <rect x="70" y="112" width="40" height="18" fill="#1f3d8a" />
+        <text x="90" y="125" fontFamily="Mont" fontWeight={900} fontSize="9" fill="#fff" textAnchor="middle">POLICE</text>
+        <path d="M134 120 L156 92 L168 98 L150 128 Z" fill="#7a4a2a" />
+        <ellipse cx="164" cy="94" rx="12" ry="8" fill="#7a4a2a" />
+        {[66, 82, 112, 126].map((x, i) => <rect key={i} x={x} y="140" width="7" height={22 + (i % 2 ? Math.sin(f / 3) * 5 : -Math.sin(f / 3) * 5)} fill="#7a4a2a" />)}
+        <circle cx="90" cy="76" r="20" fill="#1c1c24" />
+        <ellipse cx="84" cy="74" rx="5" ry="7" fill="#fff" /><ellipse cx="97" cy="74" rx="5" ry="7" fill="#fff" />
+        <rect x="80" y="94" width="22" height="22" rx="6" fill="#FFD23F" />
+        <path d="M84 50 l4 -10 l4 10" fill="#1c1c24" />
+      </g>
+      <rect x="128" y="20" width="62" height="22" rx="6" fill="#fff" />
+      <text x="159" y="35" fontFamily="Mont" fontWeight={900} fontSize="11" fill="#FF5A5F" textAnchor="middle">LATE!</text>
+    </svg>
+  );
+};
+
+/** Flashback: Tank's one loss, on live TV. */
+const TvBox: React.FC = () => {
+  const f = useCurrentFrame();
+  return (
+    <svg viewBox="0 0 200 200" width="100%" height="100%">
+      <rect width="200" height="200" fill="#1c2033" />
+      <rect x="22" y="40" width="156" height="110" rx="10" fill="#2a2d3d" />
+      <rect x="32" y="50" width="136" height="90" rx="4" fill="#3a6fd8" />
+      <rect x="32" y="112" width="136" height="28" fill="#c9a26b" />
+      <circle cx="80" cy="96" r="14" fill="#6b4226" /><rect x="70" y="108" width="20" height="26" rx="6" fill="#d63b3b" />
+      <g transform={`rotate(${-70 + Math.min(1, f / 20) * 0} 120 120)`}>
+        <ellipse cx="128" cy="124" rx="22" ry="8" fill="#6b4226" />
+      </g>
+      <text x="100" y="72" fontFamily="Mont" fontWeight={900} fontSize="16" fill="#FFD23F" textAnchor="middle">K.O.</text>
+      <circle cx="160" cy="58" r="5" fill={f % 20 < 10 ? '#ff3b3b' : '#7a1a1a'} />
+      <text x="146" y="62" fontFamily="Mont" fontWeight={800} fontSize="8" fill="#fff" textAnchor="end">LIVE</text>
+      <rect x="92" y="150" width="16" height="16" fill="#2a2d3d" /><rect x="72" y="164" width="56" height="6" rx="3" fill="#2a2d3d" />
+    </svg>
+  );
+};
+
+export const ART: Record<string, React.FC> = {forearm: Forearm, brain: Brain, study: Study, stopwatch: Stopwatch, bone: Bone, lungs: Lungs, pain: Pain, teach: Teach, grip: Grip, horseRide: HorseRide, tvbox: TvBox};

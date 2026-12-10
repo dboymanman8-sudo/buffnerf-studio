@@ -3,7 +3,8 @@ import * as THREE from 'three';
 import {drawMark} from '../brand/mark';
 
 export type Mood = 'neutral' | 'happy' | 'smug' | 'worried' | 'sad' | 'angry' | 'shocked' | 'crying';
-export type Pose = 'stand' | 'walk' | 'holdUp' | 'armsUp' | 'shrug' | 'sit' | 'point' | 'punch' | 'guard' | 'flex' | 'down';
+export type Pose = 'stand' | 'walk' | 'holdUp' | 'armsUp' | 'shrug' | 'sit' | 'point' | 'punch' | 'guard' | 'flex' | 'down'
+  | 'run' | 'hang' | 'pullup' | 'tired' | 'pushup' | 'wrestle' | 'wrestleLose' | 'bench' | 'benchFail' | 'hug' | 'clasp' | 'catch' | 'sing' | 'knit' | 'flick' | 'cheer' | 'chess' | 'teach';
 export type Hair = 'short' | 'buzz' | 'long' | 'ponytail' | 'bun' | 'buns' | 'curly' | 'afro' | 'bald' | 'spiky' | 'side';
 
 export type Look = {
@@ -39,6 +40,7 @@ export type CharProps = {
   blink?: boolean;
   talk?: number; // 0..1 mouth openness while speaking
   gesture?: number; // 0..1 hand gesture while this character is the one talking
+  k?: number; // 0..1 progress through the current shot (drives one-off actions like a lost arm wrestle)
 };
 
 export const SKIN = ['#f6d7bf', '#eeba94', '#d9a06f', '#c48552', '#a86b3c', '#8a5430', '#6e3f22', '#523019', '#e8b98a', '#c99a6e'];
@@ -317,6 +319,50 @@ const Phone = () => (
   </group>
 );
 
+/** Small props held in the right hand. */
+const HandProp: React.FC<{kind: string}> = ({kind}) => {
+  if (kind === 'tray')
+    return (
+      <group rotation={[1.57, 0, 0]} position={[0, -0.02, 0.12]}>
+        <mesh castShadow><boxGeometry args={[0.42, 0.025, 0.3]} /><Toon c="#b8c0cc" /></mesh>
+        <mesh position={[-0.08, 0.05, 0]}><sphereGeometry args={[0.07, 12, 8]} /><Toon c="#b5773b" /></mesh>
+        <mesh position={[0.1, 0.04, 0.05]}><sphereGeometry args={[0.05, 10, 8]} /><Toon c="#7fae4c" /></mesh>
+      </group>
+    );
+  if (kind === 'packet') return <mesh rotation={[0.3, 0, 0.4]}><boxGeometry args={[0.1, 0.07, 0.015]} /><meshBasicMaterial color="#e63a2e" /></mesh>;
+  if (kind === 'ball') return <mesh position={[0, -0.05, 0.08]} castShadow><sphereGeometry args={[0.12, 16, 12]} /><Toon c="#e8742c" /></mesh>;
+  if (kind === 'cash')
+    return (
+      <group rotation={[0.2, 0.3, 0]}>
+        {[0, 1, 2].map((i) => <mesh key={i} position={[i * 0.02, i * 0.012, 0]} rotation={[0, 0, i * 0.15]}><boxGeometry args={[0.16, 0.008, 0.08]} /><Toon c="#3fae6a" /></mesh>)}
+      </group>
+    );
+  if (kind === 'knit')
+    return (
+      <group position={[-0.1, -0.02, 0.1]}>
+        <mesh rotation={[0, 0, 0.6]}><cylinderGeometry args={[0.008, 0.008, 0.36, 6]} /><Toon c="#e0d6c2" /></mesh>
+        <mesh rotation={[0, 0, -0.6]}><cylinderGeometry args={[0.008, 0.008, 0.36, 6]} /><Toon c="#e0d6c2" /></mesh>
+        <mesh position={[0, -0.12, 0]}><sphereGeometry args={[0.09, 12, 10]} /><Toon c="#e85d9a" /></mesh>
+        <mesh position={[0, 0.02, 0]}><boxGeometry args={[0.16, 0.1, 0.02]} /><Toon c="#e85d9a" /></mesh>
+      </group>
+    );
+  if (kind === 'chalk') return <mesh rotation={[0, 0, 0.5]}><cylinderGeometry args={[0.012, 0.012, 0.08, 6]} /><meshBasicMaterial color="#fff" /></mesh>;
+  return null;
+};
+
+/** Barbell held above the chest when lying on a bench (lives in the body frame). */
+const Barbell: React.FC<{rx: number}> = ({rx}) => (
+  <group position={[0, 1.17 - 0.5 * Math.cos(rx), -0.5 * Math.sin(rx)]}>
+    <mesh rotation={[0, 0, Math.PI / 2]} castShadow><cylinderGeometry args={[0.025, 0.025, 1.6, 10]} /><Toon c="#9aa1ab" /></mesh>
+    {[-0.62, 0.62].map((x) => (
+      <group key={x}>
+        <mesh position={[x, 0, 0]} rotation={[0, 0, Math.PI / 2]} castShadow><cylinderGeometry args={[0.24, 0.24, 0.09, 22]} /><Toon c="#1b1b24" /></mesh>
+        <mesh position={[x * 1.12, 0, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.18, 0.18, 0.07, 20]} /><Toon c="#2a2d3d" /></mesh>
+      </group>
+    ))}
+  </group>
+);
+
 const HookBadge = () => {
   const tex = useMemo(() => {
     const cv = document.createElement('canvas');
@@ -334,7 +380,7 @@ const HookBadge = () => {
   );
 };
 
-export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = 'stand', position = [0, 0, 0], rotY = 0, scale = 1, gaze = [0, 0], prop = null, t = 0, blink = false, talk = 0, gesture = 0}) => {
+export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = 'stand', position = [0, 0, 0], rotY = 0, scale = 1, gaze = [0, 0], prop = null, t = 0, blink = false, talk = 0, gesture = 0, k = 0}) => {
   const f = FACE[mood];
   const classic = !look.skin;
   const skin = look.skin ?? HERO_HEAD;
@@ -395,16 +441,117 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
     rA = {rx: -0.35, rz: 2.15};
     bob = Math.abs(Math.sin(t * 3)) * 0.02;
   }
+  let lift = 0; // extra height (hanging from a bar)
+  let tilt = 0; // whole-body forward tilt (+) / back (-)
+  let lie: 'back' | 'front' | null = null;
+  const ease = (x: number) => x * x * (3 - 2 * x);
+  if (pose === 'run') {
+    const s2 = Math.sin(t * 15);
+    lL = {hip: s2 * 0.8, knee: Math.max(0, -s2) * 1.1};
+    rL = {hip: -s2 * 0.8, knee: Math.max(0, s2) * 1.1};
+    lA = {rx: -s2 * 0.9, rz: -0.2};
+    rA = {rx: s2 * 0.9, rz: 0.2};
+    bob = Math.abs(Math.cos(t * 15)) * 0.08;
+    lean = 0.18;
+    sway = 0;
+  }
+  if (pose === 'hang' || pose === 'pullup') {
+    // hands stay on a bar 2.1 above the mark; pulling up raises the body while the arms angle out
+    const ph = pose === 'pullup' ? Math.abs(Math.sin(t * 3.2)) : 0.04 * (1 + Math.sin(t * 9));
+    const rz = 2.95 - 0.95 * ph;
+    lA = {rx: 0, rz: -rz};
+    rA = {rx: 0, rz: rz};
+    lL = {hip: 0.25, knee: 0.7};
+    rL = {hip: 0.15, knee: 0.8};
+    lift = 2.1 - (1.17 - 0.47 * Math.cos(rz));
+    sway = pose === 'hang' ? Math.sin(t * 2) * 0.1 : 0;
+    bob = 0;
+  }
+  if (pose === 'tired') {
+    lA = {rx: -0.55, rz: -0.05};
+    rA = {rx: -0.55, rz: 0.05};
+    lL = {hip: -0.35, knee: 0.5};
+    rL = {hip: -0.35, knee: 0.5};
+    tilt = 0.55;
+    bob = Math.abs(Math.sin(t * 7)) * 0.03; // heavy breathing
+    bodyY = -0.1;
+  }
+  if (pose === 'pushup') {
+    lie = 'front';
+    lA = {rx: -1.57, rz: -0.25};
+    rA = {rx: -1.57, rz: 0.25};
+    lift = 0.12 + 0.12 * (0.5 + 0.5 * Math.sin(t * 5));
+  }
+  if (pose === 'wrestle' || pose === 'wrestleLose') {
+    // elbow on the table, hands locked in the middle; the loser's arm gets slammed down over the shot
+    const slam = pose === 'wrestleLose' ? ease(Math.min(1, Math.max(0, (k - 0.35) / 0.4))) : 0;
+    const strain = Math.sin(t * 18) * 0.03;
+    rA = {rx: -1.25 + strain + slam * 0.75, rz: -0.35 + slam * 1.1};
+    lA = {rx: -0.5, rz: -0.25};
+    lean = -0.05;
+  }
+  if (pose === 'bench' || pose === 'benchFail') {
+    lie = 'back';
+    const press = pose === 'bench' ? 0.5 + 0.5 * Math.sin(t * 2.4) : 0.15 + 0.08 * Math.sin(t * 14);
+    lA = {rx: -1.57 + (1 - press) * 0.9, rz: -0.35};
+    rA = {rx: -1.57 + (1 - press) * 0.9, rz: 0.35};
+  }
+  if (pose === 'hug') {
+    lA = {rx: -1.35, rz: 0.4};
+    rA = {rx: -1.35, rz: -0.4};
+    lean = 0.0;
+  }
+  if (pose === 'clasp') {
+    const shake = Math.sin(t * 20) * 0.05;
+    lA = {rx: -1.15 + shake, rz: 0.5};
+    rA = {rx: -1.15 - shake, rz: -0.5};
+  }
+  if (pose === 'catch') rA = {rx: -1.85, rz: 0.25};
+  if (pose === 'sing') {
+    lA = {rx: -0.6, rz: -1.4};
+    rA = {rx: -0.6, rz: 1.4};
+    tilt = -0.15;
+  }
+  if (pose === 'knit') {
+    lA = {rx: -1.05, rz: 0.3 + Math.sin(t * 8) * 0.05};
+    rA = {rx: -1.05, rz: -0.3 - Math.sin(t * 8 + 1) * 0.05};
+  }
+  if (pose === 'flick') {
+    const snap = Math.max(0, Math.sin(t * 6));
+    rA = {rx: -1.45 - snap * 0.2, rz: -0.05};
+  }
+  if (pose === 'cheer') {
+    const pump = Math.abs(Math.sin(t * 6));
+    lA = {rx: -0.2, rz: -2.2 - pump * 0.5};
+    rA = {rx: -0.2, rz: 2.2 + pump * 0.5};
+    bob = pump * 0.06;
+  }
+  if (pose === 'chess') {
+    rA = {rx: -1.0 + Math.sin(t * 2) * 0.05, rz: -0.1};
+    lA = {rx: -0.6, rz: -0.1};
+  }
+  if (pose === 'teach') {
+    rA = {rx: -1.7, rz: 0.5};
+    lA = {rx: -0.3, rz: -0.3};
+  }
+  if ((pose === 'sit' || pose === 'chess' || pose === 'knit' || pose === 'clasp') && pose !== 'sit') {
+    lL = {hip: -1.5, knee: 1.5};
+    rL = {hip: -1.5, knee: 1.5};
+    bodyY = -0.17;
+  }
   // talking: a small nod on each syllable
   const nod = talk * 0.06;
   // talking gesture: a smooth, continuous hand movement for the whole line (never snaps per syllable)
   if (gesture > 0 && pose === 'stand') rA = {rx: rA.rx + (-0.45 - 0.12 * Math.sin(t * 2.6) - rA.rx) * gesture, rz: rA.rz + (0.28 - rA.rz) * gesture};
-  const propNode = prop === 'cup' ? <Cup /> : prop === 'phone' ? <Phone /> : null;
+  const propNode = prop === 'cup' ? <Cup /> : prop === 'phone' ? <Phone /> : prop ? <HandProp kind={prop} /> : null;
   const hand = skin;
 
   return (
     <group position={position} rotation={[0, rotY, 0]} scale={scale}>
-      <group position={pose === 'down' ? [0, 0.26, 0.15] : [0, 0, 0]} rotation={pose === 'down' ? [-1.5, 0, 0.1] : [lean, 0, 0]}>
+      <group
+        position={pose === 'down' ? [0, 0.26, 0.15] : lie === 'back' ? [0, 0.62, 0.0] : lie === 'front' ? [0, 0.3 + lift, 0] : [0, lift, 0]}
+        rotation={pose === 'down' ? [-1.5, 0, 0.1] : lie === 'back' ? [-1.57, 0, 0] : lie === 'front' ? [1.45, 0, 0] : [lean + tilt, 0, 0]}
+      >
       <group position={[0, bodyY + bob, 0]} rotation={[0, 0, sway * 0.3]}>
         <Leg side={-1} hip={lL.hip} knee={lL.knee} color={pants} shoe={look.shoes} />
         <Leg side={1} hip={rL.hip} knee={rL.knee} color={pants} shoe={look.shoes} />
@@ -458,6 +605,7 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
         </group>
         <Arm side={-1} rx={lA.rx} rz={lA.rz} color={look.shirt} hand={hand} cuff={look.hoodie ? shade(look.shirt) : undefined} />
         <Arm side={1} rx={rA.rx} rz={rA.rz} color={look.shirt} hand={hand} prop={propNode} cuff={look.hoodie ? shade(look.shirt) : undefined} />
+        {(pose === 'bench' || pose === 'benchFail') && <Barbell rx={rA.rx} />}
         {/* neck + head */}
         {!classic && <Part geo={<cylinderGeometry args={[0.08, 0.09, 0.16, 12]} />} c={skin} r={0.08} p={[0, 1.31, 0]} />}
         <group position={[0, 1.58, 0]} rotation={[nod * Math.sin(t * 14) - (classic ? 0 : 0.04), 0, sway]}>

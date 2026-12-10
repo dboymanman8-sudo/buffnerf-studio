@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import {Cafe, Chair, L, Lamp, Plant, Sign, TABLES, Table, canvasTex} from '../set/Cafe';
 import {CellNight, Sky, Floodlights} from '../look/rooms';
 
-export type Mark = {pos: [number, number]; face: number}; // face: radians, 0 = toward camera side (+z)
+export type Mark = {pos: [number, number]; face: number; y?: number}; // y: standing height (stairs, platforms) // face: radians, 0 = toward camera side (+z)
 export type Seat = {pos: [number, number]; face: number; chair?: string; stand?: boolean};
 export type SetDef = {
   name: string;
@@ -404,6 +404,12 @@ const MessHall: React.FC = () => (
       </mesh>
     ))}
     <Box p={[4.4, 2.0, -4.6]} s={[5.0, 0.08, 0.5]} c="#8d949c" />
+    <group position={[-7.55, 0, 2.4]} rotation={[0, Math.PI / 2, 0]}>
+      <Box p={[0, 1.0, 0]} s={[1.0, 2.0, 0.8]} c="#c0392b" />
+      <mesh position={[-0.12, 1.15, 0.41]}><planeGeometry args={[0.6, 1.2]} /><meshBasicMaterial color="#cfe9ff" /></mesh>
+      {Array.from({length: 12}, (_, i) => <mesh key={i} position={[-0.32 + (i % 4) * 0.14, 1.55 - Math.floor(i / 4) * 0.35, 0.42]}><boxGeometry args={[0.08, 0.14, 0.04]} /><L c={['#ffd23f', '#47E1D0', '#ff8fa3', '#7fd67f'][i % 4]} /></mesh>)}
+      <Box p={[0.32, 1.25, 0.41]} s={[0.18, 0.5, 0.04]} c="#2b2f45" />
+    </group>
     <Sign text={['MESS HALL']} w={3.2} h={0.6} bg="#1B1F3B" fg="#FF8A3D" size={90} position={[-2.0, 3.7, -4.96]} />
     <Sign text={['NO TRADING FOOD', 'NO FIGHTING']} w={2.8} h={1.0} bg="#fff8e6" fg="#c0392b" size={46} position={[-5.4, 2.4, -4.96]} />
     <Sign text={['MENU: MYSTERY LOAF']} w={3.4} h={0.5} bg="#fff8e6" fg="#1B1F3B" size={50} position={[4.4, 2.7, -4.96]} />
@@ -536,6 +542,13 @@ const Yard: React.FC = () => {
           <L c="#1b1b24" />
         </mesh>
       ))}
+      {/* pull-up bar */}
+      {[-2.75, -1.65].map((x) => <Box key={x} p={[x, 1.1, -3.6]} s={[0.1, 2.2, 0.1]} c="#4a4f5c" />)}
+      <mesh position={[-2.2, 2.1, -3.6]} rotation={[0, 0, Math.PI / 2]} castShadow><cylinderGeometry args={[0.035, 0.035, 1.25, 10]} /><L c="#9aa1ab" /></mesh>
+      {/* stairs up to the guard walkway */}
+      {Array.from({length: 8}, (_, i) => <Box key={i} p={[5.8, 0.1 + i * 0.2, 0.3 - i * 0.375]} s={[1.0, 0.2, 0.38]} c="#7d8592" />)}
+      <Box p={[5.8, 1.55, -3.4]} s={[1.6, 0.1, 1.4]} c="#7d8592" />
+      {[5.28, 6.32].map((x) => <mesh key={x} position={[x, 1.25, -1.0]} rotation={[0.49, 0, 0]}><boxGeometry args={[0.05, 0.05, 3.6]} /><L c="#4a4f5c" /></mesh>)}
       {/* bleachers */}
       {[0, 1, 2].map((r) => (
         <Box key={r} p={[-6.4, 0.25 + r * 0.35, 0.4 - r * 0.5]} s={[3.0, 0.12, 0.45]} c="#8a6a45" />
@@ -598,6 +611,7 @@ export const SETS: Record<string, SetDef> = {
       center: {pos: [-1.4, -0.2], face: 0},
       door: {pos: [6.5, 2.2], face: -2.4},
       floor: {pos: [-1.2, 0.3], face: 0},
+      vending: {pos: [-6.4, 2.4], face: -Math.PI / 2},
     },
     seats: MESS_SEATS,
     wide: {pos: [6.0, 4.0, 6.6], target: [-1, 0.6, -1.5]},
@@ -616,6 +630,11 @@ export const SETS: Record<string, SetDef> = {
       center: {pos: [0, 0.6], face: 0},
       fight_a: {pos: [-0.9, 0.2], face: Math.PI / 2},
       fight_b: {pos: [0.9, 0.2], face: -Math.PI / 2},
+      pullbar: {pos: [-2.2, -3.6], face: 0},
+      stairs_low: {pos: [5.8, 1.3], face: Math.PI},
+      stairs_top: {pos: [5.8, -3.1], face: 0, y: 1.6},
+      benchlie: {pos: [-3.45, -2.6], face: Math.PI / 2},
+      board: {pos: [1.6, -2.6], face: 0.3},
       fence: {pos: [0.5, -4.2], face: 0},
       gate: {pos: [6.5, 2.2], face: -2.4},
       floor: {pos: [-0.9, 0.6], face: 0},
@@ -758,15 +777,21 @@ const RING: Seat[] = Array.from({length: 22}, (_, i) => {
   const x = -4.2 + Math.sin(a) * r, z = -2.2 - Math.cos(a) * r * 0.75;
   return {pos: [x, z] as [number, number], face: Math.atan2(-4.2 - x, -2.2 - z), stand: true};
 });
+// inmates standing around the sparring spot in the daytime yard
+const FIGHT_RING: Seat[] = Array.from({length: 9}, (_, i) => {
+  const a = -Math.PI * 0.75 + (i / 8) * Math.PI * 1.5;
+  const x = Math.sin(a) * 2.7, z = 0.2 - Math.cos(a) * 2.2;
+  return {pos: [x, z] as [number, number], face: Math.atan2(-x, 0.2 - z), stand: true};
+});
 Object.assign(SETS, {
   cell_n: {
     name: 'CELL C-14 · NIGHT', Component: CellNight, uniform: '#FF8A3D', mood: 'night', sun: [1.0, 4.5, -5.5], fog: ['#1a1d3a', 6, 14],
-    marks: {bunk: {pos: [-1.45, -0.85], face: 0.65}, dex: {pos: [0.45, -0.35], face: -0.9}, center: {pos: [-0.2, 0.3], face: 0.2}, bars: {pos: [2.05, -0.3], face: -1.57}, desk: {pos: [1.3, -1.15], face: 2.8}, floor: {pos: [-0.4, -0.2], face: 0}},
+    marks: {aw_a: {pos: [-0.98, -0.35], face: Math.PI / 2}, aw_b: {pos: [0.18, -0.35], face: -Math.PI / 2}, bunk: {pos: [-1.45, -0.85], face: 0.65}, dex: {pos: [0.45, -0.35], face: -0.9}, center: {pos: [-0.2, 0.3], face: 0.2}, bars: {pos: [2.05, -0.3], face: -1.57}, desk: {pos: [1.3, -1.15], face: 2.8}, floor: {pos: [-0.4, -0.2], face: 0}},
     seats: [], wide: {pos: [1.15, 1.5, 3.0], target: [-0.75, 0.95, -1.0]}, bg: '#1a1d3a', ambience: 'ambience',
   },
   mess_am: {...SETS.mess, marks: {...SETS.mess.marks, me: {pos: [-3.8, -2.38], face: 0}, opp: {pos: [-3.8, -0.82], face: Math.PI}, me2: {pos: [1.0, -2.38], face: 0}, opp2: {pos: [1.0, -0.82], face: Math.PI}}, name: 'MESS HALL · MORNING', mood: 'golden', sun: [-9, 5, 3], fog: ['#f3dcc0', 14, 30]},
-  yard_day: {...SETS.yard, name: 'THE YARD', mood: 'day', sun: [6, 10, 6], wide: {pos: [4.4, 3.1, 5.4], target: [-0.6, 0.9, -1.3]}},
+  yard_day: {...SETS.yard, seats: [...SETS.yard.seats, ...FIGHT_RING], name: 'THE YARD', mood: 'day', sun: [6, 10, 6], wide: {pos: [4.4, 3.1, 5.4], target: [-0.6, 0.9, -1.3]}},
   yard_night: {...SETS.yard, name: 'THE YARD · NIGHT', Component: YardNight, mood: 'night', sun: [-3, 8, 4], fog: ['#1c1a40', 10, 30], seats: RING, bg: '#0c1033', wide: {pos: [1.2, 3.3, 4.2], target: [-4.0, 0.8, -2.4]},
-    marks: {...SETS.yard.marks, bench: {pos: [-4.2, -2.0], face: 0}, tank: {pos: [-2.9, -2.6], face: -1.2}, dex: {pos: [-1.4, -0.6], face: -2.0}}},
-  yard_dawn: {...SETS.yard, wide: {pos: [4.4, 3.1, 5.4], target: [-0.6, 0.9, -1.3]}, name: 'THE GATE · SUNRISE', Component: YardDawn, mood: 'golden', sun: [9, 3, -8], fog: ['#ffcf9a', 12, 30]},
+    marks: {...SETS.yard.marks, bsit_a: {pos: [-4.55, -2.3], face: 0}, bsit_b: {pos: [-3.85, -2.3], face: 0}, bench: {pos: [-4.2, -2.0], face: 0}, tank: {pos: [-2.9, -2.6], face: -1.2}, dex: {pos: [-1.4, -0.6], face: -2.0}}},
+  yard_dawn: {...SETS.yard, marks: {...SETS.yard.marks, hug_a: {pos: [5.8, 1.9], face: -Math.PI / 2}, hug_b: {pos: [4.9, 1.9], face: Math.PI / 2}, gate2: {pos: [6.4, 2.4], face: -2.6}}, wide: {pos: [4.4, 3.1, 5.4], target: [-0.6, 0.9, -1.3]}, name: 'THE GATE · SUNRISE', Component: YardDawn, mood: 'golden', sun: [9, 3, -8], fog: ['#ffcf9a', 12, 30]},
 } as Record<string, SetDef>);
