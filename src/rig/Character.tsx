@@ -38,6 +38,7 @@ export type CharProps = {
   t?: number;
   blink?: boolean;
   talk?: number; // 0..1 mouth openness while speaking
+  gesture?: number; // 0..1 hand gesture while this character is the one talking
 };
 
 export const SKIN = ['#f6d7bf', '#eeba94', '#d9a06f', '#c48552', '#a86b3c', '#8a5430', '#6e3f22', '#523019', '#e8b98a', '#c99a6e'];
@@ -98,7 +99,7 @@ const Eye: React.FC<{x: number; f: (typeof FACE)['neutral']; gaze: [number, numb
   const ey = 0.07;
   const lid = blink ? 1 : f.lid;
   const side = Math.sign(x);
-  const z = surfZ(x, ey, -0.03);
+  const z = classic ? surfZ(x, ey, -0.03) : surfZ(x, ey, -0.012);
   const ew = classic ? 0.11 : 0.095;
   const eh = classic ? 0.15 : 0.12;
   // Classic black head: brows sit on the white of the eye. Skin heads: dark brows above the eye.
@@ -111,7 +112,7 @@ const Eye: React.FC<{x: number; f: (typeof FACE)['neutral']; gaze: [number, numb
         <meshBasicMaterial color="#ffffff" />
       </mesh>
       {!classic && (
-        <mesh position={[0, 0, z - 0.004]} scale={[ew + 0.008, eh + 0.008, 0.06]}>
+        <mesh position={[0, 0, z - 0.004]} scale={[ew + 0.012, eh + 0.012, 0.045]}>
           <sphereGeometry args={[1, 24, 16]} />
           <meshBasicMaterial color={INK} />
         </mesh>
@@ -133,7 +134,7 @@ const Eye: React.FC<{x: number; f: (typeof FACE)['neutral']; gaze: [number, numb
           // a lid shaped like the eye itself, sliding down over it: no boxy edges
           <mesh position={[0, eh * (1 - 2 * lid), z + 0.004]} scale={[ew * 1.1, Math.max(0.005, eh * 1.08 - eh * (1 - 2 * lid)), 0.064]}>
             <sphereGeometry args={[1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />
-            <meshBasicMaterial color={classic ? '#0d0d12' : lidColor} />
+            {classic ? <meshBasicMaterial color="#0d0d12" /> : <Toon c={lidColor} />}
           </mesh>
         ) : (
           <mesh position={[0, eh - (lid * eh * 2) / 2, z + 0.064]}>
@@ -333,7 +334,7 @@ const HookBadge = () => {
   );
 };
 
-export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = 'stand', position = [0, 0, 0], rotY = 0, scale = 1, gaze = [0, 0], prop = null, t = 0, blink = false, talk = 0}) => {
+export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = 'stand', position = [0, 0, 0], rotY = 0, scale = 1, gaze = [0, 0], prop = null, t = 0, blink = false, talk = 0, gesture = 0}) => {
   const f = FACE[mood];
   const classic = !look.skin;
   const skin = look.skin ?? HERO_HEAD;
@@ -396,7 +397,8 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
   }
   // talking: a small nod on each syllable
   const nod = talk * 0.06;
-  if (talk > 0.05 && pose === 'stand') rA = {rx: -0.35 - talk * 0.3, rz: 0.25};
+  // talking gesture: a smooth, continuous hand movement for the whole line (never snaps per syllable)
+  if (gesture > 0 && pose === 'stand') rA = {rx: rA.rx + (-0.45 - 0.12 * Math.sin(t * 2.6) - rA.rx) * gesture, rz: rA.rz + (0.28 - rA.rz) * gesture};
   const propNode = prop === 'cup' ? <Cup /> : prop === 'phone' ? <Phone /> : null;
   const hand = skin;
 
@@ -497,7 +499,7 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
               </mesh>
             </>
           )}
-          {look.beard && <Part geo={<sphereGeometry args={[0.3, 20, 14, 0, Math.PI * 2, Math.PI * 0.55, Math.PI * 0.45]} />} c={hairC} r={0.3} p={[0, 0.02, 0.1]} s={[1.25, 1.1, 1.1]} line={0.012} cast={false} />}
+          {look.beard && <Part geo={<sphereGeometry args={[R * 1.025, 32, 16, Math.PI / 2 - 1.15, 2.3, Math.PI * 0.75, Math.PI * 0.25]} />} c={hairC} r={R} line={0.01} cast={false} />}
           {look.glasses && (
             <>
               <mesh position={[-0.15, 0.07, surfZ(0.15, 0.07, 0.07)]}>

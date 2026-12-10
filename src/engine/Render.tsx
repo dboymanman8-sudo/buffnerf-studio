@@ -89,16 +89,18 @@ const Scene: React.FC<{ts: TShot; ep: Episode; tl: Timeline; timing?: Timing}> =
   const subj = shot.subject ? shot.cast.find((c) => c.id === shot.subject) : undefined;
   // Hide extras that would block the camera: too close to the lens, or standing on the line to what we're looking at.
   const look = lerp3(ts.cam!.from.target, ts.cam!.to.target, tm);
-  const blocks = (x: number, z: number) => {
-    const dc = Math.hypot(x - camPos[0], z - camPos[2]);
+  // Decided once per shot from the camera's start AND end positions, so an extra never pops in or out mid-shot.
+  const blocksFrom = (cp: V3, lk: V3, x: number, z: number) => {
+    const dc = Math.hypot(x - cp[0], z - cp[2]);
     if (dc < 2.6) return true;
-    const vx = look[0] - camPos[0], vz = look[2] - camPos[2];
+    const vx = lk[0] - cp[0], vz = lk[2] - cp[2];
     const L2 = vx * vx + vz * vz || 1;
-    const k = ((x - camPos[0]) * vx + (z - camPos[2]) * vz) / L2;
+    const k = ((x - cp[0]) * vx + (z - cp[2]) * vz) / L2;
     if (k <= 0 || k >= 1) return false;
-    const px = camPos[0] + vx * k, pz = camPos[2] + vz * k;
+    const px = cp[0] + vx * k, pz = cp[2] + vz * k;
     return Math.hypot(x - px, z - pz) < 0.75;
   };
+  const blocks = (x: number, z: number) => blocksFrom(ts.cam!.from.pos, ts.cam!.from.target, x, z) || blocksFrom(ts.cam!.to.pos, ts.cam!.to.target, x, z);
   const lookId = shot.crowd ? shot.crowd.lookAt : undefined;
   const lookTarget = lookId ? shot.cast.find((c) => c.id === lookId) : undefined;
   const lookPos = lookTarget ? castWorld(lookTarget) : undefined;
@@ -153,6 +155,17 @@ const Scene: React.FC<{ts: TShot; ep: Episode; tl: Timeline; timing?: Timing}> =
             }
           }
         }
+        if (c.walkTo && !w.walking) {
+          // ease from the walking heading into the final facing over ~10 frames instead of snapping
+          const arrive = Math.max(10, ts.dur * 0.75);
+          const k2 = interpolate(f, [arrive, arrive + 10], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+          const p0 = castPos(c, shot.set);
+          const dest = typeof c.walkTo === 'string' ? set.marks[c.walkTo]?.pos ?? [p0.x, p0.z] : c.walkTo;
+          const heading = Math.atan2(dest[0] - p0.x, dest[1] - p0.z);
+          let d = rotY - heading;
+          d = Math.atan2(Math.sin(d), Math.cos(d));
+          rotY = heading + d * k2;
+        }
         let mood: Mood = c.mood ?? 'neutral';
         for (const [a, m] of c.moods ?? []) if (lf >= at(a)) mood = m;
         const scale = (c.scaleSpine ? spineAt(tl, c.scaleSpine, g).value / (c.scaleBase ?? 1) : 1) * (ep.cast[c.id]?.scale ?? 1);
@@ -177,6 +190,7 @@ const Scene: React.FC<{ts: TShot; ep: Episode; tl: Timeline; timing?: Timing}> =
             t={g / 30}
             blink={(g + hash(c.id) * 5) % 110 < 4 && mood !== 'shocked'}
             talk={talk}
+            gesture={line.voice === c.id || line.talker === c.id ? interpolate(lf, [0, 10, ts.lineDur - 10, ts.lineDur], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 0}
           />
         );
       })}

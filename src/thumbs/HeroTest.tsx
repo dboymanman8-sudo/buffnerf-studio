@@ -5,6 +5,9 @@ import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import {Character} from '../rig/Character';
 import {HERO} from '../engine/Render';
+import {RIG} from '../rig/Character';
+const TANK = {shirt: '#FF8A3D', pants: '#FF8A3D', skin: '#6b4226', hair: 'buzz', hairColor: '#1a1a1a', beard: true};
+const DEX = {shirt: '#FF8A3D', pants: '#FF8A3D', skin: '#5a3a22', hair: 'curly', hairColor: '#111111'};
 
 const Cam: React.FC<{pos: [number, number, number]; tgt: [number, number, number]; fov: number}> = ({pos, tgt, fov}) => {
   const {camera} = useThree() as any;
@@ -22,13 +25,13 @@ const View: React.FC<{rot: number; close?: boolean; mood?: any; pose?: any; look
     </ThreeCanvas>
   </div>
 );
-export const HeroTest: React.FC = () => (
+export const HeroTest: React.FC = () => { RIG.clean = true; return (
   <AbsoluteFill style={{flexDirection: 'row', flexWrap: 'wrap'}}>
-    <View rot={0} />
-    <View rot={0.7} pose="flex" mood="smug" />
-    <View rot={2.6} />
-    <View rot={0.25} close mood="happy" />
+    <View rot={0} close look={TANK} mood="angry" />
+    <View rot={0.6} close look={TANK} mood="smug" />
+    <View rot={-0.3} close look={TANK} mood="worried" />
+    <View rot={0.25} close look={DEX} mood="happy" />
     <View rot={-0.4} close mood="worried" />
     <View rot={0.4} pose="guard" mood="angry" look={{shirt: '#FF8A3D', pants: '#FF8A3D', skin: '#5a3a22', hair: 'curly', hairColor: '#111'}} />
   </AbsoluteFill>
-);
+); };
