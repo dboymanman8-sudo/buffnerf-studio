@@ -9,7 +9,8 @@ ep_dir, tag = sys.argv[1], (sys.argv[2] if len(sys.argv) > 2 else 'long')
 tl = json.load(open(os.path.join(ep_dir, 'build', f'timeline-{tag}.json')))
 FPS = tl['fps']
 total = tl['total'] / FPS
-VOL = {'pop': 0.45, 'whoosh': 0.5, 'shrink': 0.9, 'nerf': 0.7, 'buff': 0.5, 'bump': 0.9, 'gasp': 0.55, 'tick': 0.3, 'stamp': 0.7}
+# SFX sit well under the voice: they are seasoning, never louder than the narrator
+VOL = {'pop': 0.25, 'whoosh': 0.25, 'shrink': 0.45, 'nerf': 0.35, 'buff': 0.25, 'bump': 0.45, 'gasp': 0.3, 'tick': 0.18, 'stamp': 0.35}
 
 inputs, filters, voice, sfx = [], [], [], []
 def add(p):
@@ -29,9 +30,14 @@ for e in tl['sfx']:
 
 parts = []
 if voice:
-    filters.append(''.join(voice) + f'amix=inputs={len(voice)}:normalize=0,atrim=0:{total:.3f},asplit=2[voice][key]'); parts.append('[voice]')
+    filters.append(''.join(voice) + f'amix=inputs={len(voice)}:normalize=0,atrim=0:{total:.3f},' + ('asplit=3[voice][key][key2]' if sfx else 'asplit=2[voice][key]')); parts.append('[voice]')
 if sfx:
-    filters.append(''.join(sfx) + f'amix=inputs={len(sfx)}:normalize=0,atrim=0:{total:.3f}[sfx]'); parts.append('[sfx]')
+    filters.append(''.join(sfx) + f'amix=inputs={len(sfx)}:normalize=0,atrim=0:{total:.3f}[sfxraw]')
+    if voice:  # duck effects whenever someone is talking, so they never cover a word
+        filters.append('[sfxraw][key2]sidechaincompress=threshold=0.02:ratio=8:attack=5:release=250[sfx]')
+    else:
+        filters.append('[sfxraw]anull[sfx]')
+    parts.append('[sfx]')
 if tl['scenes']:
     k = add('assets/sfx/ambience.mp3')
     on = '+'.join(f"between(t,{s['s']/FPS:.3f},{s['e']/FPS:.3f})" for s in tl['scenes'])

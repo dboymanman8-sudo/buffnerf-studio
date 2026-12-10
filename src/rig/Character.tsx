@@ -44,6 +44,7 @@ export const SKIN = ['#f6d7bf', '#eeba94', '#d9a06f', '#c48552', '#a86b3c', '#8a
 export const HAIR = ['#1c1512', '#3b2416', '#6b3e26', '#a0662f', '#d9a441', '#8c8c8c', '#e8e0d0', '#7a2a1d'];
 
 const INK = '#16121a';
+const HERO_HEAD = '#2a2b36'; // the hero's head: dark charcoal, not pure ink, so the outline and shading still read
 
 // Three-step cel shading shared by every character
 let gradient: THREE.DataTexture | null = null;
@@ -55,6 +56,7 @@ const toonGrad = () => {
   }
   return gradient;
 };
+const shade = (c: string, k = 0.86) => new THREE.Color(c).multiplyScalar(k).getStyle();
 const Toon = ({c}: {c: string}) => <meshToonMaterial color={c} gradientMap={toonGrad()} />;
 
 /** A shaded part with an ink outline (inverted hull). r = the part's rough radius, so the line has an even width. */
@@ -97,7 +99,7 @@ const Eye: React.FC<{x: number; f: (typeof FACE)['neutral']; gaze: [number, numb
   const eh = classic ? 0.15 : 0.12;
   // Classic black head: brows sit on the white of the eye. Skin heads: dark brows above the eye.
   const browY = classic ? 0.12 + f.browY : eh + 0.07 + f.browY;
-  const browZ = classic ? z + 0.075 : surfZ(x, ey + browY, 0.012);
+  const browZ = classic ? z + 0.045 : surfZ(x, ey + browY, 0.012);
   return (
     <group position={[x, ey, 0]}>
       <mesh position={[0, 0, z]} scale={[ew, eh, 0.06]}>
@@ -128,8 +130,8 @@ const Eye: React.FC<{x: number; f: (typeof FACE)['neutral']; gaze: [number, numb
           <meshBasicMaterial color={lidColor} />
         </mesh>
       )}
-      <mesh position={[0, browY, browZ]} rotation={[classic ? 0 : -0.45, 0, -side * f.brow]}>
-        <boxGeometry args={[classic ? 0.19 : 0.17, classic ? 0.05 : 0.042, 0.025]} />
+      <mesh position={[0, browY, browZ]} rotation={[classic ? -0.3 : -0.45, side * 0.25, -side * f.brow]}>
+        <boxGeometry args={[classic ? 0.17 : 0.17, classic ? 0.05 : 0.042, 0.025]} />
         <meshBasicMaterial color={browColor} />
       </mesh>
     </group>
@@ -258,9 +260,11 @@ const HairMesh: React.FC<{style: Hair; c: string}> = ({style, c}) => {
   return null;
 };
 
-const Arm: React.FC<{side: 1 | -1; rx: number; rz: number; color: string; hand: string; prop?: React.ReactNode}> = ({side, rx, rz, color, hand, prop}) => (
+const Arm: React.FC<{side: 1 | -1; rx: number; rz: number; color: string; hand: string; prop?: React.ReactNode; cuff?: string}> = ({side, rx, rz, color, hand, prop, cuff}) => (
   <group position={[side * 0.27, 1.17, 0]} rotation={[rx, 0, rz]}>
-    <Part geo={<cylinderGeometry args={[0.07, 0.065, 0.44, 12]} />} c={color} r={0.07} p={[0, -0.22, 0]} />
+    <Part geo={<sphereGeometry args={[0.078, 14, 10]} />} c={color} r={0.078} p={[0, -0.02, 0]} cast={false} />
+    <Part geo={<cylinderGeometry args={[0.072, 0.068, 0.4, 14]} />} c={color} r={0.072} p={[0, -0.24, 0]} />
+    {cuff && <Part geo={<cylinderGeometry args={[0.074, 0.074, 0.06, 14]} />} c={cuff} r={0.074} p={[0, -0.41, 0]} line={0.012} />}
     <Part geo={<sphereGeometry args={[0.085, 16, 12]} />} c={hand} r={0.085} p={[0, -0.48, 0]} />
     {prop && <group position={[0, -0.5, 0.06]}>{prop}</group>}
   </group>
@@ -271,7 +275,8 @@ const Leg: React.FC<{side: 1 | -1; hip: number; knee: number; color: string; sho
     <Part geo={<cylinderGeometry args={[0.085, 0.08, 0.32, 12]} />} c={color} r={0.085} p={[0, -0.15, 0]} />
     <group position={[0, -0.3, 0]} rotation={[knee, 0, 0]}>
       <Part geo={<cylinderGeometry args={[0.08, 0.075, 0.3, 12]} />} c={color} r={0.08} p={[0, -0.14, 0]} />
-      <Part geo={<boxGeometry args={[0.15, 0.08, 0.26]} />} c={shoe} r={0.06} p={[0, -0.3, 0.05]} />
+      <Part geo={<sphereGeometry args={[0.1, 18, 12]} />} c={shoe} r={0.1} p={[0, -0.285, 0.05]} s={[0.82, 0.62, 1.4]} line={0.018} />
+      <Part geo={<cylinderGeometry args={[0.085, 0.085, 0.035, 18]} />} c="#f4f1ea" r={0.085} p={[0, -0.335, 0.05]} s={[1, 1, 1.62]} line={0.014} />
     </group>
   </group>
 );
@@ -310,8 +315,8 @@ const HookBadge = () => {
     return t;
   }, []);
   return (
-    <mesh position={[0.11, 1.07, 0.236]} rotation={[-0.12, 0.42, 0]}>
-      <planeGeometry args={[0.15, 0.15]} />
+    <mesh position={[0, 0.985, 0.242]} rotation={[0, 0, 0]}>
+      <planeGeometry args={[0.13, 0.13]} />
       <meshBasicMaterial map={tex} transparent toneMapped={false} />
     </mesh>
   );
@@ -320,7 +325,7 @@ const HookBadge = () => {
 export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = 'stand', position = [0, 0, 0], rotY = 0, scale = 1, gaze = [0, 0], prop = null, t = 0, blink = false, talk = 0}) => {
   const f = FACE[mood];
   const classic = !look.skin;
-  const skin = look.skin ?? INK;
+  const skin = look.skin ?? HERO_HEAD;
   const hairC = look.hairColor ?? look.buns ?? '#2a1a12';
   const pants = look.pants ?? '#2b2f45';
   let lA = {rx: 0.05, rz: -0.18};
@@ -382,7 +387,7 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
   const nod = talk * 0.06;
   if (talk > 0.05 && pose === 'stand') rA = {rx: -0.35 - talk * 0.3, rz: 0.25};
   const propNode = prop === 'cup' ? <Cup /> : prop === 'phone' ? <Phone /> : null;
-  const hand = classic ? INK : skin;
+  const hand = skin;
 
   return (
     <group position={position} rotation={[0, rotY, 0]} scale={scale}>
@@ -390,7 +395,9 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
       <group position={[0, bodyY + bob, 0]} rotation={[0, 0, sway * 0.3]}>
         <Leg side={-1} hip={lL.hip} knee={lL.knee} color={pants} shoe={look.shoes} />
         <Leg side={1} hip={rL.hip} knee={rL.knee} color={pants} shoe={look.shoes} />
-        <Part geo={<capsuleGeometry args={[0.24, 0.34, 8, 16]} />} c={look.shirt} r={0.24} p={[0, 0.93, 0]} />
+        <Part geo={<sphereGeometry args={[0.235, 20, 12]} />} c={pants} r={0.235} p={[0, 0.7, 0]} s={[1, 0.5, 0.95]} />
+        <Part geo={<cylinderGeometry args={[0.24, 0.245, 0.42, 22, 1, true]} />} c={look.shirt} r={0.24} p={[0, 0.89, 0]} />
+        <Part geo={<sphereGeometry args={[0.24, 22, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />} c={look.shirt} r={0.24} p={[0, 1.1, 0]} s={[1, 0.72, 1]} />
         {look.vest && <Part geo={<capsuleGeometry args={[0.245, 0.26, 8, 16, 1]} />} c={look.vest} r={0.245} p={[0, 0.95, 0.01]} s={[1.02, 1, 1.02]} line={0.012} />}
         {look.tie && (
           <mesh position={[0, 0.98, 0.247]}>
@@ -400,21 +407,40 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
         )}
         {look.hoodie && (
           <>
-            <Part geo={<torusGeometry args={[0.2, 0.07, 10, 20]} />} c={look.shirt} r={0.07} p={[0, 1.24, -0.12]} rot={[0.4, 0, 0]} />
-            <mesh position={[-0.06, 1.08, 0.238]}>
-              <boxGeometry args={[0.025, 0.2, 0.02]} />
-              <meshBasicMaterial color="#fff" />
+            {/* hood bunched behind the neck */}
+            <Part geo={<sphereGeometry args={[0.2, 20, 14]} />} c={look.shirt} r={0.2} p={[0, 1.24, -0.17]} s={[1.15, 0.7, 0.75]} line={0.018} />
+            {/* collar ring */}
+            <Part geo={<torusGeometry args={[0.15, 0.05, 10, 24]} />} c={shade(look.shirt)} r={0.05} p={[0, 1.235, 0.0]} rot={[Math.PI / 2 - 0.15, 0, 0]} line={0.012} />
+            {/* drawstrings */}
+            {[-1, 1].map((sd) => (
+              <group key={sd} position={[sd * 0.06, 1.12, 0.228]} rotation={[0.1, 0, sd * 0.1]}>
+                <mesh position={[0, -0.06, 0]}>
+                  <cylinderGeometry args={[0.012, 0.012, 0.14, 6]} />
+                  <meshBasicMaterial color="#f6f3ea" />
+                </mesh>
+                <mesh position={[0, -0.13, 0]}>
+                  <sphereGeometry args={[0.016, 8, 6]} />
+                  <meshBasicMaterial color="#f6f3ea" />
+                </mesh>
+              </group>
+            ))}
+            {/* kangaroo pocket */}
+            <mesh position={[0, 0.83, 0]}>
+              <cylinderGeometry args={[0.249, 0.249, 0.15, 24, 1, true, -0.66, 1.32]} />
+              <meshBasicMaterial color={INK} side={THREE.DoubleSide} />
             </mesh>
-            <mesh position={[0.06, 1.08, 0.238]}>
-              <boxGeometry args={[0.025, 0.2, 0.02]} />
-              <meshBasicMaterial color="#fff" />
+            <mesh position={[0, 0.83, 0]}>
+              <cylinderGeometry args={[0.2505, 0.2505, 0.13, 24, 1, true, -0.62, 1.24]} />
+              <Toon c={shade(look.shirt)} />
             </mesh>
+            {/* ribbed waistband */}
+            <Part geo={<cylinderGeometry args={[0.243, 0.243, 0.07, 24]} />} c={shade(look.shirt)} r={0.243} p={[0, 0.715, 0]} line={0.01} cast={false} />
           </>
         )}
         {look.chestLogo && <HookBadge />}
         {look.apron && <Part geo={<boxGeometry args={[0.36, 0.56, 0.02]} />} c={look.apron} r={0.1} p={[0, 0.86, 0.245]} line={0.01} />}
-        <Arm side={-1} rx={lA.rx} rz={lA.rz} color={look.shirt} hand={hand} />
-        <Arm side={1} rx={rA.rx} rz={rA.rz} color={look.shirt} hand={hand} prop={propNode} />
+        <Arm side={-1} rx={lA.rx} rz={lA.rz} color={look.shirt} hand={hand} cuff={look.hoodie ? shade(look.shirt) : undefined} />
+        <Arm side={1} rx={rA.rx} rz={rA.rz} color={look.shirt} hand={hand} prop={propNode} cuff={look.hoodie ? shade(look.shirt) : undefined} />
         {/* neck + head */}
         {!classic && <Part geo={<cylinderGeometry args={[0.08, 0.09, 0.16, 12]} />} c={skin} r={0.08} p={[0, 1.31, 0]} />}
         <group position={[0, 1.58, 0]} rotation={[nod * Math.sin(t * 14) - (classic ? 0 : 0.04), 0, sway]}>
