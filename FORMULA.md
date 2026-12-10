@@ -1,0 +1,43 @@
+# BUFFNERF episode formula
+
+Every script follows this structure, whether a person or the autopilot writes it. It comes from breaking down top "What If" animated stories, measured from a real reference episode: one narrator, about 160–190 words a minute, around 10 minutes.
+
+## What makes a topic work
+- **A power that ticks up over time:** every night, every day, every loss. The counter *is* the story.
+- **A real fact at every step.** Each upgrade is tied to something true about the body, the brain or the world.
+- **A natural finish line:** night 100, level 100, light speed. Reaching it ends the episode. **No Part 2s.** Every episode is complete.
+- **A catch that arrives late**, after the fun. Roughly 60% wonder and 40% worry.
+
+Score topics 1–5 on each of these, plus "would someone click this thumbnail?". Only make topics that average 4 or higher.
+
+## The 10 beats (target times for a 10-minute episode)
+1. **Cold open at the scariest moment (0:00–0:30).** Show the counter at its peak and the stakes. End with: "Let's rewind to day one."
+2. **Normal life (0:30–1:00).** Three small, relatable weaknesses (can't open a ketchup packet, can't do a pull-up, out of breath on stairs). Each one pays off later.
+3. **First tick (1:00–2:00).** The first upgrade fixes weakness #1. Then: "And here's the crazy part…" and a real fact.
+4. **The rules (2:00–3:00).** Test the power, find what counts and what doesn't. A myth-buster: "Most people think X. Wrong."
+5. **The fun part (3:00–5:30), the longest stretch.** Bigger upgrade each step, each with a fact, each shown off in front of the friend character. Pay off weaknesses #2 and #3.
+6. **The turn (~5:30).** A visible change, or a door that closes. Wonder becomes worry.
+7. **Trying to stop it or fix it, and failing (6:00–7:30).** Funny, relatable attempts.
+8. **Climax: back to the cold open (7:30–9:00), with a twist.** The expected outcome doesn't happen. Real science explains something better ("We get it completely backwards…").
+9. **Warm ending (9:00–9:40).** Resolve the friend relationship, plus one callback joke, plus a real-world takeaway line.
+10. **Comment question about the story (9:40–10:00).** "Which level would you stop at?" Never "comment for Part 2."
+
+## Voice
+- **One narrator (Jay)** tells everything, in second person and present tense: "You sit up. Something feels weirdly quiet."
+- Other characters' lines are *quoted by the narrator*: "'Bro,' Dex laughs, 'you just got folded by Pip.'"
+- Specific and sensory, never vague. Short sentences. One idea per sentence.
+- Facts are delivered conversationally ("And here's the crazy part, that's actually real."), about one every 45–60 seconds, each with a source in `sources`.
+
+## Visual rules
+- **Never cut to a text card for a fact.** Show it: a zoom bubble, a mini diagram, a crowd shot with people circled, a small pinned tag.
+- One counter panel (top-right) tracks the story's number with a progress bar to the finish line.
+- Mood lighting follows the story: warm day, golden hour, deep blue night.
+- Full-screen cards only for the title and very short chapter stings (no narration over them).
+
+## Ending checklist
+- [ ] The counter reaches the finish line.
+- [ ] The cold-open moment is resolved.
+- [ ] All three normal-life weaknesses paid off.
+- [ ] One callback joke.
+- [ ] One takeaway the viewer can use in real life.
+- [ ] A comment question about a choice inside the story.
