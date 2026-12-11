@@ -191,7 +191,7 @@ export const CellMorning: React.FC = () => {
       </mesh>
       <Glow p={[0.6, 2.45, -2.3]} c="#ffcf8a" size={2.0} o={0.5} />
       {/* bunk bed */}
-      {[0.35, 1.45].map((y, i) => (
+      {[0.25, 1.45].map((y, i) => (
         <group key={i}>
           <B p={[-2.15, y, -1.2]} s={[1.0, 0.07, 2.1]} c="#3b4258" />
           <B p={[-2.15, y + 0.09, -1.2]} s={[0.92, 0.12, 2.0]} c="#f1ebdd" />
@@ -306,7 +306,7 @@ export const StyleFrameEp01: React.FC = () => {
         <directionalLight position={[0.8, 4.5, -5]} intensity={1.6} color="#ffc98a" castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-camera-left={-6} shadow-camera-right={6} shadow-camera-top={6} shadow-camera-bottom={-6} shadow-radius={8} />
         <directionalLight position={[3, 3, 4]} intensity={0.45} color="#cfd8ff" />
         <CellMorning />
-        <Character look={dex} position={[-1.95, 0, -0.45]} rotY={0.95} mood="shocked" pose="sit" gaze={[0.6, 0.1]} />
+        <Character look={dex} position={[-1.78, 0, -0.75]} rotY={1.35} mood="shocked" pose="sit" seat={0.47} gaze={[0.2, 0.1]} />
         <Character look={HERO} position={[0.2, 0, -0.45]} rotY={0.25} mood="shocked" pose="holdUp" prop={"packet" as any} gaze={[0.5, 0.2]} />
       </ThreeCanvas>
       <FilmLook />

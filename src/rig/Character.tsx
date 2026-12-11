@@ -27,7 +27,7 @@ export type Look = {
   shoes?: string;
 };
 
-export type CharProps = {
+export type CharProps = { seat?: number; /** height of the seat surface for sitting poses (default 0.45) */
   look: Look;
   mood?: Mood;
   pose?: Pose;
@@ -380,7 +380,7 @@ const HookBadge = () => {
   );
 };
 
-export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = 'stand', position = [0, 0, 0], rotY = 0, scale = 1, gaze = [0, 0], prop = null, t = 0, blink = false, talk = 0, gesture = 0, k = 0}) => {
+export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = 'stand', position = [0, 0, 0], rotY = 0, scale = 1, gaze = [0, 0], prop = null, t = 0, blink = false, talk = 0, gesture = 0, k = 0, seat = 0.45}) => {
   const f = FACE[mood];
   const classic = RIG.soft || !look.skin;
   const skin = RIG.soft ? '#0d0d12' : look.skin ?? HERO_HEAD;
@@ -415,7 +415,7 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
   if (pose === 'sit') {
     lL = {hip: -1.5, knee: 1.5};
     rL = {hip: -1.5, knee: 1.5};
-    bodyY = -0.17;
+    bodyY = -0.17 + (seat - 0.45);
     lA = {rx: -0.6, rz: -0.1};
     rA = {rx: prop ? -1.1 : -0.6, rz: 0.1};
     sway *= 0.5;
