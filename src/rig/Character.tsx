@@ -62,7 +62,7 @@ const toonGrad = () => {
 /** Rig style. 'clean' = no ink outlines, slimmer limbs, soft shading (the look of the reference channel). Set per episode before rendering. */
 export const RIG = {clean: false, soft: false};
 const shade = (c: string, k = 0.86) => new THREE.Color(c).multiplyScalar(k).getStyle();
-const Toon = ({c}: {c: string}) => (RIG.clean ? <meshStandardMaterial color={c} roughness={RIG.soft ? 1 : 0.85} metalness={0} /> : <meshToonMaterial color={c} gradientMap={toonGrad()} />);
+const Toon = ({c}: {c: string}) => (RIG.soft ? <meshBasicMaterial color={c} toneMapped={false} /> : RIG.clean ? <meshStandardMaterial color={c} roughness={RIG.soft ? 1 : 0.85} metalness={0} /> : <meshToonMaterial color={c} gradientMap={toonGrad()} />);
 
 /** A shaded part with an ink outline (inverted hull). r = the part's rough radius, so the line has an even width. */
 const Part: React.FC<{geo: React.ReactNode; c: string; r: number; p?: [number, number, number]; rot?: [number, number, number]; s?: [number, number, number]; line?: number; cast?: boolean}> = ({geo, c, r, p = [0, 0, 0], rot = [0, 0, 0], s = [1, 1, 1], line = 0.022, cast = true}) => {
@@ -383,7 +383,7 @@ const HookBadge = () => {
 export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = 'stand', position = [0, 0, 0], rotY = 0, scale = 1, gaze = [0, 0], prop = null, t = 0, blink = false, talk = 0, gesture = 0, k = 0}) => {
   const f = FACE[mood];
   const classic = RIG.soft || !look.skin;
-  const skin = RIG.soft ? '#1a1a20' : look.skin ?? HERO_HEAD;
+  const skin = RIG.soft ? '#0d0d12' : look.skin ?? HERO_HEAD;
   const hairC = RIG.soft ? '#17161d' : look.hairColor ?? look.buns ?? '#2a1a12';
   const pants = look.pants ?? '#2b2f45';
   let lA = {rx: 0.05, rz: -0.18};
@@ -569,7 +569,7 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
         {look.hoodie && (
           <>
             {/* hood bunched behind the neck */}
-            <Part geo={<sphereGeometry args={[0.2, 20, 14]} />} c={look.shirt} r={0.2} p={RIG.soft ? [0, 1.3, -0.2] : [0, 1.24, -0.17]} s={RIG.soft ? [1.25, 0.85, 0.95] : [1.15, 0.7, 0.75]} line={0.018} />
+            <Part geo={<sphereGeometry args={[0.2, 20, 14]} />} c={RIG.soft ? shade(look.shirt) : look.shirt} r={0.2} p={RIG.soft ? [0, 1.3, -0.2] : [0, 1.24, -0.17]} s={RIG.soft ? [1.25, 0.85, 0.95] : [1.15, 0.7, 0.75]} line={0.018} />
             {/* collar ring */}
             <Part geo={<torusGeometry args={[0.15, 0.05, 10, 24]} />} c={shade(look.shirt)} r={0.05} p={[0, 1.235, 0.0]} rot={[Math.PI / 2 - 0.15, 0, 0]} line={0.012} />
             {/* drawstrings */}
