@@ -10,7 +10,7 @@ tl = json.load(open(os.path.join(ep_dir, 'build', f'timeline-{tag}.json')))
 FPS = tl['fps']
 total = tl['total'] / FPS
 # SFX sit well under the voice: they are seasoning, never louder than the narrator
-VOL = {'pop': 0.25, 'whoosh': 0.25, 'shrink': 0.45, 'nerf': 0.35, 'buff': 0.25, 'bump': 0.45, 'gasp': 0.3, 'tick': 0.18, 'stamp': 0.35, 'ding': 0.55}
+VOL = {'pop': 0.25, 'whoosh': 0.25, 'shrink': 0.45, 'nerf': 0.35, 'buff': 0.25, 'bump': 0.45, 'gasp': 0.3, 'tick': 0.18, 'stamp': 0.35, 'ding': 0.55, 'ding2': 0.55, 'ding3': 0.6}
 
 inputs, filters, voice, sfx = [], [], [], []
 def add(p):

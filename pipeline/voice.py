@@ -27,7 +27,7 @@ timing_path = os.path.join(ep_dir, 'timing.json')
 MODEL = ep.get('voiceModel', 'eleven_v3')
 CHUNK = 1100  # characters per take
 SR = 44100
-DING = re.compile(r'\bding\b[.,!?]*', re.I)
+DING = re.compile(r'(?<!\bno )\bding\b[.,!?]*', re.I)
 DING_GAP = 0.8  # seconds of silence per chime
 FADE = int(0.008 * SR)
 
@@ -141,8 +141,8 @@ for take in takes:
             continue
         if cut is None:  # a line that is only dings
             k = len(marks)
-            seg = np.zeros(int(DING_GAP * SR * k), dtype=np.float32)
-            words = [{'w': 'Ding.', 's': round(0.05 + i * DING_GAP, 3), 'e': round(0.6 + i * DING_GAP, 3), 'sfx': 'ding'} for i in range(k)]
+            seg = np.zeros(int((DING_GAP + 0.45 * (k - 1)) * SR), dtype=np.float32)
+            words = [{'w': 'Ding.', 's': round(0.05 + i * 0.45, 3), 'e': round(0.5 + i * 0.45, 3), 'sfx': 'ding'} for i in range(k)]
         else:
             s0, s1 = cut
             seg = faded(audio[int(s0 * SR):int(s1 * SR)])
@@ -163,7 +163,13 @@ for take in takes:
             if w:
                 words.append({'w': w, 's': round(ws - s0, 3), 'e': round(we - s0, 3), 'c': wc - a})
             # cut a silent gap into the audio at each ding, latest first so earlier offsets stay valid
+            same = {}
+            for mk in marks:
+                same[mk] = same.get(mk, 0) + 1
+            done = {}
             for mk in sorted(marks, reverse=True):
+                done[mk] = done.get(mk, 0) + 1
+                gap = DING_GAP if done[mk] == same[mk] else 0.45
                 if mk >= len(clean):
                     at = len(seg) / SR
                 elif mk == 0:
@@ -173,11 +179,11 @@ for take in takes:
                     prvw = [x for x in words if x['c'] < mk]
                     at = ((prvw[-1]['e'] if prvw else 0) + (nxtw['s'] if nxtw else len(seg) / SR)) / 2
                 i0 = int(at * SR)
-                seg = np.concatenate([seg[:i0], np.zeros(int(DING_GAP * SR), dtype=np.float32), seg[i0:]])
+                seg = np.concatenate([seg[:i0], np.zeros(int(gap * SR), dtype=np.float32), seg[i0:]])
                 for x in words:
                     if x['s'] >= at:
-                        x['s'] = round(x['s'] + DING_GAP, 3)
-                        x['e'] = round(x['e'] + DING_GAP, 3)
+                        x['s'] = round(x['s'] + gap, 3)
+                        x['e'] = round(x['e'] + gap, 3)
                 words.append({'w': 'Ding.', 's': round(at + 0.05, 3), 'e': round(at + 0.6, 3), 'sfx': 'ding', 'c': mk})
             words.sort(key=lambda x: x['s'])
             for x in words:

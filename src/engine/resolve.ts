@@ -165,7 +165,10 @@ export const resolve = (ep: Episode, timing?: Timing): Timeline => {
     t += lineDur;
   });
   tl.total = t;
-  const dings = tl.sfx.filter((x) => x.tag === 'ding').map((x) => x.f);
+  // a quick run of chimes climbs in pitch: ding, ding2, ding3
+  const run = tl.sfx.filter((x) => x.tag === 'ding').sort((a, b) => a.f - b.f);
+  run.forEach((x, i) => { if (i && x.f - run[i - 1].f < 30) { const k = Math.min(3, (run[i - 1].tag === 'ding' ? 1 : +run[i - 1].tag.slice(4)) + 1); x.tag = 'ding' + k; } });
+  const dings = run.map((x) => x.f);
   tl.sfx = tl.sfx.filter((x) => !(x.tag === 'buff' && dings.some((d) => Math.abs(d - x.f) < 8)));
   tl.sfx.sort((a, b) => a.f - b.f);
   return tl;
