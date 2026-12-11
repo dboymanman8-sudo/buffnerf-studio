@@ -17,7 +17,7 @@ CAST = {
     'hammer': {'look': jump('#d9a77c', 'buzz', '#6b4a2b', beard=True, glasses=True)},
     'big': {'look': jump('#c68642', 'spiky', '#2a1a10'), 'scale': 1.2},
 }
-JAY = 'lY7NgNv4OcVdRnP16zq8'
+JAY = 'tMvyQtpCVQ0DkixuYm6J'
 
 def C(id, mark, face=None, mood=None, pose=None, walkTo=None, gaze=None):
     d = {'id': id, 'mark': mark}

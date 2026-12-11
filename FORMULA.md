@@ -23,7 +23,8 @@ Score topics 1–5 on each of these, plus "would someone click this thumbnail?".
 10. **Comment question about the story (9:40–10:00).** "Which level would you stop at?" Never "comment for Part 2."
 
 ## Voice
-- **One narrator (Jay)** tells everything, in second person and present tense: "You sit up. Something feels weirdly quiet."
+- **Never voice sound words.** "Ding" in a script is never spoken: the voice step leaves a short gap and a level-up chime plays there, with the caption and DING stamp timed to it.
+- **One narrator (Asher, ElevenLabs voice `tMvyQtpCVQ0DkixuYm6J`, model `eleven_v3`)** tells everything, in second person and present tense: "You sit up. Something feels weirdly quiet."
 - Other characters' lines are *quoted by the narrator*: "'Bro,' Dex laughs, 'you just got folded by Pip.'"
 - Specific and sensory, never vague. Short sentences. One idea per sentence.
 - Facts are delivered conversationally ("And here's the crazy part, that's actually real."), about one every 45–60 seconds, each with a source in `sources`.

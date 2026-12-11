@@ -160,9 +160,13 @@ export const resolve = (ep: Episode, timing?: Timing): Timeline => {
       tl.shots.push(ts);
     });
     (line.sfx ?? []).forEach((x) => tl.sfx.push({f: t + atFrame(x.at, line, words, lineDur), tag: x.tag}));
+    // chimes left in the narration by the voice step ("ding" is never spoken)
+    (words as {w: string; s: number; sfx?: string}[]).forEach((w) => w.sfx && tl.sfx.push({f: t + Math.round(LEAD + w.s * FPS), tag: w.sfx}));
     t += lineDur;
   });
   tl.total = t;
+  const dings = tl.sfx.filter((x) => x.tag === 'ding').map((x) => x.f);
+  tl.sfx = tl.sfx.filter((x) => !(x.tag === 'buff' && dings.some((d) => Math.abs(d - x.f) < 8)));
   tl.sfx.sort((a, b) => a.f - b.f);
   return tl;
 };
