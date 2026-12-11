@@ -63,3 +63,7 @@ Every episode uses `style: 'soft'` and the same visual grammar, taken from the r
 **Supplied per episode:** topic and its catch, the counter's two stats, 5–6 locations from the kit (at most one new room), one recurring friend, 6–8 sourced facts, 8–10 cutaway diagrams.
 
 **Never:** a grey-hoodie hero, the reference channel's own characters, navy-and-white UI panels, or "Part 2" endings.
+
+**The friend:** one recurring friend per episode with a signature look no extra ever shares: a coloured accessory (Dex: teal beanie) plus a different outfit cut (Dex: white tank, jumpsuit tied at the waist). Must be spottable in a wide crowd shot at a glance.
+
+**Hero expressions:** mouth closed by default (neutral line, happy smile, smug smirk). Open mouth only for real shock, a few beats per episode, or while a character is speaking.
