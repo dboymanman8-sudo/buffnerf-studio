@@ -71,7 +71,7 @@ const toonGrad = () => {
   return gradient;
 };
 /** Rig style. 'clean' = no ink outlines, slimmer limbs, soft shading (the look of the reference channel). Set per episode before rendering. */
-export const RIG = {clean: false, soft: false};
+export const RIG = {clean: false, soft: false, skinTones: false};
 const shade = (c: string, k = 0.86) => new THREE.Color(c).multiplyScalar(k).getStyle();
 const Toon = ({c}: {c: string}) => (RIG.soft ? <meshBasicMaterial color={c} toneMapped={false} /> : RIG.clean ? <meshStandardMaterial color={c} roughness={RIG.soft ? 1 : 0.85} metalness={0} /> : <meshToonMaterial color={c} gradientMap={toonGrad()} />);
 
@@ -461,7 +461,9 @@ const HookBadge = () => {
 export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = 'stand', position = [0, 0, 0], rotY = 0, scale = 1, gaze = [0, 0], prop = null, t = 0, blink = false, talk = 0, gesture = 0, k = 0, seat = 0.45, face = 'small'}) => {
   const f = look.old ? {...FACE[mood], lid: Math.max(FACE[mood].lid, 0.32)} : FACE[mood];
   const classic = RIG.soft || !look.skin;
-  const skin = RIG.soft ? '#0d0d12' : look.skin ?? HERO_HEAD;
+  const toned = RIG.soft && RIG.skinTones && !!look.skin; // soft style, but a human skin tone instead of the black head
+  const skin = toned ? look.skin! : RIG.soft ? '#0d0d12' : look.skin ?? HERO_HEAD;
+  const face2d = classic && !toned;
   const hairC = RIG.soft ? '#17161d' : look.hairColor ?? look.buns ?? '#2a1a12';
   const pants = look.pants ?? '#2b2f45';
   let lA = {rx: 0.05, rz: -0.18};
@@ -752,9 +754,9 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
               )}
             </>
           )}
-          <Eye big={face === 'big' || !!look.mc} iris={look.mc && RIG.soft ? '#2fbfb0' : undefined} x={RIG.soft ? -0.12 : -0.15} f={f} gaze={gaze} blink={blink} sparkle={look.sparkle} lidColor={skin} browColor={classic ? INK : hairC} classic={classic} />
-          <Eye big={face === 'big' || !!look.mc} iris={look.mc && RIG.soft ? '#2fbfb0' : undefined} x={RIG.soft ? 0.12 : 0.15} f={f} gaze={gaze} blink={blink} sparkle={look.sparkle} lidColor={skin} browColor={classic ? INK : hairC} classic={classic} />
-          <group scale={RIG.soft ? (face === 'big' ? 0.62 : 0.72) : 1} position={[0, RIG.soft ? (face === 'big' ? -0.075 : -0.05) : 0, RIG.soft ? (face === 'big' ? 0.16 : 0.12) : 0]}><Mouth kind={f.mouth} talk={talk} classic={classic} /></group>
+          <Eye big={face === 'big' || !!look.mc} iris={look.mc && RIG.soft ? '#2fbfb0' : undefined} x={RIG.soft ? -0.12 : -0.15} f={f} gaze={gaze} blink={blink} sparkle={look.sparkle} lidColor={skin} browColor={classic ? INK : hairC} classic={face2d} />
+          <Eye big={face === 'big' || !!look.mc} iris={look.mc && RIG.soft ? '#2fbfb0' : undefined} x={RIG.soft ? 0.12 : 0.15} f={f} gaze={gaze} blink={blink} sparkle={look.sparkle} lidColor={skin} browColor={classic ? INK : hairC} classic={face2d} />
+          <group scale={RIG.soft ? (face === 'big' ? 0.62 : 0.72) : 1} position={[0, RIG.soft ? (face === 'big' ? -0.075 : -0.05) : 0, RIG.soft ? (face === 'big' ? 0.16 : 0.12) : 0]}><Mouth kind={f.mouth} talk={talk} classic={face2d} /></group>
           {mood === 'crying' && (
             <>
               <mesh position={[-0.17, -0.12, 0.37]} scale={[0.035, 0.06, 0.03]}>
@@ -773,10 +775,10 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
               {[-1, 1].map((sd) => (
                 <mesh key={sd} position={[sd * (RIG.soft ? 0.12 : 0.15), 0.07, surfZ(RIG.soft ? 0.12 : 0.15, 0.07, RIG.soft ? 0.06 : 0.07)]}>
                   <torusGeometry args={[RIG.soft ? 0.098 : 0.125, RIG.soft ? 0.013 : 0.016, 8, 28]} />
-                  <meshBasicMaterial color={classic ? '#ffffff' : INK} />
+                  <meshBasicMaterial color={face2d ? '#ffffff' : INK} />
                 </mesh>
               ))}
-              {RIG.soft && <mesh position={[0, 0.08, surfZ(0, 0.08, 0.06)]}><boxGeometry args={[0.05, 0.012, 0.01]} /><meshBasicMaterial color="#ffffff" /></mesh>}
+              {RIG.soft && <mesh position={[0, 0.08, surfZ(0, 0.08, 0.06)]}><boxGeometry args={[0.05, 0.012, 0.01]} /><meshBasicMaterial color={face2d ? "#ffffff" : INK} /></mesh>}
             </>
           )}
           {look.old && RIG.soft && (
@@ -784,13 +786,13 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
               {[0.24, 0.29, 0.34].map((y, i) => (
                 <mesh key={i} position={[0, y - 0.05, surfZ(0, y, 0.004) - 0.03]} rotation={[-0.55 - i * 0.12, 0, 0]}>
                   <torusGeometry args={[0.15 - i * 0.02, 0.012, 6, 24, 1.7]} />
-                  <meshBasicMaterial color="#b9b6c4" />
+                  <meshBasicMaterial color={toned ? shade(skin) : "#b9b6c4"} />
                 </mesh>
               ))}
               {[-1, 1].map((sd) => (
                 <mesh key={'c' + sd} position={[sd * 0.25, -0.12, surfZ(0.25, -0.12, 0.003)]} rotation={[0, sd * 0.6, sd * 0.5]}>
                   <boxGeometry args={[0.012, 0.1, 0.004]} />
-                  <meshBasicMaterial color="#b9b6c4" />
+                  <meshBasicMaterial color={toned ? shade(skin) : "#b9b6c4"} />
                 </mesh>
               ))}
             </>
@@ -810,7 +812,7 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
           {look.scar && (
             <mesh position={[-0.13, 0.08, surfZ(0.13, 0.08, 0.075)]} rotation={[0, -0.3, 0.6]}>
               <boxGeometry args={[0.022, 0.3, 0.01]} />
-              <meshBasicMaterial color="#e9e4f5" />
+              <meshBasicMaterial color={toned ? shade(skin) : "#e9e4f5"} />
             </mesh>
           )}
           {look.toothpick && (

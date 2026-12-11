@@ -1,4 +1,5 @@
 // Template test frame: the soft style in a fully dressed room, with the template's overlays.
+import {getInputProps} from 'remotion';
 import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
@@ -182,6 +183,7 @@ const ThoughtPic: React.FC<{x: number; y: number}> = ({x, y}) => (
 export const StyleFrame: React.FC = () => {
   RIG.soft = true;
   RIG.clean = true;
+  RIG.skinTones = (getInputProps() as any).skin === true;
   if (!useFonts()) return null;
   return (
     <AbsoluteFill style={{background: '#1d1a45'}}>
@@ -220,6 +222,7 @@ const CamCell: React.FC = () => {
 export const StyleFrameEp01: React.FC = () => {
   RIG.soft = true;
   RIG.clean = true;
+  RIG.skinTones = (getInputProps() as any).skin === true;
   if (!useFonts()) return null;
   const dex = {shirt: '#FF8A3D', pants: '#FF8A3D', skin: '#5a3a22', hair: 'curly' as const, hairColor: '#111111'};
   return (

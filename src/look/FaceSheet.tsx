@@ -1,4 +1,5 @@
 // Face options for the hero + the friend's signature look next to background extras.
+import {getInputProps} from 'remotion';
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
@@ -27,7 +28,7 @@ export const DEX: Look = {shirt: '#FF8A3D', pants: '#FF8A3D', skin: '#5a3a22', h
 const EXTRA = (hair: any): Look => ({shirt: '#FF8A3D', pants: '#FF8A3D', skin: '#c68642', hair});
 const L: React.CSSProperties = {position: 'absolute', left: 30, fontFamily: 'Mont, sans-serif', fontWeight: 800, fontSize: 30, color: '#16181f'};
 export const FaceSheet: React.FC = () => {
-  RIG.soft = true; RIG.clean = true;
+  RIG.soft = true; RIG.clean = true; RIG.skinTones = (getInputProps() as any).skin === true;
   if (!useFonts()) return null;
   return (
     <AbsoluteFill style={{background: 'linear-gradient(180deg,#fdf3e1,#efdcc0)'}}>
@@ -58,7 +59,7 @@ const MC: Look = {...HERO, bandage: true};
 const OLD: Look = {...HERO, mc: false};
 const MOODS2: Mood[] = ['confident', 'happy', 'smug', 'angry', 'worried', 'shocked'];
 export const MCSheet: React.FC = () => {
-  RIG.soft = true; RIG.clean = true;
+  RIG.soft = true; RIG.clean = true; RIG.skinTones = (getInputProps() as any).skin === true;
   if (!useFonts()) return null;
   return (
     <AbsoluteFill style={{background: 'linear-gradient(180deg,#fdf3e1,#efdcc0)'}}>
@@ -102,7 +103,7 @@ const CamHeads: React.FC = () => {
   return null;
 };
 export const HairSheet: React.FC = () => {
-  RIG.soft = true; RIG.clean = true;
+  RIG.soft = true; RIG.clean = true; RIG.skinTones = (getInputProps() as any).skin === true;
   if (!useFonts()) return null;
   const opts: [string, Look][] = [
     ['Old', {...HERO, mc: false}],
@@ -140,7 +141,7 @@ const CamClose: React.FC = () => {
   return null;
 };
 export const MCLineup: React.FC = () => {
-  RIG.soft = true; RIG.clean = true;
+  RIG.soft = true; RIG.clean = true; RIG.skinTones = (getInputProps() as any).skin === true;
   if (!useFonts()) return null;
   return (
     <AbsoluteFill style={{background: 'linear-gradient(180deg,#e8d9bf,#cdbb9c)'}}>
@@ -179,7 +180,7 @@ const CamCast: React.FC = () => {
   return null;
 };
 export const CastSheet: React.FC = () => {
-  RIG.soft = true; RIG.clean = true;
+  RIG.soft = true; RIG.clean = true; RIG.skinTones = (getInputProps() as any).skin === true;
   if (!useFonts()) return null;
   const row: [string, Look, number, any, Mood][] = [
     ['YOU', HERO, 1, 'stand', 'happy'],
@@ -210,7 +211,7 @@ const CamRun: React.FC = () => {
   return null;
 };
 export const RunSheet: React.FC = () => {
-  RIG.soft = true; RIG.clean = true;
+  RIG.soft = true; RIG.clean = true; RIG.skinTones = (getInputProps() as any).skin === true;
   if (!useFonts()) return null;
   return (
     <AbsoluteFill style={{background: 'linear-gradient(180deg,#efe2c8,#d6c3a1)'}}>
