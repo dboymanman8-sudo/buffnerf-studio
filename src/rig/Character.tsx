@@ -102,8 +102,8 @@ const Eye: React.FC<{x: number; f: (typeof FACE)['neutral']; gaze: [number, numb
   const lid = blink ? 1 : f.lid;
   const side = Math.sign(x);
   const z = classic ? surfZ(x, ey, -0.03) : surfZ(x, ey, -0.012);
-  const ew = classic ? 0.11 : 0.095;
-  const eh = classic ? 0.15 : 0.12;
+  const ew = RIG.soft ? 0.072 : classic ? 0.11 : 0.095;
+  const eh = RIG.soft ? 0.092 : classic ? 0.15 : 0.12;
   // Classic black head: brows sit on the white of the eye. Skin heads: dark brows above the eye.
   const browY = classic ? 0.12 + f.browY : eh + 0.07 + f.browY;
   const browZ = classic ? z + 0.045 : surfZ(x, ey + browY, 0.012);
@@ -120,12 +120,12 @@ const Eye: React.FC<{x: number; f: (typeof FACE)['neutral']; gaze: [number, numb
         </mesh>
       )}
       {lid < 0.98 && (
-        <mesh position={[gaze[0] * 0.03, gaze[1] * 0.035 - 0.01, z + 0.058]} scale={[0.05 * f.pupil, 0.06 * f.pupil, 0.02]}>
+        <mesh position={[gaze[0] * (RIG.soft ? 0.02 : 0.03), gaze[1] * 0.025 - 0.01, z + (RIG.soft ? 0.05 : 0.058)]} scale={RIG.soft ? [0.034 * f.pupil, 0.042 * f.pupil, 0.02] : [0.05 * f.pupil, 0.06 * f.pupil, 0.02]}>
           <sphereGeometry args={[1, 16, 12]} />
           <meshBasicMaterial color={INK} />
         </mesh>
       )}
-      {(sparkle || !classic) && lid < 0.5 && (
+      {(sparkle || !classic) && !RIG.soft && lid < 0.5 && (
         <mesh position={[gaze[0] * 0.03 + 0.02, gaze[1] * 0.035 + 0.02, z + 0.07]}>
           <sphereGeometry args={[0.016, 10, 8]} />
           <meshBasicMaterial color="#ffffff" />
@@ -144,10 +144,10 @@ const Eye: React.FC<{x: number; f: (typeof FACE)['neutral']; gaze: [number, numb
             <meshBasicMaterial color={lidColor} />
           </mesh>
         ))}
-      <mesh position={[0, browY, browZ]} rotation={[classic ? -0.3 : -0.45, side * 0.25, -side * f.brow]}>
+      {!RIG.soft && <mesh position={[0, browY, browZ]} rotation={[classic ? -0.3 : -0.45, side * 0.25, -side * f.brow]}>
         <boxGeometry args={[classic ? 0.16 : 0.17, classic ? (RIG.clean ? 0.028 : 0.05) : 0.042, RIG.clean && classic ? 0.008 : 0.025]} />
         <meshBasicMaterial color={browColor} />
-      </mesh>
+      </mesh>}
     </group>
   );
 };
@@ -569,7 +569,7 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
         {look.hoodie && (
           <>
             {/* hood bunched behind the neck */}
-            <Part geo={<sphereGeometry args={[0.2, 20, 14]} />} c={look.shirt} r={0.2} p={[0, 1.24, -0.17]} s={[1.15, 0.7, 0.75]} line={0.018} />
+            <Part geo={<sphereGeometry args={[0.2, 20, 14]} />} c={look.shirt} r={0.2} p={RIG.soft ? [0, 1.34, -0.24] : [0, 1.24, -0.17]} s={RIG.soft ? [1.7, 1.25, 1.2] : [1.15, 0.7, 0.75]} line={0.018} />
             {/* collar ring */}
             <Part geo={<torusGeometry args={[0.15, 0.05, 10, 24]} />} c={shade(look.shirt)} r={0.05} p={[0, 1.235, 0.0]} rot={[Math.PI / 2 - 0.15, 0, 0]} line={0.012} />
             {/* drawstrings */}
@@ -632,9 +632,9 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
               )}
             </>
           )}
-          <Eye x={-0.15} f={f} gaze={gaze} blink={blink} sparkle={look.sparkle} lidColor={skin} browColor={classic ? INK : hairC} classic={classic} />
-          <Eye x={0.15} f={f} gaze={gaze} blink={blink} sparkle={look.sparkle} lidColor={skin} browColor={classic ? INK : hairC} classic={classic} />
-          <Mouth kind={f.mouth} talk={talk} classic={classic} />
+          <Eye x={RIG.soft ? -0.12 : -0.15} f={f} gaze={gaze} blink={blink} sparkle={look.sparkle} lidColor={skin} browColor={classic ? INK : hairC} classic={classic} />
+          <Eye x={RIG.soft ? 0.12 : 0.15} f={f} gaze={gaze} blink={blink} sparkle={look.sparkle} lidColor={skin} browColor={classic ? INK : hairC} classic={classic} />
+          <group scale={RIG.soft ? 0.72 : 1} position={[0, RIG.soft ? -0.05 : 0, RIG.soft ? 0.12 : 0]}><Mouth kind={f.mouth} talk={talk} classic={classic} /></group>
           {mood === 'crying' && (
             <>
               <mesh position={[-0.17, -0.12, 0.37]} scale={[0.035, 0.06, 0.03]}>
