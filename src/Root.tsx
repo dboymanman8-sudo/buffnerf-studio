@@ -1,4 +1,5 @@
 import {StyleTest} from './look/StyleTest';
+import {StyleFrame} from './look/StyleFrame';
 import {HeroTest} from './thumbs/HeroTest';
 import {ThumbEp01} from './thumbs/Ep01';
 import {Composition, Still} from 'remotion';
@@ -38,6 +39,7 @@ export const Root = () => (
     <Still id="NameBoard" component={NameBoard} width={1920} height={1080} />
     <Still id="Thumb" component={Thumb} width={1280} height={720} />
     <Still id="StyleTest" component={StyleTest} width={1920} height={1080} />
+    <Still id="StyleFrame" component={StyleFrame} width={1920} height={1080} />
     <Still id="HeroTest" component={HeroTest} width={1920} height={1280} />
     <Still id="ThumbEp01" component={ThumbEp01} width={1280} height={720} />
   </>

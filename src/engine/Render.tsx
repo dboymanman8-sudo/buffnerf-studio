@@ -423,7 +423,7 @@ const grain = () => {
   return GRAIN;
 };
 /** The soft-style finish: dark vignette, faint warm grade and moving film grain. */
-const FilmLook: React.FC = () => {
+export const FilmLook: React.FC = () => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{pointerEvents: 'none'}}>
