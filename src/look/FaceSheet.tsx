@@ -148,8 +148,8 @@ export const MCLineup: React.FC = () => {
         <CamLine />
         <ambientLight intensity={1} />
         <Character look={EXTRA('short')} position={[-2.7, 0, -0.6]} mood="neutral" rotY={0.3} />
-        <Character look={EXTRA('curly')} position={[-1.5, 0, -1.0]} mood="neutral" rotY={0.2} />
-        <Character look={DEX} position={[-1.1, 0, 0.3]} mood="happy" rotY={0.35} face="big" />
+        <Character look={{shirt: '#FF8A3D', pants: '#FF8A3D', skin: '#c68642', girl: true, hair: 'long'}} position={[-1.5, 0, -1.0]} mood="neutral" rotY={0.2} />
+        <Character look={DEX} position={[-1.1, 0, 0.3]} mood="happy" rotY={0.35} />
         <Character look={HERO} position={[0.35, 0, 0.5]} mood="happy" rotY={-0.15} />
         <Character look={EXTRA('buzz')} position={[1.6, 0, -0.8]} mood="neutral" rotY={-0.3} />
         <Character look={EXTRA('spiky')} position={[2.7, 0, -0.3]} mood="neutral" rotY={-0.4} />

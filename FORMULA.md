@@ -66,4 +66,6 @@ Every episode uses `style: 'soft'` and the same visual grammar, taken from the r
 
 **The friend:** one recurring friend per episode with a signature look no extra ever shares: a coloured accessory (Dex: teal beanie) plus a different outfit cut (Dex: white tank, jumpsuit tied at the waist). Must be spottable in a wide crowd shot at a glance.
 
+**Character look (keep it simple):** every character has the same plain white eyes with a small black pupil: no coloured irises, no highlights. Nobody has hair unless the character is a girl. Nobody wears shoes: legs end in plain dark feet. The MC is told apart by his yellow BUFFNERF hoodie only.
+
 **Hero expressions:** mouth closed by default (neutral line, happy smile, smug smirk). Open mouth only for real shock, a few beats per episode, or while a character is speaking.

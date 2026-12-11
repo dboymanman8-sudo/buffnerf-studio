@@ -28,6 +28,7 @@ export type Look = {
   beanie?: string; // knit hat colour: a friend's signature piece
   mc?: boolean | 'quiff' | 'cowlick' | 'spikes'; // main-character kit: signature hair + headphones
   bandage?: boolean; // cheek bandage
+  girl?: boolean; // only girls get hair in the soft style
   tank?: string; // tank top colour: jumpsuit top tied round the waist, bare arms
 };
 
@@ -145,7 +146,7 @@ const Eye: React.FC<{x: number; f: (typeof FACE)['neutral']; gaze: [number, numb
           <meshBasicMaterial color={INK} />
         </mesh>
       )}
-      {(sparkle || !classic) && (!RIG.soft || big) && lid < 0.5 && (
+      {(sparkle || !classic) && !RIG.soft && lid < 0.5 && (
         <mesh position={[gaze[0] * 0.03 + 0.02, gaze[1] * 0.035 + 0.02, z + 0.07]}>
           <sphereGeometry args={[0.016, 10, 8]} />
           <meshBasicMaterial color="#ffffff" />
@@ -756,7 +757,7 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
               </mesh>
             </>
           )}
-          {(!classic || (RIG.soft && look.skin)) && <HairMesh style={look.hair ?? 'short'} c={hairC} />}
+          {(RIG.soft ? !!look.girl : !classic) && <HairMesh style={look.hair ?? 'long'} c={hairC} />}
           {classic && look.buns && <HairMesh style="buns" c={look.buns} />}
           {look.mc && <MCHair style={typeof look.mc === 'string' ? look.mc : 'quiff'} c={RIG.soft ? '#262633' : hairC} />}
           {look.bandage && (
@@ -765,7 +766,7 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
               <mesh position={[0, 0, 0.002]}><planeGeometry args={[0.04, 0.04]} /><meshBasicMaterial color="#e3c9a8" /></mesh>
             </group>
           )}
-          {look.tuft && !look.mc && (
+          {look.tuft && !look.mc && !RIG.soft && (
             <group position={[0.04, 0.39, 0.05]}>
               <Part geo={<coneGeometry args={[0.07, 0.24, 12]} />} c={INK} r={0.07} p={[0, 0.07, 0]} rot={[0.35, 0, -0.35]} cast={false} line={0} />
               <Part geo={<coneGeometry args={[0.05, 0.16, 12]} />} c={INK} r={0.05} p={[-0.09, 0.03, 0.02]} rot={[0.2, 0, 0.5]} cast={false} line={0} />
