@@ -3,6 +3,7 @@ import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import {Cafe, Chair, L, Lamp, Plant, Sign, TABLES, Table, canvasTex} from '../set/Cafe';
 import {CellNight, Sky, Floodlights} from '../look/rooms';
+import {RIG} from '../rig/Character';
 
 export type Mark = {pos: [number, number]; face: number; y?: number}; // y: standing height (stairs, platforms) // face: radians, 0 = toward camera side (+z)
 export type Seat = {pos: [number, number]; face: number; chair?: string; stand?: boolean};
@@ -81,10 +82,12 @@ const Box: React.FC<{p: [number, number, number]; s: [number, number, number]; c
       <boxGeometry args={s} />
       <L c={c} />
     </mesh>
-    <mesh>
-      <boxGeometry args={[s[0] + 0.04, s[1] + 0.04, s[2] + 0.04]} />
-      <meshBasicMaterial color="#16121a" side={THREE.BackSide} />
-    </mesh>
+    {!RIG.soft && (
+      <mesh>
+        <boxGeometry args={[s[0] + 0.04, s[1] + 0.04, s[2] + 0.04]} />
+        <meshBasicMaterial color="#16121a" side={THREE.BackSide} />
+      </mesh>
+    )}
   </group>
 );
 const Window: React.FC<{z: number; x?: number}> = ({z}) => (

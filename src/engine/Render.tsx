@@ -106,11 +106,12 @@ const Scene: React.FC<{ts: TShot; ep: Episode; tl: Timeline; timing?: Timing}> =
   const lookTarget = lookId ? shot.cast.find((c) => c.id === lookId) : undefined;
   const lookPos = lookTarget ? castWorld(lookTarget) : undefined;
   return (
-    <ThreeCanvas width={width} height={height} style={{background: set.bg, filter: 'saturate(1.08) contrast(1.05)'}} gl={{antialias: true}} shadows>
+    <ThreeCanvas width={width} height={height} style={{background: set.bg, filter: RIG.soft ? 'saturate(0.9) contrast(0.9) brightness(1.05)' : 'saturate(1.08) contrast(1.05)'}} gl={{antialias: true}} shadows>
       <Cam cam={ts.cam!} t={tm} aspect={width / height} />
       {set.mood ? (
         <>
           <MoodLights mood={set.mood} sun={set.sun} />
+          {RIG.soft && <ambientLight intensity={set.mood === 'night' ? 0.45 : 0.55} color={set.mood === 'night' ? '#8a8fd8' : '#fff4e8'} />}
           {set.fog && <fog attach="fog" args={set.fog} />}
         </>
       ) : (
@@ -124,7 +125,7 @@ const Scene: React.FC<{ts: TShot; ep: Episode; tl: Timeline; timing?: Timing}> =
       <set.Component />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.006, -0.5]} receiveShadow>
         <planeGeometry args={[22, 18]} />
-        <shadowMaterial opacity={set.mood === 'night' ? 0.35 : 0.22} />
+        <shadowMaterial opacity={RIG.soft ? (set.mood === 'night' ? 0.2 : 0.13) : set.mood === 'night' ? 0.35 : 0.22} />
       </mesh>
       {shot.crowd !== false &&
         set.seats.map((s, i) => {
@@ -403,6 +404,36 @@ const Karaoke: React.FC<{words: {w: string; s: number; e: number}[]; speaker?: s
   );
 };
 
+let GRAIN = '';
+const grain = () => {
+  if (GRAIN) return GRAIN;
+  const c = document.createElement('canvas');
+  c.width = c.height = 256;
+  const x = c.getContext('2d')!;
+  const d = x.createImageData(256, 256);
+  let seed = 7;
+  for (let i = 0; i < d.data.length; i += 4) {
+    seed = (seed * 16807) % 2147483647;
+    const v = seed % 256;
+    d.data[i] = d.data[i + 1] = d.data[i + 2] = v;
+    d.data[i + 3] = 255;
+  }
+  x.putImageData(d, 0, 0);
+  GRAIN = c.toDataURL();
+  return GRAIN;
+};
+/** The soft-style finish: dark vignette, faint warm grade and moving film grain. */
+const FilmLook: React.FC = () => {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 55%, rgba(10,8,20,0.42) 100%)'}} />
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(255,236,210,0.05), rgba(40,30,80,0.06))', mixBlendMode: 'soft-light'}} />
+      <AbsoluteFill style={{backgroundImage: `url(${grain()})`, backgroundPosition: `${(f * 73) % 256}px ${(f * 151) % 256}px`, opacity: 0.06, mixBlendMode: 'overlay'}} />
+    </AbsoluteFill>
+  );
+};
+
 const Bug: React.FC = () => {
   const {width, height} = useVideoConfig();
   if (height > width) return null;
@@ -442,7 +473,8 @@ const ShotOverlay: React.FC<{ts: TShot; ep: Episode; timing?: Timing}> = ({ts, e
 };
 
 export const EpisodeVideo: React.FC<EpisodeProps> = ({episode, timing}) => {
-  RIG.clean = episode.style === 'clean';
+  RIG.soft = episode.style === 'soft';
+  RIG.clean = episode.style === 'clean' || RIG.soft;
   const ready = useFonts();
   const tl = React.useMemo(() => resolve(episode, timing), [episode, timing]);
   if (!ready) return null;
@@ -453,6 +485,7 @@ export const EpisodeVideo: React.FC<EpisodeProps> = ({episode, timing}) => {
           {ts.shot.kind === 'scene' ? (
             <AbsoluteFill>
               <Scene ts={ts} ep={episode} tl={tl} timing={timing} />
+              {RIG.soft && <FilmLook />}
               <ShotOverlay ts={ts} ep={episode} timing={timing} />
             </AbsoluteFill>
           ) : (

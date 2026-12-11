@@ -94,7 +94,7 @@ export type Episode = {
   voices: Record<string, string>; // voice name -> ElevenLabs voice id
   lines: Line[];
   music?: string;
-  style?: 'ink' | 'clean'; // clean = the reference look (no outlines, slimmer rig)
+  style?: 'ink' | 'clean' | 'soft'; // clean = the reference look (no outlines, slimmer rig)
   counter?: {key: string; label: string; key2?: string; label2?: string; max: number; icon?: string}; // one panel replaces the HUD pills
 };
 
