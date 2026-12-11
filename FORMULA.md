@@ -41,3 +41,25 @@ Score topics 1–5 on each of these, plus "would someone click this thumbnail?".
 - [ ] One callback joke.
 - [ ] One takeaway the viewer can use in real life.
 - [ ] A comment question about a choice inside the story.
+
+## Visual template (every episode)
+Every episode uses `style: 'soft'` and the same visual grammar, taken from the reference channel's format with BUFFNERF's own twist. Full write-up: the BUFFNERF Style Guide doc.
+
+**Per beat**
+- Cold open: counter near max, power at full strength, then a REWIND badge.
+- Each upgrade beat: dressed room, a buff label (green, up arrow) and its nerf label (coral, down arrow), an X-ray or zoom cutaway, then a real-life payoff shot.
+- Three time-skip montages (about 2:00, 4:30, 6:30): big centred counter that spins up, then shrinks to the corner.
+- Climax: stamp slam over the live scene ("LEVEL UP", "NERFED").
+- Ending: pick card ("Which level would you stop at?") with the Subscribe press.
+
+**Per shot**
+- Hold 7–10 s with a slow push-in; cut less after minute 5.
+- Two or three animated overlays inside each hold (tag, thought cloud, chat bubble, gadget, zoom).
+- Eye-level, medium-wide, one to three characters; crowds only when the story needs them.
+- At least one full-screen flat diagram per fact.
+
+**Built once, reused:** cast rig and character library, location kit (each room with day and night palettes, clutter and a live clock), X-ray mode, diagram engine, gadget overlays, time-skip system, film finish, stamps, captions, pick card.
+
+**Supplied per episode:** topic and its catch, the counter's two stats, 5–6 locations from the kit (at most one new room), one recurring friend, 6–8 sourced facts, 8–10 cutaway diagrams.
+
+**Never:** a grey-hoodie hero, the reference channel's own characters, navy-and-white UI panels, or "Part 2" endings.
