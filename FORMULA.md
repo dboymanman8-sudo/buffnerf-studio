@@ -91,3 +91,22 @@ The goal is a channel that can run for years: not perfect, but close. Nothing sh
 - Rooms have walls, a floor and a ceiling line where the camera can see them; no floating platforms, no props through walls.
 - Furniture is at real heights: tables at waist height, beds at knee height, windows above the bed.
 - Same place, same layout: once a room exists, it does not change between shots unless the story changes it.
+
+## Retention rules (what keeps people watching)
+Measured from the reference video's transcript (1,691 words in 10:36, about 160 words a minute) plus published retention research. Every script is checked against this list before voicing.
+
+1. **First 5 seconds:** open mid-crisis with a number and a stakes question. No intro, no "hey guys". The title and thumbnail promise is on screen within 10 seconds.
+2. **By 0:30:** the rewind line. The cold-open question stays unanswered until the climax.
+3. **Minutes 1 to 3, fast progression:** cover several days or upgrades quickly instead of lingering on day one. Show, don't announce.
+4. **Re-engage at about 3:00 and 6:00** with a reveal bigger than the last one: a visible transformation, a shock, or a fact the viewer can test on themselves.
+5. **Progress markers every 30 to 60 seconds:** say the counter out loud ("Day 20", "Level 40") and let the numbers escalate.
+6. **Hook, then deliver:** before each reveal, a 2-to-4-word question ("Sound fake?", "Wait, how?", "And the worst part?"), answered within 5 seconds.
+7. **A real fact every 60 to 90 seconds**, tied to the viewer's own body or life, with at least one "try it right now" moment.
+8. **Two or three myth-busters** per video ("Most people think X. Wrong.").
+9. **Punch sentences:** one or two words ("Gone.", "Wrong.", "Not anymore.") after a build-up.
+10. **The friend reacts for the audience:** shock, jokes, worry.
+11. **Skip the boring middle:** "Fast-forward to day 60" instead of showing every day.
+12. **A visual change every 5 to 10 seconds:** a new tag, gadget, camera move or cut, always meaning something (no random zooms).
+13. **The climax pays off the cold open, and the twist flips the obvious expectation.**
+14. **Ending:** tie it back to real life, then one comment question with three concrete options. No long outro.
+15. **Length:** about 1,600 to 1,700 words for 10 to 11 minutes.
