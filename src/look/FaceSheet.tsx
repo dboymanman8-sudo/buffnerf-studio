@@ -95,3 +95,36 @@ const CamRow: React.FC = () => {
   camera.fov = 11; camera.aspect = 1920 / 400; camera.position.set(0, 1.45, 7.6); camera.lookAt(0, 1.4, 0); camera.updateProjectionMatrix();
   return null;
 };
+
+const CamHeads: React.FC = () => {
+  const {camera} = useThree() as any;
+  camera.fov = 10; camera.aspect = 1920 / 1000; camera.position.set(0, 1.35, 15.5); camera.lookAt(0, 1.05, 0); camera.updateProjectionMatrix();
+  return null;
+};
+export const HairSheet: React.FC = () => {
+  RIG.soft = true; RIG.clean = true;
+  if (!useFonts()) return null;
+  const opts: [string, Look][] = [
+    ['Old', {...HERO, mc: false}],
+    ['A · Quiff', {...HERO, mc: 'quiff'}],
+    ['B · Cowlick', {...HERO, mc: 'cowlick'}],
+    ['C · Swept spikes', {...HERO, mc: 'spikes'}],
+  ];
+  return (
+    <AbsoluteFill style={{background: 'linear-gradient(180deg,#fdf3e1,#efdcc0)'}}>
+      <ThreeCanvas width={1920} height={1000} gl={{antialias: true}} style={{position: 'absolute', top: 60}}>
+        <CamHeads />
+        <ambientLight intensity={1} />
+        {opts.map(([, lk], i) => (
+          <React.Fragment key={i}>
+            <Character look={lk} face="big" position={[(i - 1.5) * 1.3 - 0.3, 0, 0]} mood="confident" />
+            <Character look={lk} face="big" position={[(i - 1.5) * 1.3 + 0.28, 0, -0.4]} rotY={-1.2} mood="confident" />
+          </React.Fragment>
+        ))}
+      </ThreeCanvas>
+      {opts.map(([n], i) => (
+        <div key={n} style={{position: 'absolute', top: 40, left: 960 + (i - 1.5) * 452 - 150, width: 300, textAlign: 'center', fontFamily: 'Mont, sans-serif', fontWeight: 800, fontSize: 32, color: '#16181f'}}>{n}</div>
+      ))}
+    </AbsoluteFill>
+  );
+};
