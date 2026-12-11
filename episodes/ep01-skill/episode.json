@@ -1,0 +1,5930 @@
+{
+ "id": "ep01-skill",
+ "title": "What If You Could Learn Any Skill in One Hour?",
+ "series": "power",
+ "format": "long",
+ "style": "soft",
+ "voices": {
+  "narrator": "tMvyQtpCVQ0DkixuYm6J"
+ },
+ "voiceModel": "eleven_v3",
+ "counter": {
+  "key": "MASTERED",
+  "label": "MASTERED",
+  "key2": "FORGOTTEN",
+  "label2": "FORGOTTEN",
+  "max": 100,
+  "icon": "▲"
+ },
+ "spine": [
+  {
+   "key": "MASTERED",
+   "label": "MASTERED",
+   "side": "left",
+   "start": 0
+  },
+  {
+   "key": "FORGOTTEN",
+   "label": "FORGOTTEN",
+   "side": "right",
+   "start": 0
+  }
+ ],
+ "cast": {
+  "you": {
+   "name": "You",
+   "look": {
+    "shirt": "#FFD23F"
+   }
+  },
+  "milo": {
+   "name": "Milo",
+   "look": {
+    "shirt": "#3f8f5a",
+    "pants": "#2a2c36",
+    "skin": "#c68642",
+    "bucket": "#e0605a",
+    "uke": true
+   }
+  },
+  "jess": {
+   "name": "Jess",
+   "look": {
+    "shirt": "#f4f1ea",
+    "pants": "#2a2c36",
+    "skin": "#e8b48f",
+    "girl": true,
+    "hair": "ponytail",
+    "hairColor": "#7a4a2a",
+    "apron": "#2f6f6b"
+   }
+  },
+  "dana": {
+   "name": "Coach Dana",
+   "look": {
+    "shirt": "#2f4a7a",
+    "pants": "#1b1f3b",
+    "skin": "#8d5524",
+    "girl": true,
+    "hair": "bun",
+    "hairColor": "#3a2416",
+    "build": "huge",
+    "sunglasses": true
+   },
+   "scale": 1.12
+  },
+  "you_uke": {
+   "name": "You",
+   "look": {
+    "shirt": "#FFD23F",
+    "hoodie": true,
+    "pants": "#34406a",
+    "tuft": true,
+    "sparkle": true,
+    "chestLogo": true,
+    "shoes": "#FF5A5F",
+    "uke": true
+   }
+  },
+  "dana_bare": {
+   "name": "Coach Dana",
+   "look": {
+    "shirt": "#2f4a7a",
+    "pants": "#1b1f3b",
+    "skin": "#8d5524",
+    "girl": true,
+    "hair": "bun",
+    "hairColor": "#3a2416",
+    "build": "huge"
+   },
+   "scale": 1.12
+  }
+ },
+ "lines": [
+  {
+   "n": 1,
+   "text": "Twenty thousand people are screaming your name.",
+   "spine": {
+    "MASTERED": {
+     "value": 99,
+     "at": "start"
+    },
+    "FORGOTTEN": {
+     "value": 98,
+     "at": "start"
+    }
+   },
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "backstage",
+     "cam": {
+      "from": {
+       "pos": [
+        2.0,
+        1.45,
+        1.9
+       ],
+       "target": [
+        -0.3,
+        1.1,
+        -1.8
+       ]
+      },
+      "to": {
+       "pos": [
+        1.7,
+        1.4,
+        1.5
+       ],
+       "target": [
+        -0.3,
+        1.1,
+        -1.8
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mark": "you",
+       "mood": "worried",
+       "pose": "stand"
+      }
+     ],
+     "location": "SOLD-OUT ARENA · 8:55 PM"
+    }
+   ],
+   "voice": "narrator"
+  },
+  {
+   "n": 2,
+   "text": "You're backstage at a sold-out arena. The internet calls you \"The Guy Who Can Do Anything.\"",
+   "cues": {
+    "internet": {
+     "word": "internet"
+    }
+   },
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "backstage",
+     "cam": "medium",
+     "subject": "you",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "you",
+       "mood": "smug",
+       "pose": "stand"
+      }
+     ],
+     "tags": [
+      {
+       "text": "\"THE GUY WHO CAN DO ANYTHING\"",
+       "x": 60,
+       "y": 32,
+       "color": "#FFD23F",
+       "at": {
+        "cue": "internet"
+       }
+      }
+     ]
+    }
+   ],
+   "voice": "narrator"
+  },
+  {
+   "n": 3,
+   "text": "Chef. Stunt driver. Four languages. Backflips on command.",
+   "cues": {
+    "chef": {
+     "word": "chef"
+    },
+    "stunt": {
+     "word": "stunt"
+    },
+    "four": {
+     "word": "four"
+    },
+    "backflips": {
+     "word": "backflips"
+    }
+   },
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "backstage",
+     "cam": "close",
+     "subject": "you",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "you",
+       "mood": "smug",
+       "pose": "stand"
+      }
+     ],
+     "tags": [
+      {
+       "text": "+ CHEF",
+       "x": 62,
+       "y": 28,
+       "color": "#3DDC84",
+       "at": {
+        "cue": "chef"
+       }
+      },
+      {
+       "text": "+ STUNT DRIVER",
+       "x": 62,
+       "y": 35,
+       "color": "#3DDC84",
+       "at": {
+        "cue": "stunt"
+       }
+      },
+      {
+       "text": "+ 4 LANGUAGES",
+       "x": 62,
+       "y": 42,
+       "color": "#3DDC84",
+       "at": {
+        "cue": "four"
+       }
+      },
+      {
+       "text": "+ BACKFLIPS",
+       "x": 62,
+       "y": 49,
+       "color": "#3DDC84",
+       "at": {
+        "cue": "backflips"
+       }
+      }
+     ]
+    }
+   ],
+   "voice": "narrator"
+  },
+  {
+   "n": 4,
+   "text": "In five minutes, you walk out there and play the guitar solo that made you famous.",
+   "cues": {
+    "guitar": {
+     "word": "guitar"
+    }
+   },
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "backstage",
+     "cam": {
+      "from": {
+       "pos": [
+        1.4,
+        1.35,
+        1.5
+       ],
+       "target": [
+        -0.15,
+        0.9,
+        -1.95
+       ]
+      },
+      "to": {
+       "pos": [
+        1.2,
+        1.3,
+        1.0
+       ],
+       "target": [
+        -0.15,
+        0.9,
+        -1.95
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mark": "you",
+       "mood": "neutral",
+       "pose": "stand",
+       "face": -1.9
+      }
+     ]
+    }
+   ],
+   "voice": "narrator"
+  },
+  {
+   "n": 5,
+   "text": "One problem.",
+   "minSeconds": 1.2,
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "backstage",
+     "cam": "close",
+     "subject": "you",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "you",
+       "mood": "worried",
+       "pose": "stand"
+      }
+     ]
+    }
+   ],
+   "voice": "narrator"
+  },
+  {
+   "n": 6,
+   "text": "An hour ago, you forgot how to play the guitar.",
+   "cues": {
+    "forgot": {
+     "word": "forgot"
+    }
+   },
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "backstage",
+     "cam": "close",
+     "subject": "you",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "you",
+       "mood": "shocked",
+       "pose": "stand"
+      }
+     ],
+     "tags": [
+      {
+       "text": "− GUITAR (THE ONE YOU NEEDED)",
+       "x": 62,
+       "y": 34,
+       "color": "#FF5A5F",
+       "at": {
+        "cue": "forgot"
+       }
+      }
+     ]
+    }
+   ],
+   "voice": "narrator"
+  },
+  {
+   "n": 7,
+   "text": "How? Let's rewind sixty days.",
+   "cues": {
+    "rewind": {
+     "word": "rewind"
+    }
+   },
+   "spine": {
+    "MASTERED": {
+     "value": 0,
+     "at": {
+      "cue": "rewind"
+     }
+    },
+    "FORGOTTEN": {
+     "value": 0,
+     "at": {
+      "cue": "rewind"
+     }
+    }
+   },
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "backstage",
+     "cam": {
+      "from": {
+       "pos": [
+        1.2,
+        1.45,
+        2.6
+       ],
+       "target": [
+        0.1,
+        1.15,
+        -1.6
+       ]
+      },
+      "to": {
+       "pos": [
+        0.9,
+        1.4,
+        2.1
+       ],
+       "target": [
+        0.1,
+        1.15,
+        -1.6
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mark": "you",
+       "mood": "worried",
+       "pose": "stand"
+      }
+     ],
+     "stamp": {
+      "text": "REWIND",
+      "sub": "60 DAYS EARLIER",
+      "color": "#47E1D0",
+      "at": {
+       "cue": "rewind"
+      }
+     }
+    }
+   ],
+   "voice": "narrator"
+  },
+  {
+   "n": 8,
+   "text": "Sixty days ago, you're twenty-one, broke, and bad at everything.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": {
+      "from": {
+       "pos": [
+        0.4,
+        1.55,
+        2.4
+       ],
+       "target": [
+        -0.9,
+        1.1,
+        -1.6
+       ]
+      },
+      "to": {
+       "pos": [
+        0.25,
+        1.5,
+        2.0
+       ],
+       "target": [
+        -0.9,
+        1.1,
+        -1.6
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mark": "toast",
+       "mood": "neutral",
+       "pose": "stand"
+      }
+     ],
+     "location": "60 DAYS EARLIER"
+    }
+   ],
+   "voice": "narrator",
+   "music": "curious"
+  },
+  {
+   "n": 9,
+   "text": "Toast? Burnt. Third try today.",
+   "cues": {
+    "burnt": {
+     "word": "burnt"
+    }
+   },
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": {
+      "from": {
+       "pos": [
+        -1.1,
+        1.5,
+        0.7
+       ],
+       "target": [
+        -2.6,
+        1.1,
+        -2.3
+       ]
+      },
+      "to": {
+       "pos": [
+        -1.3,
+        1.45,
+        0.4
+       ],
+       "target": [
+        -2.6,
+        1.1,
+        -2.3
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mark": "toast",
+       "mood": "shocked",
+       "pose": "stand"
+      }
+     ],
+     "props": [
+      {
+       "kind": "smoke",
+       "pos": [
+        -2.15,
+        -2.72
+       ],
+       "y": 1.16
+      }
+     ],
+     "tags": [
+      {
+       "text": "− COOKING",
+       "x": 62,
+       "y": 32,
+       "color": "#FF5A5F",
+       "at": {
+        "cue": "burnt"
+       }
+      }
+     ]
+    }
+   ],
+   "voice": "narrator"
+  },
+  {
+   "n": 10,
+   "text": "Driving test? Failed. Three times. Coach Dana doesn't even yell anymore. She just sighs.",
+   "cues": {
+    "failed": {
+     "word": "failed"
+    },
+    "dana": {
+     "word": "dana"
+    }
+   },
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "testlot",
+     "cam": {
+      "from": {
+       "pos": [
+        1.6,
+        1.5,
+        4.6
+       ],
+       "target": [
+        -1.2,
+        0.95,
+        0.6
+       ]
+      },
+      "to": {
+       "pos": [
+        1.3,
+        1.45,
+        4.1
+       ],
+       "target": [
+        -1.2,
+        0.95,
+        0.6
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mark": "you",
+       "mood": "worried",
+       "pose": "stand"
+      },
+      {
+       "id": "dana",
+       "mark": "dana",
+       "mood": "angry",
+       "pose": "stand",
+       "prop": "clipboard",
+       "face": "you"
+      }
+     ],
+     "tags": [
+      {
+       "text": "− DRIVING (0 FOR 3)",
+       "x": 60,
+       "y": 30,
+       "color": "#FF5A5F",
+       "at": {
+        "cue": "failed"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "scene",
+     "set": "testlot",
+     "cam": "medium",
+     "subject": "dana",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "you",
+       "mood": "worried",
+       "pose": "stand"
+      },
+      {
+       "id": "dana",
+       "mark": "dana",
+       "mood": "neutral",
+       "pose": "stand",
+       "prop": "clipboard",
+       "face": "you"
+      }
+     ],
+     "at": {
+      "cue": "dana"
+     }
+    }
+   ],
+   "voice": "narrator"
+  },
+  {
+   "n": 11,
+   "text": "And Jess, the barista downstairs, asks your name every morning. Every morning, you say, \"Um.\"",
+   "cues": {
+    "um": {
+     "word": "um"
+    }
+   },
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cafe_day",
+     "cam": {
+      "from": {
+       "pos": [
+        2.3,
+        1.55,
+        1.5
+       ],
+       "target": [
+        -0.5,
+        1.2,
+        -1.5
+       ]
+      },
+      "to": {
+       "pos": [
+        2.0,
+        1.55,
+        1.2
+       ],
+       "target": [
+        -0.5,
+        1.2,
+        -1.5
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "jess",
+       "mark": "jess",
+       "mood": "happy",
+       "pose": "stand",
+       "face": "you"
+      },
+      {
+       "id": "you",
+       "mark": "customer",
+       "mood": "worried",
+       "pose": "stand",
+       "face": "jess"
+      }
+     ],
+     "location": "THE DAILY GRIND"
+    },
+    {
+     "kind": "scene",
+     "set": "cafe_day",
+     "cam": {
+      "from": {
+       "pos": [
+        1.0,
+        1.55,
+        -2.95
+       ],
+       "target": [
+        0.0,
+        1.2,
+        -0.75
+       ]
+      },
+      "to": {
+       "pos": [
+        0.95,
+        1.55,
+        -2.85
+       ],
+       "target": [
+        0.0,
+        1.2,
+        -0.75
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "jess",
+       "mark": "jess",
+       "mood": "happy",
+       "pose": "stand",
+       "face": "you"
+      },
+      {
+       "id": "you",
+       "mark": "customer",
+       "mood": "worried",
+       "pose": "stand",
+       "face": "jess"
+      }
+     ],
+     "at": {
+      "cue": "um"
+     },
+     "tags": [
+      {
+       "text": "− TALKING TO JESS",
+       "x": 60,
+       "y": 34,
+       "color": "#FF5A5F"
+      }
+     ]
+    }
+   ],
+   "voice": "narrator"
+  },
+  {
+   "n": 12,
+   "text": "So she writes \"Um\" on your cup.",
+   "cues": {
+    "writes": {
+     "word": "writes"
+    }
+   },
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cafe_day",
+     "cam": "medium",
+     "subject": "jess",
+     "cast": [
+      {
+       "id": "jess",
+       "mark": "jess",
+       "mood": "smug",
+       "pose": "stand",
+       "prop": "cup",
+       "face": "camera"
+      },
+      {
+       "id": "you",
+       "mark": "customer",
+       "mood": "worried",
+       "pose": "stand",
+       "face": "jess"
+      }
+     ],
+     "zoom": {
+      "art": "cup",
+      "label": "4 MONTHS OF \"UM\"",
+      "x": 74,
+      "y": 48,
+      "r": 150,
+      "from": [
+       48,
+       52
+      ],
+      "at": {
+       "cue": "writes"
+      }
+     }
+    }
+   ],
+   "voice": "narrator"
+  },
+  {
+   "n": 13,
+   "text": "Your roommate Milo has been learning the ukulele for two years. He knows three chords. Badly.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": {
+      "from": {
+       "pos": [
+        0.9,
+        1.35,
+        0.9
+       ],
+       "target": [
+        2.75,
+        0.95,
+        -1.25
+       ]
+      },
+      "to": {
+       "pos": [
+        1.1,
+        1.3,
+        0.6
+       ],
+       "target": [
+        2.75,
+        0.95,
+        -1.25
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "milo",
+       "mark": "couch",
+       "mood": "happy",
+       "pose": "strum"
+      }
+     ],
+     "location": "YOUR APARTMENT",
+     "tags": [
+      {
+       "text": "MILO · ROOMMATE",
+       "x": 56,
+       "y": 30,
+       "color": "#47E1D0"
+      },
+      {
+       "text": "UKULELE: 2 YEARS",
+       "x": 56,
+       "y": 37,
+       "color": "#FFD23F"
+      }
+     ]
+    }
+   ],
+   "voice": "narrator"
+  },
+  {
+   "n": 14,
+   "text": "Then one night, your phone buzzes. An app you never downloaded: Skill Store.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "bedroom_n",
+     "cam": {
+      "from": {
+       "pos": [
+        0.6,
+        1.25,
+        0.9
+       ],
+       "target": [
+        -1.5,
+        0.95,
+        -1.1
+       ]
+      },
+      "to": {
+       "pos": [
+        0.35,
+        1.2,
+        0.6
+       ],
+       "target": [
+        -1.5,
+        0.95,
+        -1.1
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bed",
+       "mood": "neutral",
+       "pose": "sit",
+       "prop": "phone"
+      }
+     ],
+     "location": "11:58 PM"
+    },
+    {
+     "kind": "scene",
+     "set": "bedroom_n",
+     "cam": "close",
+     "subject": "you",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bed",
+       "mood": "shocked",
+       "pose": "sit",
+       "prop": "phone"
+      }
+     ],
+     "at": {
+      "cue": "store"
+     },
+     "phone": {
+      "title": "New app installed",
+      "body": "Skill Store",
+      "x": 74
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "at": "start",
+     "tag": "tick"
+    }
+   ],
+   "voice": "narrator",
+   "cues": {
+    "store": {
+     "word": "store"
+    }
+   }
+  },
+  {
+   "n": 15,
+   "text": "\"Learn any skill in one hour,\" it says. \"Price: one random skill.\"",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "bedroom_n",
+     "cam": {
+      "from": {
+       "pos": [
+        0.6,
+        1.25,
+        0.9
+       ],
+       "target": [
+        -1.5,
+        0.95,
+        -1.1
+       ]
+      },
+      "to": {
+       "pos": [
+        0.35,
+        1.2,
+        0.6
+       ],
+       "target": [
+        -1.5,
+        0.95,
+        -1.1
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bed",
+       "mood": "neutral",
+       "pose": "sit",
+       "prop": "phone"
+      }
+     ],
+     "phone": {
+      "title": "Learn any skill in one hour.",
+      "body": "Price: one random skill.",
+      "button": "ACCEPT",
+      "x": 72
+     }
+    }
+   ],
+   "voice": "narrator"
+  },
+  {
+   "n": 16,
+   "text": "You laugh, tap Accept, and pick the thing you're worst at. Cooking.",
+   "cues": {
+    "cooking": {
+     "word": "cooking"
+    }
+   },
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "bedroom_n",
+     "cam": "close",
+     "subject": "you",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bed",
+       "mood": "happy",
+       "pose": "sit",
+       "prop": "phone"
+      }
+     ],
+     "phone": {
+      "title": "Learn any skill in one hour.",
+      "body": "Price: one random skill.",
+      "button": "ACCEPT",
+      "x": 72,
+      "press": 22
+     }
+    },
+    {
+     "kind": "scene",
+     "set": "bedroom_n",
+     "cam": {
+      "from": {
+       "pos": [
+        0.6,
+        1.25,
+        0.9
+       ],
+       "target": [
+        -1.5,
+        0.95,
+        -1.1
+       ]
+      },
+      "to": {
+       "pos": [
+        0.35,
+        1.2,
+        0.6
+       ],
+       "target": [
+        -1.5,
+        0.95,
+        -1.1
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bed",
+       "mood": "smug",
+       "pose": "sit",
+       "prop": "phone"
+      }
+     ],
+     "at": {
+      "cue": "cooking"
+     },
+     "tags": [
+      {
+       "text": "SKILL CHOSEN: COOKING",
+       "x": 58,
+       "y": 34,
+       "color": "#3DDC84"
+      }
+     ]
+    }
+   ],
+   "voice": "narrator"
+  },
+  {
+   "n": 17,
+   "text": "One hour later, you flip an omelette so perfect that Milo stops playing mid-chord.",
+   "cues": {
+    "milo": {
+     "word": "milo"
+    }
+   },
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": "medium",
+     "subject": "you",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "stove",
+       "mood": "happy",
+       "pose": "holdUp",
+       "prop": "pan"
+      },
+      {
+       "id": "milo",
+       "mark": "couch",
+       "mood": "happy",
+       "pose": "strum"
+      }
+     ]
+    },
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": {
+      "from": {
+       "pos": [
+        0.9,
+        1.35,
+        0.9
+       ],
+       "target": [
+        2.75,
+        0.95,
+        -1.25
+       ]
+      },
+      "to": {
+       "pos": [
+        1.1,
+        1.3,
+        0.6
+       ],
+       "target": [
+        2.75,
+        0.95,
+        -1.25
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "milo",
+       "mark": "couch",
+       "mood": "shocked",
+       "pose": "sit"
+      }
+     ],
+     "at": {
+      "cue": "milo"
+     }
+    }
+   ],
+   "voice": "narrator"
+  },
+  {
+   "n": 18,
+   "text": "And then you hear it.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": "close",
+     "subject": "you",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "stove",
+       "mood": "happy",
+       "pose": "holdUp",
+       "prop": "pan"
+      }
+     ]
+    }
+   ],
+   "voice": "narrator"
+  },
+  {
+   "n": 19,
+   "text": "Ding.",
+   "minSeconds": 1.8,
+   "cues": {
+    "ding": {
+     "word": "ding"
+    }
+   },
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": "medium",
+     "subject": "you",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "stove",
+       "mood": "happy",
+       "pose": "holdUp",
+       "prop": "pan"
+      }
+     ],
+     "stamp": {
+      "text": "DING!",
+      "sub": "COOKING MASTERED",
+      "color": "#3DDC84",
+      "at": {
+       "cue": "ding"
+      }
+     }
+    }
+   ],
+   "spine": {
+    "MASTERED": {
+     "value": 1,
+     "at": {
+      "cue": "ding"
+     }
+    }
+   },
+   "voice": "narrator"
+  },
+  {
+   "n": 20,
+   "text": "Cooking: mastered.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": {
+      "from": {
+       "pos": [
+        0.4,
+        1.55,
+        2.4
+       ],
+       "target": [
+        -0.5,
+        1.15,
+        -1.6
+       ]
+      },
+      "to": {
+       "pos": [
+        0.25,
+        1.5,
+        2.0
+       ],
+       "target": [
+        -0.55,
+        1.15,
+        -1.6
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mark": "stove",
+       "mood": "smug",
+       "pose": "holdUp",
+       "prop": "pan"
+      },
+      {
+       "id": "milo",
+       "mark": "couch",
+       "mood": "shocked",
+       "pose": "sit"
+      }
+     ],
+     "grid": {
+      "slots": [
+       {
+        "label": "WALKING",
+        "state": "have"
+       },
+       {
+        "label": "WHISTLING",
+        "state": "have"
+       },
+       {
+        "label": "TYPING",
+        "state": "have"
+       },
+       {
+        "label": "MATH",
+        "state": "have"
+       },
+       {
+        "label": "COOKING",
+        "state": "new"
+       },
+       {
+        "label": "TIE A KNOT",
+        "state": "have"
+       }
+      ],
+      "x": 76,
+      "y": 54
+     },
+     "tags": [
+      {
+       "text": "+ COOKING",
+       "x": 18,
+       "y": 30,
+       "color": "#3DDC84"
+      }
+     ]
+    }
+   ],
+   "voice": "narrator"
+  },
+  {
+   "n": 21,
+   "text": "Sound impossible? Author Josh Kaufman says you can get decent at almost any skill in about twenty hours of focused practice.",
+   "cues": {
+    "kaufman": {
+     "word": "kaufman"
+    }
+   },
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": "close",
+     "subject": "you",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "stove",
+       "mood": "smug",
+       "pose": "holdUp",
+       "prop": "pan"
+      }
+     ]
+    },
+    {
+     "kind": "number",
+     "at": {
+      "cue": "kaufman"
+     },
+     "label": "HOURS TO GET DECENT AT A SKILL",
+     "from": 0,
+     "to": 20,
+     "unit": "h",
+     "sub": "Josh Kaufman, The First 20 Hours",
+     "source": "TEDx · The First 20 Hours"
+    }
+   ],
+   "voice": "narrator"
+  },
+  {
+   "n": 22,
+   "text": "You did it in one.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": "medium",
+     "subject": "you",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "stove",
+       "mood": "smug",
+       "pose": "holdUp",
+       "prop": "pan"
+      }
+     ],
+     "stamp": {
+      "text": "1 HOUR",
+      "sub": "vs 20",
+      "color": "#3DDC84",
+      "at": "start"
+     }
+    }
+   ],
+   "voice": "narrator"
+  },
+  {
+   "text": "The next morning, you try to whistle while you make breakfast. Nothing comes out. Just air.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": {
+      "from": {
+       "pos": [
+        0.4,
+        1.55,
+        2.4
+       ],
+       "target": [
+        -0.6,
+        1.1,
+        -1.6
+       ]
+      },
+      "to": {
+       "pos": [
+        0.25,
+        1.5,
+        2.0
+       ],
+       "target": [
+        -0.6,
+        1.1,
+        -1.6
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mood": "happy",
+       "pose": "holdUp",
+       "mark": "stove",
+       "prop": "pan"
+      }
+     ],
+     "location": "NEXT MORNING"
+    },
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "worried",
+       "pose": "stand",
+       "mark": "stove"
+      }
+     ],
+     "subject": "you",
+     "at": {
+      "cue": "nothing"
+     },
+     "words": [
+      {
+       "at": {
+        "cue": "air"
+       },
+       "text": "pfff...",
+       "color": "white",
+       "x": 62,
+       "y": 34,
+       "rot": -6
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "nothing": {
+     "word": "nothing"
+    },
+    "air": {
+     "word": "air"
+    }
+   },
+   "n": 23
+  },
+  {
+   "text": "Your phone buzzes. \"Skill removed: whistling.\"",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "shocked",
+       "pose": "stand",
+       "mark": "stove",
+       "prop": "phone"
+      }
+     ],
+     "subject": "you",
+     "phone": {
+      "title": "Skill removed",
+      "body": "Whistling",
+      "x": 74,
+      "at": {
+       "cue": "removed"
+      }
+     },
+     "tags": [
+      {
+       "text": "− WHISTLING",
+       "x": 20,
+       "y": 30,
+       "color": "#FF5A5F",
+       "at": {
+        "cue": "whistling"
+       }
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "removed": {
+     "word": "removed"
+    },
+    "whistling": {
+     "word": "whistling"
+    }
+   },
+   "spine": {
+    "FORGOTTEN": {
+     "value": 1,
+     "at": {
+      "cue": "whistling"
+     }
+    }
+   },
+   "sfx": [
+    {
+     "at": "start",
+     "tag": "tick"
+    }
+   ],
+   "n": 24
+  },
+  {
+   "text": "So those are the rules.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "worried",
+       "pose": "stand",
+       "mark": "stove",
+       "prop": "phone"
+      }
+     ],
+     "subject": "you"
+    }
+   ],
+   "n": 25
+  },
+  {
+   "text": "Rule one: pick any skill, practice for one hour, and you're a master.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": {
+      "from": {
+       "pos": [
+        0.4,
+        1.55,
+        2.4
+       ],
+       "target": [
+        -0.6,
+        1.1,
+        -1.6
+       ]
+      },
+      "to": {
+       "pos": [
+        0.25,
+        1.5,
+        2.0
+       ],
+       "target": [
+        -0.6,
+        1.1,
+        -1.6
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mood": "happy",
+       "pose": "holdUp",
+       "mark": "stove",
+       "prop": "pan"
+      }
+     ],
+     "stamp": {
+      "text": "RULE 1",
+      "sub": "ONE HOUR = MASTERED",
+      "color": "#3DDC84",
+      "at": "start"
+     }
+    }
+   ],
+   "n": 26
+  },
+  {
+   "text": "Rule two: the moment you master it, a skill you already have is deleted. Completely at random.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "worried",
+       "pose": "stand",
+       "mark": "stove"
+      }
+     ],
+     "subject": "you",
+     "stamp": {
+      "text": "RULE 2",
+      "sub": "A RANDOM SKILL IS DELETED",
+      "color": "#FF5A5F",
+      "at": "start"
+     },
+     "grid": {
+      "slots": [
+       {
+        "label": "WALKING",
+        "state": "have"
+       },
+       {
+        "label": "WHISTLING",
+        "state": "gone"
+       },
+       {
+        "label": "TYPING",
+        "state": "have"
+       },
+       {
+        "label": "MATH",
+        "state": "have"
+       },
+       {
+        "label": "COOKING",
+        "state": "have"
+       },
+       {
+        "label": "TIE A KNOT",
+        "state": "have"
+       }
+      ],
+      "x": 76,
+      "y": 58,
+      "at": {
+       "cue": "random"
+      }
+     }
+    }
+   ],
+   "cues": {
+    "random": {
+     "word": "random"
+    }
+   },
+   "n": 27
+  },
+  {
+   "text": "Rule three: the app never tells you what it took until it's gone. You find out when you need it.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "worried",
+       "pose": "stand",
+       "mark": "stove"
+      }
+     ],
+     "subject": "you",
+     "stamp": {
+      "text": "RULE 3",
+      "sub": "YOU FIND OUT WHEN YOU NEED IT",
+      "color": "#FFD23F",
+      "at": "start"
+     }
+    }
+   ],
+   "n": 28
+  },
+  {
+   "text": "Whistling? Who cares. You go straight back to the app.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "smug",
+       "pose": "stand",
+       "mark": "stove",
+       "prop": "phone"
+      }
+     ],
+     "subject": "you",
+     "phone": {
+      "title": "Skill Store",
+      "body": "Pick your next skill",
+      "button": "BROWSE",
+      "x": 74,
+      "at": {
+       "cue": "straight"
+      }
+     }
+    }
+   ],
+   "cues": {
+    "straight": {
+     "word": "straight"
+    }
+   },
+   "n": 29
+  },
+  {
+   "text": "And honestly, this isn't as crazy as it sounds. You've probably heard you need ten thousand hours to master anything. Malcolm Gladwell made that idea famous in his book Outliers.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "smug",
+       "pose": "stand",
+       "mark": "stove",
+       "prop": "phone"
+      }
+     ],
+     "subject": "you"
+    },
+    {
+     "kind": "number",
+     "at": {
+      "cue": "ten"
+     },
+     "label": "HOURS TO MASTER ANYTHING?",
+     "from": 0,
+     "to": 10000,
+     "unit": "h",
+     "sub": "The \"10,000-hour rule\"",
+     "source": "Malcolm Gladwell, Outliers (2008)"
+    }
+   ],
+   "cues": {
+    "ten": {
+     "word": "ten"
+    }
+   },
+   "n": 30
+  },
+  {
+   "text": "But when researchers pooled 88 studies, practice explained only about twelve percent of the difference between people.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "stamp",
+     "text": "MYTH",
+     "sub": "10,000 HOURS",
+     "bg": "#FF5A5F"
+    },
+    {
+     "kind": "number",
+     "at": {
+      "cue": "practice"
+     },
+     "label": "OF THE DIFFERENCE IS PRACTICE",
+     "from": 0,
+     "to": 12,
+     "unit": "%",
+     "sub": "Pooled results from 88 studies",
+     "source": "Macnamara, Hambrick & Oswald (2014)"
+    }
+   ],
+   "cues": {
+    "practice": {
+     "word": "practice"
+    }
+   },
+   "n": 31
+  },
+  {
+   "text": "Talent, timing and how you practice matter just as much. Nobody really knows how long it takes to master something. Except you. It takes sixty minutes.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "neutral",
+       "pose": "stand",
+       "mark": "stove"
+      }
+     ],
+     "subject": "you"
+    },
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "smug",
+       "pose": "stand",
+       "mark": "stove"
+      }
+     ],
+     "subject": "you",
+     "at": {
+      "cue": "except"
+     },
+     "stamp": {
+      "text": "60 MINUTES",
+      "sub": "EVERY TIME",
+      "color": "#3DDC84",
+      "at": {
+       "cue": "sixty"
+      }
+     }
+    }
+   ],
+   "cues": {
+    "except": {
+     "word": "except"
+    },
+    "sixty": {
+     "word": "sixty"
+    }
+   },
+   "n": 32
+  },
+  {
+   "text": "Day three: driving. One hour of videos and a racing game. Coach Dana gets in the car, and you parallel park in one smooth move. Ding.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "testlot",
+     "cam": {
+      "from": {
+       "pos": [
+        1.6,
+        1.5,
+        4.6
+       ],
+       "target": [
+        -1.2,
+        0.95,
+        0.6
+       ]
+      },
+      "to": {
+       "pos": [
+        1.3,
+        1.45,
+        4.1
+       ],
+       "target": [
+        -1.2,
+        0.95,
+        0.6
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mood": "smug",
+       "pose": "stand",
+       "mark": "you"
+      },
+      {
+       "id": "dana",
+       "mood": "neutral",
+       "pose": "stand",
+       "mark": "dana",
+       "prop": "clipboard",
+       "face": "you"
+      }
+     ],
+     "location": "DAY 3"
+    },
+    {
+     "kind": "scene",
+     "set": "testlot",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "smug",
+       "pose": "stand",
+       "mark": "you"
+      },
+      {
+       "id": "dana",
+       "mood": "shocked",
+       "pose": "stand",
+       "mark": "dana",
+       "prop": "clipboard",
+       "face": "you"
+      }
+     ],
+     "subject": "you",
+     "at": {
+      "cue": "park"
+     },
+     "stamp": {
+      "text": "DING!",
+      "sub": "DRIVING MASTERED",
+      "color": "#3DDC84",
+      "at": {
+       "cue": "ding"
+      }
+     },
+     "tags": [
+      {
+       "text": "+ DRIVING",
+       "x": 18,
+       "y": 28,
+       "color": "#3DDC84",
+       "at": {
+        "cue": "ding"
+       }
+      },
+      {
+       "text": "− SNAPPING YOUR FINGERS",
+       "x": 18,
+       "y": 36,
+       "color": "#FF5A5F",
+       "at": {
+        "cue": "ding"
+       }
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "park": {
+     "word": "park"
+    },
+    "ding": {
+     "word": "ding"
+    }
+   },
+   "spine": {
+    "MASTERED": {
+     "value": 2,
+     "at": {
+      "cue": "ding"
+     }
+    },
+    "FORGOTTEN": {
+     "value": 2,
+     "at": {
+      "cue": "ding"
+     }
+    }
+   },
+   "n": 33
+  },
+  {
+   "text": "For the first time, she doesn't sigh. She just slowly takes off her sunglasses.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "testlot",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "smug",
+       "pose": "stand",
+       "mark": "you"
+      },
+      {
+       "id": "dana",
+       "mood": "neutral",
+       "pose": "stand",
+       "mark": "dana",
+       "prop": "clipboard",
+       "face": "you"
+      }
+     ],
+     "subject": "dana"
+    },
+    {
+     "kind": "scene",
+     "set": "testlot",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "smug",
+       "pose": "stand",
+       "mark": "you"
+      },
+      {
+       "id": "dana_bare",
+       "mood": "shocked",
+       "pose": "stand",
+       "mark": "dana",
+       "prop": "clipboard",
+       "face": "you"
+      }
+     ],
+     "subject": "dana_bare",
+     "at": {
+      "cue": "takes"
+     }
+    }
+   ],
+   "cues": {
+    "takes": {
+     "word": "takes"
+    }
+   },
+   "n": 34
+  },
+  {
+   "text": "Day five: juggling. Ding.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": {
+      "from": {
+       "pos": [
+        1.6,
+        1.45,
+        2.0
+       ],
+       "target": [
+        0.6,
+        1.2,
+        -0.2
+       ]
+      },
+      "to": {
+       "pos": [
+        1.6,
+        1.45,
+        2.0
+       ],
+       "target": [
+        0.6,
+        1.2,
+        -0.2
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mood": "happy",
+       "pose": "holdUp",
+       "mark": "center"
+      }
+     ],
+     "location": "DAY 5",
+     "props": [
+      {
+       "kind": "juggle",
+       "pos": [
+        0.6,
+        0.35
+       ],
+       "y": 0.95
+      }
+     ],
+     "stamp": {
+      "text": "DING!",
+      "sub": "JUGGLING MASTERED",
+      "color": "#3DDC84",
+      "at": {
+       "cue": "ding"
+      }
+     },
+     "tags": [
+      {
+       "text": "+ JUGGLING",
+       "x": 18,
+       "y": 28,
+       "color": "#3DDC84",
+       "at": {
+        "cue": "ding"
+       }
+      },
+      {
+       "text": "− YO-YO",
+       "x": 18,
+       "y": 36,
+       "color": "#FF5A5F",
+       "at": {
+        "cue": "ding"
+       }
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "ding": {
+     "word": "ding"
+    }
+   },
+   "spine": {
+    "MASTERED": {
+     "value": 3,
+     "at": {
+      "cue": "ding"
+     }
+    },
+    "FORGOTTEN": {
+     "value": 3,
+     "at": {
+      "cue": "ding"
+     }
+    }
+   },
+   "n": 35
+  },
+  {
+   "text": "Here's a wild one. In a 2004 study, people who spent three months learning to juggle actually grew extra grey matter in their brains. When they stopped for three months, it shrank back.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": {
+      "from": {
+       "pos": [
+        1.6,
+        1.45,
+        2.0
+       ],
+       "target": [
+        0.6,
+        1.2,
+        -0.2
+       ]
+      },
+      "to": {
+       "pos": [
+        1.4,
+        1.4,
+        1.6
+       ],
+       "target": [
+        0.6,
+        1.2,
+        -0.2
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mood": "happy",
+       "pose": "holdUp",
+       "mark": "center"
+      }
+     ],
+     "props": [
+      {
+       "kind": "juggle",
+       "pos": [
+        0.6,
+        0.35
+       ],
+       "y": 0.95
+      }
+     ],
+     "zoom": {
+      "art": "brain",
+      "label": "MORE GREY MATTER",
+      "x": 72,
+      "y": 46,
+      "r": 160,
+      "from": [
+       52,
+       38
+      ],
+      "at": {
+       "cue": "grey"
+      }
+     }
+    },
+    {
+     "kind": "number",
+     "at": {
+      "cue": "stopped"
+     },
+     "label": "MONTHS TO SHRINK BACK",
+     "from": 0,
+     "to": 3,
+     "sub": "Learners who stopped juggling",
+     "source": "Draganski et al., Nature (2004)"
+    }
+   ],
+   "cues": {
+    "grey": {
+     "word": "grey"
+    },
+    "stopped": {
+     "word": "stopped"
+    }
+   },
+   "n": 36
+  },
+  {
+   "text": "Your brain does that in an hour. And somewhere else, something shrinks.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "smug",
+       "pose": "stand",
+       "mark": "center"
+      }
+     ],
+     "subject": "you"
+    },
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "worried",
+       "pose": "stand",
+       "mark": "center"
+      }
+     ],
+     "subject": "you",
+     "at": {
+      "cue": "somewhere"
+     },
+     "tags": [
+      {
+       "text": "− ???",
+       "x": 20,
+       "y": 32,
+       "color": "#FF5A5F",
+       "at": {
+        "cue": "shrinks"
+       }
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "somewhere": {
+     "word": "somewhere"
+    },
+    "shrinks": {
+     "word": "shrinks"
+    }
+   },
+   "n": 37
+  },
+  {
+   "text": "Day eight: Spanish. Ding.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cafe_day",
+     "cam": {
+      "from": {
+       "pos": [
+        2.3,
+        1.55,
+        1.5
+       ],
+       "target": [
+        -0.5,
+        1.2,
+        -1.5
+       ]
+      },
+      "to": {
+       "pos": [
+        2.0,
+        1.55,
+        1.2
+       ],
+       "target": [
+        -0.5,
+        1.2,
+        -1.5
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "jess",
+       "mood": "happy",
+       "pose": "stand",
+       "mark": "jess",
+       "face": "you"
+      },
+      {
+       "id": "you",
+       "mood": "happy",
+       "pose": "stand",
+       "mark": "customer",
+       "face": "jess"
+      }
+     ],
+     "location": "DAY 8",
+     "bubble": {
+      "text": "¡Hola! Un café, por favor.",
+      "x": 40,
+      "y": 28,
+      "side": "left",
+      "at": "start"
+     },
+     "stamp": {
+      "text": "DING!",
+      "sub": "SPANISH MASTERED",
+      "color": "#3DDC84",
+      "at": {
+       "cue": "ding"
+      }
+     },
+     "tags": [
+      {
+       "text": "+ SPANISH",
+       "x": 72,
+       "y": 28,
+       "color": "#3DDC84",
+       "at": {
+        "cue": "ding"
+       }
+      },
+      {
+       "text": "− BURPING THE ALPHABET",
+       "x": 72,
+       "y": 36,
+       "color": "#FF5A5F",
+       "at": {
+        "cue": "ding"
+       }
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "ding": {
+     "word": "ding"
+    }
+   },
+   "spine": {
+    "MASTERED": {
+     "value": 4,
+     "at": {
+      "cue": "ding"
+     }
+    },
+    "FORGOTTEN": {
+     "value": 4,
+     "at": {
+      "cue": "ding"
+     }
+    }
+   },
+   "n": 38
+  },
+  {
+   "text": "Day nine: backflips. Ding.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "testlot",
+     "cam": {
+      "from": {
+       "pos": [
+        1.6,
+        1.5,
+        4.6
+       ],
+       "target": [
+        -1.2,
+        0.95,
+        0.6
+       ]
+      },
+      "to": {
+       "pos": [
+        1.3,
+        1.45,
+        4.1
+       ],
+       "target": [
+        -1.2,
+        0.95,
+        0.6
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mood": "happy",
+       "pose": "armsUp",
+       "mark": "you"
+      },
+      {
+       "id": "dana",
+       "mood": "shocked",
+       "pose": "stand",
+       "mark": "dana",
+       "prop": "clipboard",
+       "face": "you"
+      }
+     ],
+     "location": "DAY 9",
+     "words": [
+      {
+       "at": "start",
+       "text": "BACKFLIP!",
+       "color": "yellow",
+       "x": 30,
+       "y": 30,
+       "rot": -8,
+       "size": 1.2
+      }
+     ],
+     "stamp": {
+      "text": "DING!",
+      "sub": "BACKFLIPS MASTERED",
+      "color": "#3DDC84",
+      "at": {
+       "cue": "ding"
+      }
+     },
+     "tags": [
+      {
+       "text": "+ BACKFLIPS",
+       "x": 70,
+       "y": 28,
+       "color": "#3DDC84",
+       "at": {
+        "cue": "ding"
+       }
+      },
+      {
+       "text": "− ???",
+       "x": 70,
+       "y": 36,
+       "color": "#FF5A5F",
+       "at": {
+        "cue": "ding"
+       }
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "ding": {
+     "word": "ding"
+    }
+   },
+   "spine": {
+    "MASTERED": {
+     "value": 5,
+     "at": {
+      "cue": "ding"
+     }
+    },
+    "FORGOTTEN": {
+     "value": 5,
+     "at": {
+      "cue": "ding"
+     }
+    }
+   },
+   "n": 39
+  },
+  {
+   "text": "Day ten: chess. Ding.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": {
+      "from": {
+       "pos": [
+        1.7,
+        1.45,
+        1.7
+       ],
+       "target": [
+        0.6,
+        0.95,
+        -0.3
+       ]
+      },
+      "to": {
+       "pos": [
+        1.7,
+        1.45,
+        1.7
+       ],
+       "target": [
+        0.6,
+        0.95,
+        -0.3
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mood": "smug",
+       "pose": "chess",
+       "mark": "center"
+      }
+     ],
+     "location": "DAY 10",
+     "props": [
+      {
+       "kind": "chess",
+       "pos": [
+        0.6,
+        -0.55
+       ],
+       "y": 0.9,
+       "scale": 0.8
+      }
+     ],
+     "stamp": {
+      "text": "DING!",
+      "sub": "CHESS MASTERED",
+      "color": "#3DDC84",
+      "at": {
+       "cue": "ding"
+      }
+     },
+     "tags": [
+      {
+       "text": "+ CHESS",
+       "x": 18,
+       "y": 28,
+       "color": "#3DDC84",
+       "at": {
+        "cue": "ding"
+       }
+      },
+      {
+       "text": "− ???",
+       "x": 18,
+       "y": 36,
+       "color": "#FF5A5F",
+       "at": {
+        "cue": "ding"
+       }
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "ding": {
+     "word": "ding"
+    }
+   },
+   "spine": {
+    "MASTERED": {
+     "value": 6,
+     "at": {
+      "cue": "ding"
+     }
+    },
+    "FORGOTTEN": {
+     "value": 6,
+     "at": {
+      "cue": "ding"
+     }
+    }
+   },
+   "n": 40
+  },
+  {
+   "text": "You start ordering coffee in Spanish, just to talk to Jess. She laughs, and for the first time she writes your real name on the cup.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cafe_day",
+     "cam": {
+      "from": {
+       "pos": [
+        2.3,
+        1.55,
+        1.5
+       ],
+       "target": [
+        -0.5,
+        1.2,
+        -1.5
+       ]
+      },
+      "to": {
+       "pos": [
+        2.0,
+        1.55,
+        1.2
+       ],
+       "target": [
+        -0.5,
+        1.2,
+        -1.5
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "jess",
+       "mood": "happy",
+       "pose": "stand",
+       "mark": "jess",
+       "face": "you"
+      },
+      {
+       "id": "you",
+       "mood": "smug",
+       "pose": "stand",
+       "mark": "customer",
+       "face": "jess"
+      }
+     ]
+    },
+    {
+     "kind": "scene",
+     "set": "cafe_day",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "jess",
+       "mood": "happy",
+       "pose": "stand",
+       "mark": "jess",
+       "prop": "cup",
+       "face": "camera"
+      },
+      {
+       "id": "you",
+       "mood": "happy",
+       "pose": "stand",
+       "mark": "customer",
+       "face": "jess"
+      }
+     ],
+     "subject": "jess",
+     "at": {
+      "cue": "writes"
+     },
+     "tags": [
+      {
+       "text": "♥ YOUR REAL NAME",
+       "x": 70,
+       "y": 30,
+       "color": "#FF4FA3",
+       "at": {
+        "cue": "name"
+       }
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "writes": {
+     "word": "writes"
+    },
+    "name": {
+     "word": "name"
+    }
+   },
+   "n": 41
+  },
+  {
+   "text": "On day twenty, you learn guitar. Ding.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "bedroom_n",
+     "cam": {
+      "from": {
+       "pos": [
+        1.6,
+        1.3,
+        1.6
+       ],
+       "target": [
+        0.2,
+        1.0,
+        -0.6
+       ]
+      },
+      "to": {
+       "pos": [
+        1.6,
+        1.3,
+        1.6
+       ],
+       "target": [
+        0.2,
+        1.0,
+        -0.6
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mood": "happy",
+       "pose": "strum",
+       "mark": "center"
+      }
+     ],
+     "location": "DAY 20",
+     "props": [
+      {
+       "kind": "guitar",
+       "pos": [
+        0.28,
+        -0.4
+       ],
+       "y": 0.95,
+       "face": 0
+      }
+     ],
+     "stamp": {
+      "text": "DING!",
+      "sub": "GUITAR MASTERED",
+      "color": "#3DDC84",
+      "at": {
+       "cue": "ding"
+      }
+     },
+     "tags": [
+      {
+       "text": "+ GUITAR",
+       "x": 18,
+       "y": 28,
+       "color": "#3DDC84",
+       "at": {
+        "cue": "ding"
+       }
+      },
+      {
+       "text": "− ???",
+       "x": 18,
+       "y": 36,
+       "color": "#FF5A5F",
+       "at": {
+        "cue": "ding"
+       }
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "ding": {
+     "word": "ding"
+    }
+   },
+   "spine": {
+    "MASTERED": {
+     "value": 7,
+     "at": {
+      "cue": "ding"
+     }
+    },
+    "FORGOTTEN": {
+     "value": 7,
+     "at": {
+      "cue": "ding"
+     }
+    }
+   },
+   "n": 42
+  },
+  {
+   "text": "Milo stares at you. \"Two years,\" he says quietly. \"Two years.\"",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": {
+      "from": {
+       "pos": [
+        0.9,
+        1.35,
+        0.9
+       ],
+       "target": [
+        2.75,
+        0.95,
+        -1.25
+       ]
+      },
+      "to": {
+       "pos": [
+        1.1,
+        1.3,
+        0.6
+       ],
+       "target": [
+        2.75,
+        0.95,
+        -1.25
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "milo",
+       "mood": "sad",
+       "pose": "strum",
+       "mark": "couch"
+      }
+     ],
+     "subject": "milo"
+    }
+   ],
+   "talker": "milo",
+   "n": 43
+  },
+  {
+   "text": "You start filming a new skill every day, and the videos explode.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "bedroom_n",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "happy",
+       "pose": "holdUp",
+       "mark": "center",
+       "prop": "phone"
+      }
+     ],
+     "subject": "you",
+     "tags": [
+      {
+       "text": "▶ 1.2M VIEWS",
+       "x": 72,
+       "y": 26,
+       "color": "#FFD23F",
+       "at": {
+        "cue": "explode"
+       }
+      },
+      {
+       "text": "▶ 4.8M VIEWS",
+       "x": 72,
+       "y": 34,
+       "color": "#FFD23F",
+       "at": {
+        "cue": "explode"
+       }
+      },
+      {
+       "text": "▶ 11M VIEWS",
+       "x": 72,
+       "y": 42,
+       "color": "#FFD23F",
+       "at": {
+        "cue": "explode"
+       }
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "explode": {
+     "word": "explode"
+    }
+   },
+   "n": 44
+  },
+  {
+   "text": "By day forty, you have ten million followers, a talk show appearance, and a manager booking you an arena tour.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "number",
+     "label": "SKILLS MASTERED",
+     "from": 7,
+     "to": 40,
+     "sub": "DAYS FLY BY",
+     "bg": "#1b1f3b"
+    },
+    {
+     "kind": "number",
+     "at": {
+      "cue": "ten"
+     },
+     "label": "FOLLOWERS",
+     "from": 0,
+     "to": 10000000,
+     "sub": "DAY 40",
+     "bg": "#1b1f3b"
+    },
+    {
+     "kind": "scene",
+     "set": "backstage",
+     "cam": {
+      "from": {
+       "pos": [
+        1.2,
+        1.45,
+        2.6
+       ],
+       "target": [
+        0.1,
+        1.15,
+        -1.6
+       ]
+      },
+      "to": {
+       "pos": [
+        0.9,
+        1.4,
+        2.1
+       ],
+       "target": [
+        0.1,
+        1.15,
+        -1.6
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mood": "smug",
+       "pose": "stand",
+       "mark": "you"
+      }
+     ],
+     "at": {
+      "cue": "manager"
+     },
+     "tags": [
+      {
+       "text": "ARENA TOUR · SOLD OUT",
+       "x": 60,
+       "y": 30,
+       "color": "#FFD23F",
+       "at": {
+        "cue": "arena"
+       }
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "ten": {
+     "word": "ten"
+    },
+    "manager": {
+     "word": "manager"
+    },
+    "arena": {
+     "word": "arena"
+    }
+   },
+   "spine": {
+    "MASTERED": 40,
+    "FORGOTTEN": 40
+   },
+   "n": 45
+  },
+  {
+   "text": "You're the guy who can do anything.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "backstage",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "smug",
+       "pose": "stand",
+       "mark": "you"
+      }
+     ],
+     "subject": "you",
+     "tags": [
+      {
+       "text": "\"THE GUY WHO CAN DO ANYTHING\"",
+       "x": 60,
+       "y": 32,
+       "color": "#FFD23F"
+      }
+     ]
+    }
+   ],
+   "n": 46
+  },
+  {
+   "text": "You just have no idea what you can't do anymore.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "backstage",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "worried",
+       "pose": "stand",
+       "mark": "you"
+      }
+     ],
+     "subject": "you"
+    }
+   ],
+   "music": "tense",
+   "n": 47
+  },
+  {
+   "text": "Life is perfect, right? Day forty-two. Jess finally says yes to a date. The beach, at sunset.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "pier",
+     "cam": {
+      "from": {
+       "pos": [
+        1.0,
+        1.6,
+        -3.2
+       ],
+       "target": [
+        0.0,
+        0.9,
+        -9.0
+       ]
+      },
+      "to": {
+       "pos": [
+        0.8,
+        1.55,
+        -4.2
+       ],
+       "target": [
+        0.0,
+        0.9,
+        -9.0
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mood": "happy",
+       "pose": "stand",
+       "mark": "you",
+       "face": "jess"
+      },
+      {
+       "id": "jess",
+       "mood": "happy",
+       "pose": "stand",
+       "mark": "jess",
+       "face": "you"
+      }
+     ],
+     "location": "DAY 42 · THE PIER"
+    },
+    {
+     "kind": "scene",
+     "set": "pier",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "happy",
+       "pose": "stand",
+       "mark": "you",
+       "face": "jess"
+      },
+      {
+       "id": "jess",
+       "mood": "happy",
+       "pose": "stand",
+       "mark": "jess",
+       "face": "you"
+      }
+     ],
+     "subject": "jess",
+     "at": {
+      "cue": "date"
+     },
+     "tags": [
+      {
+       "text": "♥ DATE WITH JESS",
+       "x": 64,
+       "y": 28,
+       "color": "#FF4FA3",
+       "at": {
+        "cue": "date"
+       }
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "date": {
+     "word": "date"
+    }
+   },
+   "music": "curious",
+   "n": 48
+  },
+  {
+   "text": "You've got the Spanish. You've got the jokes. You've got the backflips. So you do one off the pier to impress her.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "pier",
+     "cam": {
+      "from": {
+       "pos": [
+        1.7,
+        1.4,
+        -6.4
+       ],
+       "target": [
+        -0.3,
+        1.05,
+        -8.2
+       ]
+      },
+      "to": {
+       "pos": [
+        1.5,
+        1.38,
+        -6.8
+       ],
+       "target": [
+        -0.3,
+        1.05,
+        -8.2
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mood": "smug",
+       "pose": "stand",
+       "mark": "you",
+       "face": "jess"
+      },
+      {
+       "id": "jess",
+       "mood": "happy",
+       "pose": "stand",
+       "mark": "jess",
+       "face": "you"
+      }
+     ],
+     "tags": [
+      {
+       "text": "+ SPANISH",
+       "x": 18,
+       "y": 26,
+       "color": "#3DDC84",
+       "at": {
+        "cue": "spanish"
+       }
+      },
+      {
+       "text": "+ JOKES",
+       "x": 18,
+       "y": 33,
+       "color": "#3DDC84",
+       "at": {
+        "cue": "jokes"
+       }
+      },
+      {
+       "text": "+ BACKFLIPS",
+       "x": 18,
+       "y": 40,
+       "color": "#3DDC84",
+       "at": {
+        "cue": "backflips"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "scene",
+     "set": "pier",
+     "cam": {
+      "from": {
+       "pos": [
+        2.2,
+        1.0,
+        -7.0
+       ],
+       "target": [
+        0.0,
+        1.0,
+        -10.0
+       ]
+      },
+      "to": {
+       "pos": [
+        2.0,
+        0.9,
+        -7.6
+       ],
+       "target": [
+        0.0,
+        1.2,
+        -10.4
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mood": "happy",
+       "pose": "armsUp",
+       "mark": "edge"
+      },
+      {
+       "id": "jess",
+       "mood": "happy",
+       "pose": "stand",
+       "mark": "jess",
+       "face": "you"
+      }
+     ],
+     "at": {
+      "cue": "one"
+     },
+     "words": [
+      {
+       "at": {
+        "cue": "one"
+       },
+       "text": "BACKFLIP!",
+       "color": "yellow",
+       "x": 34,
+       "y": 28,
+       "rot": -8
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "spanish": {
+     "word": "spanish"
+    },
+    "jokes": {
+     "word": "jokes"
+    },
+    "backflips": {
+     "word": "backflips"
+    },
+    "one": {
+     "word": "one"
+    }
+   },
+   "n": 49
+  },
+  {
+   "text": "You hit the water. And you sink.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "underwater",
+     "cam": {
+      "from": {
+       "pos": [
+        0.6,
+        1.6,
+        2.4
+       ],
+       "target": [
+        0,
+        1.6,
+        -1.5
+       ]
+      },
+      "to": {
+       "pos": [
+        0.5,
+        1.2,
+        2.0
+       ],
+       "target": [
+        0,
+        0.9,
+        -1.5
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mood": "shocked",
+       "pose": "armsUp",
+       "mark": "you"
+      }
+     ],
+     "location": "UNDER THE PIER",
+     "words": [
+      {
+       "at": {
+        "cue": "sink"
+       },
+       "text": "GLUB",
+       "color": "white",
+       "x": 64,
+       "y": 30,
+       "rot": 6
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "sink": {
+     "word": "sink"
+    }
+   },
+   "music": "tense",
+   "sfx": [
+    {
+     "at": "start",
+     "tag": "whoosh"
+    }
+   ],
+   "n": 50
+  },
+  {
+   "text": "Because sometime in the last forty days, the app took swimming.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "underwater",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "shocked",
+       "pose": "armsUp",
+       "mark": "you"
+      }
+     ],
+     "subject": "you",
+     "tags": [
+      {
+       "text": "− SWIMMING (FOUND OUT THE HARD WAY)",
+       "x": 50,
+       "y": 24,
+       "color": "#FF5A5F",
+       "at": {
+        "cue": "swimming"
+       }
+      }
+     ],
+     "stamp": {
+      "text": "NERFED",
+      "sub": "SWIMMING",
+      "color": "#FF5A5F",
+      "at": {
+       "cue": "swimming"
+      }
+     }
+    }
+   ],
+   "cues": {
+    "swimming": {
+     "word": "swimming"
+    }
+   },
+   "n": 51
+  },
+  {
+   "text": "Milo, who only came to \"carry the cooler\", dives in and drags you out.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "pier",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "milo",
+       "mood": "shocked",
+       "pose": "stand",
+       "mark": "milo"
+      }
+     ],
+     "subject": "milo",
+     "tags": [
+      {
+       "text": "MILO · COOLER CARRIER",
+       "x": 60,
+       "y": 28,
+       "color": "#47E1D0"
+      }
+     ]
+    },
+    {
+     "kind": "scene",
+     "set": "underwater",
+     "cam": "wide",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "shocked",
+       "pose": "armsUp",
+       "mark": "you"
+      },
+      {
+       "id": "milo",
+       "mood": "angry",
+       "pose": "catch",
+       "mark": "milo",
+       "face": "you"
+      }
+     ],
+     "at": {
+      "cue": "dives"
+     }
+    }
+   ],
+   "cues": {
+    "dives": {
+     "word": "dives"
+    }
+   },
+   "n": 52
+  },
+  {
+   "text": "And here's the creepy part. You remember swimming. Summer camp, the pool, the cannonballs. Your body just doesn't know how anymore.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "pier",
+     "cam": {
+      "from": {
+       "pos": [
+        1.4,
+        0.9,
+        -6.0
+       ],
+       "target": [
+        0,
+        0.5,
+        -8.6
+       ]
+      },
+      "to": {
+       "pos": [
+        1.4,
+        0.9,
+        -6.0
+       ],
+       "target": [
+        0,
+        0.5,
+        -8.6
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mood": "sad",
+       "pose": "tired",
+       "mark": "you"
+      },
+      {
+       "id": "milo",
+       "mood": "worried",
+       "pose": "stand",
+       "pos": [
+        0.8,
+        -8.0
+       ],
+       "face": "you"
+      },
+      {
+       "id": "jess",
+       "mood": "worried",
+       "pose": "stand",
+       "mark": "jess",
+       "face": "you"
+      }
+     ]
+    },
+    {
+     "kind": "scene",
+     "set": "pier",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "sad",
+       "pose": "tired",
+       "mark": "you"
+      }
+     ],
+     "subject": "you",
+     "at": {
+      "cue": "body"
+     }
+    }
+   ],
+   "cues": {
+    "body": {
+     "word": "body"
+    }
+   },
+   "music": "sad",
+   "n": 53
+  },
+  {
+   "text": "Try this right now. Grab a pen, watch only your hand in a mirror, and sign your name. Terrible, right? Do it ten times and you'll get better, even though your memories didn't change at all. That's how your brain works. A famous patient known as H.M. lost the ability to form new memories after surgery in 1953. But when scientists gave him a tricky mirror-drawing task, he got better every day, even though each day he said he'd never done it before.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "stamp",
+     "text": "TRY THIS",
+     "sub": "SIGN YOUR NAME IN A MIRROR",
+     "bg": "#1b1f3b"
+    },
+    {
+     "kind": "scene",
+     "set": "bedroom_n",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "neutral",
+       "pose": "holdUp",
+       "mark": "center",
+       "prop": "phone"
+      }
+     ],
+     "subject": "you",
+     "at": {
+      "cue": "terrible"
+     },
+     "words": [
+      {
+       "at": {
+        "cue": "terrible"
+       },
+       "text": "TERRIBLE.",
+       "color": "coral",
+       "x": 66,
+       "y": 30,
+       "rot": 6
+      }
+     ]
+    },
+    {
+     "kind": "scene",
+     "set": "bedroom_n",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "happy",
+       "pose": "holdUp",
+       "mark": "center",
+       "prop": "phone"
+      }
+     ],
+     "subject": "you",
+     "at": {
+      "cue": "better"
+     },
+     "tags": [
+      {
+       "text": "+ BETTER EVERY TRY",
+       "x": 70,
+       "y": 30,
+       "color": "#3DDC84",
+       "at": {
+        "cue": "better"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "number",
+     "at": {
+      "cue": "patient"
+     },
+     "label": "PATIENT H.M. · SURGERY",
+     "from": 1900,
+     "to": 1953,
+     "sub": "Lost the ability to form new memories",
+     "source": "Scoville & Milner (1957)",
+     "bg": "#1b1f3b"
+    },
+    {
+     "kind": "scene",
+     "set": "bedroom_n",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "neutral",
+       "pose": "stand",
+       "mark": "center"
+      }
+     ],
+     "subject": "you",
+     "at": {
+      "cue": "mirror"
+     },
+     "zoom": {
+      "art": "brain",
+      "label": "GOT BETTER EVERY DAY",
+      "x": 72,
+      "y": 46,
+      "r": 160,
+      "from": [
+       52,
+       34
+      ],
+      "at": {
+       "cue": "mirror"
+      }
+     }
+    }
+   ],
+   "cues": {
+    "terrible": {
+     "word": "terrible"
+    },
+    "better": {
+     "word": "better"
+    },
+    "patient": {
+     "word": "patient"
+    },
+    "mirror": {
+     "word": "mirror",
+     "nth": 2
+    }
+   },
+   "n": 54
+  },
+  {
+   "text": "Skills and memories are stored in different parts of the brain. The app only deletes skills.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "bedroom_n",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "neutral",
+       "pose": "stand",
+       "mark": "center"
+      }
+     ],
+     "subject": "you",
+     "zoom": {
+      "art": "brain",
+      "label": "SKILLS ≠ MEMORIES",
+      "x": 72,
+      "y": 46,
+      "r": 160,
+      "from": [
+       52,
+       34
+      ],
+      "at": "start"
+     },
+     "stamp": {
+      "text": "SKILLS ONLY",
+      "sub": "MEMORIES STAY",
+      "color": "#FF5A5F",
+      "at": {
+       "cue": "deletes"
+      }
+     }
+    }
+   ],
+   "cues": {
+    "deletes": {
+     "word": "deletes"
+    }
+   },
+   "n": 55
+  },
+  {
+   "text": "Which means anything could already be gone. You just won't know until you need it.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "bedroom_n",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "worried",
+       "pose": "stand",
+       "mark": "center"
+      }
+     ],
+     "subject": "you",
+     "tags": [
+      {
+       "text": "− ???",
+       "x": 70,
+       "y": 30,
+       "color": "#FF5A5F",
+       "at": "start"
+      },
+      {
+       "text": "− ???",
+       "x": 70,
+       "y": 38,
+       "color": "#FF5A5F",
+       "at": {
+        "cue": "need"
+       }
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "need": {
+     "word": "need"
+    }
+   },
+   "music": "tense",
+   "n": 56
+  },
+  {
+   "text": "So you make a list. Every morning, you test every skill you've ever had.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": {
+      "from": {
+       "pos": [
+        0.4,
+        1.55,
+        2.4
+       ],
+       "target": [
+        -0.6,
+        1.1,
+        -1.6
+       ]
+      },
+      "to": {
+       "pos": [
+        0.25,
+        1.5,
+        2.0
+       ],
+       "target": [
+        -0.6,
+        1.1,
+        -1.6
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mood": "neutral",
+       "pose": "stand",
+       "mark": "stove",
+       "prop": "clipboard"
+      }
+     ],
+     "location": "EVERY MORNING"
+    }
+   ],
+   "n": 57
+  },
+  {
+   "text": "Tie a knot. Check. Ride a bike. Check. Read a menu. Check. Snap your fingers. Nothing.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "neutral",
+       "pose": "stand",
+       "mark": "stove",
+       "prop": "clipboard"
+      }
+     ],
+     "subject": "you",
+     "grid": {
+      "slots": [
+       {
+        "label": "TIE A KNOT ✓",
+        "state": "have"
+       },
+       {
+        "label": "RIDE A BIKE ✓",
+        "state": "have"
+       },
+       {
+        "label": "READ A MENU ✓",
+        "state": "have"
+       },
+       {
+        "label": "SNAP FINGERS",
+        "state": "gone"
+       }
+      ],
+      "x": 74,
+      "y": 56,
+      "title": "MORNING CHECK",
+      "at": {
+       "cue": "snap"
+      }
+     }
+    },
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "shocked",
+       "pose": "stand",
+       "mark": "stove"
+      }
+     ],
+     "subject": "you",
+     "at": {
+      "cue": "nothing"
+     },
+     "tags": [
+      {
+       "text": "− SNAPPING YOUR FINGERS",
+       "x": 20,
+       "y": 30,
+       "color": "#FF5A5F"
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "snap": {
+     "word": "snap"
+    },
+    "nothing": {
+     "word": "nothing"
+    }
+   },
+   "n": 58
+  },
+  {
+   "text": "You relearn swimming. Ding. The app takes riding a bike. They say you never forget how to ride a bike. Wrong.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "happy",
+       "pose": "stand",
+       "mark": "stove"
+      }
+     ],
+     "subject": "you",
+     "grid": {
+      "slots": [
+       {
+        "label": "SWIMMING",
+        "state": "new"
+       },
+       {
+        "label": "RIDE A BIKE",
+        "state": "gone"
+       },
+       {
+        "label": "COOKING",
+        "state": "have"
+       }
+      ],
+      "x": 74,
+      "y": 56,
+      "at": {
+       "cue": "ding"
+      }
+     }
+    },
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "angry",
+       "pose": "stand",
+       "mark": "stove"
+      }
+     ],
+     "subject": "you",
+     "at": {
+      "cue": "they"
+     },
+     "stamp": {
+      "text": "MYTH",
+      "sub": "\"YOU NEVER FORGET\"",
+      "color": "#FF5A5F",
+      "at": {
+       "cue": "wrong"
+      }
+     }
+    }
+   ],
+   "cues": {
+    "ding": {
+     "word": "ding"
+    },
+    "they": {
+     "word": "they"
+    },
+    "wrong": {
+     "word": "wrong"
+    }
+   },
+   "spine": {
+    "MASTERED": {
+     "value": 41,
+     "at": {
+      "cue": "ding"
+     }
+    },
+    "FORGOTTEN": {
+     "value": 41,
+     "at": {
+      "cue": "ding"
+     }
+    }
+   },
+   "n": 59
+  },
+  {
+   "text": "You relearn the bike. Ding. It takes your Spanish, mid-sentence, on your second date with Jess.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cafe_day",
+     "cam": {
+      "from": {
+       "pos": [
+        2.3,
+        1.55,
+        1.5
+       ],
+       "target": [
+        -0.5,
+        1.2,
+        -1.5
+       ]
+      },
+      "to": {
+       "pos": [
+        2.0,
+        1.55,
+        1.2
+       ],
+       "target": [
+        -0.5,
+        1.2,
+        -1.5
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "jess",
+       "mood": "happy",
+       "pose": "stand",
+       "mark": "jess",
+       "face": "you"
+      },
+      {
+       "id": "you",
+       "mood": "happy",
+       "pose": "stand",
+       "mark": "customer",
+       "face": "jess"
+      }
+     ],
+     "bubble": {
+      "text": "Y entonces mi... uh...",
+      "x": 40,
+      "y": 28,
+      "side": "left",
+      "at": {
+       "cue": "spanish"
+      }
+     }
+    },
+    {
+     "kind": "scene",
+     "set": "cafe_day",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "jess",
+       "mood": "shocked",
+       "pose": "stand",
+       "mark": "jess",
+       "face": "you"
+      },
+      {
+       "id": "you",
+       "mood": "worried",
+       "pose": "stand",
+       "mark": "customer",
+       "face": "jess"
+      }
+     ],
+     "subject": "jess",
+     "at": {
+      "cue": "second"
+     },
+     "tags": [
+      {
+       "text": "− SPANISH (MID-SENTENCE)",
+       "x": 66,
+       "y": 30,
+       "color": "#FF5A5F"
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "ding": {
+     "word": "ding"
+    },
+    "spanish": {
+     "word": "spanish"
+    },
+    "second": {
+     "word": "second"
+    }
+   },
+   "spine": {
+    "MASTERED": {
+     "value": 42,
+     "at": {
+      "cue": "ding"
+     }
+    },
+    "FORGOTTEN": {
+     "value": 42,
+     "at": {
+      "cue": "ding"
+     }
+    }
+   },
+   "n": 60
+  },
+  {
+   "text": "You try sleeping on it. Scientists found that a night of sleep can make a newly learned motor skill about twenty percent faster, while the same time awake barely helps.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "bedroom_n",
+     "cam": {
+      "from": {
+       "pos": [
+        0.6,
+        1.25,
+        0.9
+       ],
+       "target": [
+        -1.5,
+        0.95,
+        -1.1
+       ]
+      },
+      "to": {
+       "pos": [
+        0.35,
+        1.2,
+        0.6
+       ],
+       "target": [
+        -1.5,
+        0.95,
+        -1.1
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mood": "sad",
+       "pose": "sit",
+       "mark": "bed"
+      }
+     ],
+     "location": "11:00 PM"
+    },
+    {
+     "kind": "number",
+     "at": {
+      "cue": "twenty"
+     },
+     "label": "FASTER AFTER A NIGHT OF SLEEP",
+     "from": 0,
+     "to": 20,
+     "unit": "%",
+     "sub": "New motor skill, tested next day",
+     "source": "Walker et al., Neuron (2002)"
+    }
+   ],
+   "cues": {
+    "twenty": {
+     "word": "twenty"
+    }
+   },
+   "n": 61
+  },
+  {
+   "text": "So you sleep twelve hours a night to lock your skills in. It helps your juggling. It doesn't stop the app.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "bedroom_n",
+     "cam": {
+      "from": {
+       "pos": [
+        0.6,
+        1.25,
+        0.9
+       ],
+       "target": [
+        -1.5,
+        0.95,
+        -1.1
+       ]
+      },
+      "to": {
+       "pos": [
+        0.35,
+        1.2,
+        0.6
+       ],
+       "target": [
+        -1.5,
+        0.95,
+        -1.1
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mood": "neutral",
+       "pose": "sit",
+       "mark": "bed"
+      }
+     ],
+     "words": [
+      {
+       "at": "start",
+       "text": "Zzz",
+       "color": "white",
+       "x": 30,
+       "y": 30,
+       "rot": -6
+      }
+     ]
+    },
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": {
+      "from": {
+       "pos": [
+        1.6,
+        1.45,
+        2.0
+       ],
+       "target": [
+        0.6,
+        1.2,
+        -0.2
+       ]
+      },
+      "to": {
+       "pos": [
+        1.6,
+        1.45,
+        2.0
+       ],
+       "target": [
+        0.6,
+        1.2,
+        -0.2
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mood": "happy",
+       "pose": "holdUp",
+       "mark": "center"
+      }
+     ],
+     "at": {
+      "cue": "helps"
+     },
+     "props": [
+      {
+       "kind": "juggle",
+       "pos": [
+        0.6,
+        0.35
+       ],
+       "y": 0.95
+      }
+     ]
+    },
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "worried",
+       "pose": "stand",
+       "mark": "center"
+      }
+     ],
+     "subject": "you",
+     "at": {
+      "cue": "stop"
+     },
+     "tags": [
+      {
+       "text": "− ???",
+       "x": 70,
+       "y": 30,
+       "color": "#FF5A5F"
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "helps": {
+     "word": "helps"
+    },
+    "stop": {
+     "word": "stop"
+    }
+   },
+   "n": 62
+  },
+  {
+   "text": "Fast-forward to day sixty. You've mastered ninety-eight skills. And lost ninety-seven.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "number",
+     "label": "SKILLS MASTERED",
+     "from": 42,
+     "to": 98,
+     "sub": "DAYS FLY BY",
+     "bg": "#1b1f3b"
+    },
+    {
+     "kind": "number",
+     "at": {
+      "cue": "lost"
+     },
+     "label": "SKILLS LOST",
+     "from": 42,
+     "to": 97,
+     "sub": "DAY 60",
+     "bg": "#3a1620"
+    }
+   ],
+   "cues": {
+    "lost": {
+     "word": "lost"
+    }
+   },
+   "spine": {
+    "MASTERED": 98,
+    "FORGOTTEN": 97
+   },
+   "n": 63
+  },
+  {
+   "text": "Which brings us back to the arena.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "backstage",
+     "cam": {
+      "from": {
+       "pos": [
+        1.2,
+        1.45,
+        2.6
+       ],
+       "target": [
+        0.1,
+        1.15,
+        -1.6
+       ]
+      },
+      "to": {
+       "pos": [
+        0.9,
+        1.4,
+        2.1
+       ],
+       "target": [
+        0.1,
+        1.15,
+        -1.6
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mood": "worried",
+       "pose": "stand",
+       "mark": "you"
+      }
+     ],
+     "location": "SOLD-OUT ARENA · 8:00 PM"
+    }
+   ],
+   "n": 64
+  },
+  {
+   "text": "An hour before the show, your hands were shaking. So you opened the app one more time and learned stage presence. Ding.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "backstage",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "worried",
+       "pose": "stand",
+       "mark": "you",
+       "prop": "phone"
+      }
+     ],
+     "subject": "you",
+     "words": [
+      {
+       "at": {
+        "cue": "shaking"
+       },
+       "text": "shake shake",
+       "color": "white",
+       "x": 34,
+       "y": 62,
+       "rot": -4
+      }
+     ]
+    },
+    {
+     "kind": "scene",
+     "set": "backstage",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "smug",
+       "pose": "stand",
+       "mark": "you",
+       "prop": "phone"
+      }
+     ],
+     "subject": "you",
+     "at": {
+      "cue": "stage"
+     },
+     "stamp": {
+      "text": "DING!",
+      "sub": "STAGE PRESENCE MASTERED",
+      "color": "#3DDC84",
+      "at": {
+       "cue": "ding"
+      }
+     },
+     "tags": [
+      {
+       "text": "+ STAGE PRESENCE",
+       "x": 20,
+       "y": 30,
+       "color": "#3DDC84",
+       "at": {
+        "cue": "ding"
+       }
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "shaking": {
+     "word": "shaking"
+    },
+    "stage": {
+     "word": "stage"
+    },
+    "ding": {
+     "word": "ding"
+    }
+   },
+   "spine": {
+    "MASTERED": {
+     "value": 99,
+     "at": {
+      "cue": "ding"
+     }
+    }
+   },
+   "n": 65
+  },
+  {
+   "text": "And the app took guitar.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "backstage",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "shocked",
+       "pose": "stand",
+       "mark": "you"
+      }
+     ],
+     "subject": "you",
+     "tags": [
+      {
+       "text": "− GUITAR (THE ONE YOU NEEDED)",
+       "x": 62,
+       "y": 34,
+       "color": "#FF5A5F",
+       "at": {
+        "cue": "guitar"
+       }
+      }
+     ],
+     "stamp": {
+      "text": "NERFED",
+      "sub": "GUITAR",
+      "color": "#FF5A5F",
+      "at": {
+       "cue": "guitar"
+      }
+     }
+    }
+   ],
+   "cues": {
+    "guitar": {
+     "word": "guitar"
+    }
+   },
+   "spine": {
+    "FORGOTTEN": {
+     "value": 98,
+     "at": {
+      "cue": "guitar"
+     }
+    }
+   },
+   "n": 66
+  },
+  {
+   "text": "Now twenty thousand people are waiting for a solo you can't play.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "backstage",
+     "cam": {
+      "from": {
+       "pos": [
+        1.4,
+        1.35,
+        1.5
+       ],
+       "target": [
+        -0.15,
+        0.9,
+        -1.95
+       ]
+      },
+      "to": {
+       "pos": [
+        1.2,
+        1.3,
+        1.0
+       ],
+       "target": [
+        -0.15,
+        0.9,
+        -1.95
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mood": "worried",
+       "pose": "stand",
+       "mark": "you",
+       "face": -1.9
+      }
+     ]
+    }
+   ],
+   "n": 67
+  },
+  {
+   "text": "Your manager says, \"Just learn it again.\" But that takes an hour. You have five minutes.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "backstage",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "worried",
+       "pose": "stand",
+       "mark": "you",
+       "prop": "phone"
+      }
+     ],
+     "subject": "you",
+     "wheel": {
+      "items": [
+       "WALKING?",
+       "TALKING?",
+       "READING?",
+       "COOKING",
+       "DRIVING",
+       "JUGGLING",
+       "BACKFLIPS",
+       "CHESS"
+      ],
+      "title": "WHAT'S LEFT",
+      "x": 74,
+      "y": 54,
+      "at": "start"
+     },
+     "stamp": {
+      "text": "5:00",
+      "sub": "UNTIL SHOWTIME",
+      "color": "#FF5A5F",
+      "at": {
+       "cue": "five"
+      }
+     }
+    }
+   ],
+   "cues": {
+    "five": {
+     "word": "five"
+    }
+   },
+   "n": 68
+  },
+  {
+   "text": "Then the door opens. It's Milo, holding his terrible ukulele.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "backstage",
+     "cam": {
+      "from": {
+       "pos": [
+        1.2,
+        1.45,
+        2.6
+       ],
+       "target": [
+        0.1,
+        1.15,
+        -1.6
+       ]
+      },
+      "to": {
+       "pos": [
+        0.9,
+        1.4,
+        2.1
+       ],
+       "target": [
+        0.1,
+        1.15,
+        -1.6
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mood": "shocked",
+       "pose": "stand",
+       "mark": "you",
+       "face": "milo"
+      },
+      {
+       "id": "milo",
+       "mood": "happy",
+       "pose": "walk",
+       "pos": [
+        -3.4,
+        1.8
+       ],
+       "walkTo": [
+        -0.7,
+        -0.6
+       ],
+       "face": "you"
+      }
+     ]
+    }
+   ],
+   "music": "sad",
+   "n": 69
+  },
+  {
+   "text": "\"Three chords,\" he says. \"It's all I know. Took me two years. I can teach you in five minutes.\"",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "backstage",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "milo",
+       "mood": "happy",
+       "pose": "teach",
+       "pos": [
+        -0.7,
+        -0.6
+       ],
+       "face": "you"
+      },
+      {
+       "id": "you",
+       "mood": "worried",
+       "pose": "stand",
+       "mark": "you",
+       "face": "milo"
+      }
+     ],
+     "subject": "milo"
+    }
+   ],
+   "talker": "milo",
+   "n": 70
+  },
+  {
+   "text": "You learn them badly. Your fingers hurt. It's the first thing you've learned the slow way in sixty days.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "backstage",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you_uke",
+       "mood": "worried",
+       "pose": "strum",
+       "mark": "you"
+      },
+      {
+       "id": "milo",
+       "mood": "happy",
+       "pose": "teach",
+       "pos": [
+        -0.7,
+        -0.6
+       ],
+       "face": "you_uke"
+      }
+     ],
+     "subject": "you_uke",
+     "words": [
+      {
+       "at": {
+        "cue": "hurt"
+       },
+       "text": "ow",
+       "color": "coral",
+       "x": 62,
+       "y": 40,
+       "rot": 8
+      }
+     ]
+    },
+    {
+     "kind": "scene",
+     "set": "backstage",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you_uke",
+       "mood": "happy",
+       "pose": "strum",
+       "mark": "you"
+      }
+     ],
+     "subject": "you_uke",
+     "at": {
+      "cue": "first"
+     },
+     "tags": [
+      {
+       "text": "+ 3 CHORDS (THE SLOW WAY)",
+       "x": 62,
+       "y": 30,
+       "color": "#47E1D0",
+       "at": {
+        "cue": "slow"
+       }
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "hurt": {
+     "word": "hurt"
+    },
+    "first": {
+     "word": "first"
+    },
+    "slow": {
+     "word": "slow"
+    }
+   },
+   "n": 71
+  },
+  {
+   "text": "You walk on stage holding a ukulele. Twenty thousand people go quiet.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "stage",
+     "cam": {
+      "from": {
+       "pos": [
+        0,
+        1.4,
+        9.5
+       ],
+       "target": [
+        0,
+        1.4,
+        -1
+       ]
+      },
+      "to": {
+       "pos": [
+        0,
+        1.3,
+        7.5
+       ],
+       "target": [
+        0,
+        1.35,
+        -1
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you_uke",
+       "mood": "worried",
+       "pose": "stand",
+       "mark": "you"
+      }
+     ],
+     "location": "SOLD-OUT ARENA · 9:00 PM"
+    },
+    {
+     "kind": "scene",
+     "set": "stage",
+     "cam": {
+      "from": {
+       "pos": [
+        0.4,
+        1.5,
+        -1.0
+       ],
+       "target": [
+        0,
+        0.6,
+        12
+       ]
+      },
+      "to": {
+       "pos": [
+        0.2,
+        1.5,
+        -0.6
+       ],
+       "target": [
+        0,
+        0.6,
+        12
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you_uke",
+       "mood": "worried",
+       "pose": "stand",
+       "mark": "you",
+       "face": 3.14
+      }
+     ],
+     "at": {
+      "cue": "twenty"
+     },
+     "words": [
+      {
+       "at": {
+        "cue": "quiet"
+       },
+       "text": "...",
+       "color": "white",
+       "x": 50,
+       "y": 30
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "twenty": {
+     "word": "twenty"
+    },
+    "quiet": {
+     "word": "quiet"
+    }
+   },
+   "music": "epic",
+   "n": 72
+  },
+  {
+   "text": "You play three chords. Badly. Milo plays them next to you. Worse.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "stage",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you_uke",
+       "mood": "worried",
+       "pose": "strum",
+       "mark": "you"
+      },
+      {
+       "id": "milo",
+       "mood": "happy",
+       "pose": "strum",
+       "mark": "milo"
+      }
+     ],
+     "subject": "you_uke"
+    },
+    {
+     "kind": "scene",
+     "set": "stage",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you_uke",
+       "mood": "happy",
+       "pose": "strum",
+       "mark": "you"
+      },
+      {
+       "id": "milo",
+       "mood": "happy",
+       "pose": "strum",
+       "mark": "milo"
+      }
+     ],
+     "subject": "milo",
+     "at": {
+      "cue": "milo"
+     },
+     "words": [
+      {
+       "at": {
+        "cue": "worse"
+       },
+       "text": "WORSE.",
+       "color": "coral",
+       "x": 66,
+       "y": 30,
+       "rot": 6
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "milo": {
+     "word": "milo"
+    },
+    "worse": {
+     "word": "worse"
+    }
+   },
+   "n": 73
+  },
+  {
+   "text": "And the whole arena starts singing along.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "stage",
+     "cam": {
+      "from": {
+       "pos": [
+        0.0,
+        1.6,
+        -0.5
+       ],
+       "target": [
+        0,
+        1.0,
+        14
+       ]
+      },
+      "to": {
+       "pos": [
+        0.0,
+        1.9,
+        0.2
+       ],
+       "target": [
+        0,
+        1.0,
+        14
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you_uke",
+       "mood": "happy",
+       "pose": "strum",
+       "mark": "you",
+       "face": 3.14
+      },
+      {
+       "id": "milo",
+       "mood": "happy",
+       "pose": "strum",
+       "mark": "milo",
+       "face": 3.14
+      }
+     ],
+     "tags": [
+      {
+       "text": "+ 20,000 PEOPLE SINGING",
+       "x": 50,
+       "y": 22,
+       "color": "#3DDC84",
+       "at": {
+        "cue": "singing"
+       }
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "singing": {
+     "word": "singing"
+    }
+   },
+   "n": 74
+  },
+  {
+   "text": "It's the best show of the tour. Nobody even notices the solo is missing.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "stage",
+     "cam": {
+      "from": {
+       "pos": [
+        0,
+        1.4,
+        9.5
+       ],
+       "target": [
+        0,
+        1.4,
+        -1
+       ]
+      },
+      "to": {
+       "pos": [
+        0,
+        1.3,
+        7.5
+       ],
+       "target": [
+        0,
+        1.35,
+        -1
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you_uke",
+       "mood": "happy",
+       "pose": "strum",
+       "mark": "you"
+      },
+      {
+       "id": "milo",
+       "mood": "happy",
+       "pose": "strum",
+       "mark": "milo"
+      }
+     ],
+     "stamp": {
+      "text": "BEST SHOW",
+      "sub": "OF THE TOUR",
+      "color": "#FFD23F",
+      "at": {
+       "cue": "best"
+      }
+     }
+    }
+   ],
+   "cues": {
+    "best": {
+     "word": "best"
+    }
+   },
+   "n": 75
+  },
+  {
+   "text": "That night, your phone buzzes one last time.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "bedroom_n",
+     "cam": {
+      "from": {
+       "pos": [
+        0.6,
+        1.25,
+        0.9
+       ],
+       "target": [
+        -1.5,
+        0.95,
+        -1.1
+       ]
+      },
+      "to": {
+       "pos": [
+        0.35,
+        1.2,
+        0.6
+       ],
+       "target": [
+        -1.5,
+        0.95,
+        -1.1
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mood": "neutral",
+       "pose": "sit",
+       "mark": "bed",
+       "prop": "phone"
+      }
+     ],
+     "location": "THAT NIGHT"
+    }
+   ],
+   "music": "tense",
+   "sfx": [
+    {
+     "at": "start",
+     "tag": "tick"
+    }
+   ],
+   "n": 76
+  },
+  {
+   "text": "\"Skill Store: one final skill, on us. Price: one random skill.\"",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "bedroom_n",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "neutral",
+       "pose": "sit",
+       "mark": "bed",
+       "prop": "phone"
+      }
+     ],
+     "subject": "you",
+     "phone": {
+      "title": "One final skill, on us.",
+      "body": "Price: one random skill.",
+      "button": "ACCEPT",
+      "x": 72
+     }
+    }
+   ],
+   "n": 77
+  },
+  {
+   "text": "You think about it. Then you type: patience.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "bedroom_n",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "neutral",
+       "pose": "sit",
+       "mark": "bed",
+       "prop": "phone"
+      }
+     ],
+     "subject": "you"
+    },
+    {
+     "kind": "scene",
+     "set": "bedroom_n",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "smug",
+       "pose": "sit",
+       "mark": "bed",
+       "prop": "phone"
+      }
+     ],
+     "subject": "you",
+     "at": {
+      "cue": "type"
+     },
+     "phone": {
+      "title": "Learn a skill",
+      "body": "PATIENCE",
+      "button": "ACCEPT",
+      "x": 72,
+      "press": 30
+     }
+    }
+   ],
+   "cues": {
+    "type": {
+     "word": "type"
+    }
+   },
+   "n": 78
+  },
+  {
+   "text": "Ding. The wheel spins through everything you have left. Cooking. Driving. Juggling. Backflips.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "bedroom_n",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "smug",
+       "pose": "sit",
+       "mark": "bed",
+       "prop": "phone"
+      }
+     ],
+     "subject": "you",
+     "stamp": {
+      "text": "DING!",
+      "sub": "PATIENCE MASTERED",
+      "color": "#3DDC84",
+      "at": {
+       "cue": "ding"
+      }
+     },
+     "wheel": {
+      "items": [
+       "COOKING",
+       "DRIVING",
+       "JUGGLING",
+       "BACKFLIPS",
+       "CHESS",
+       "SWIMMING",
+       "3 CHORDS",
+       "LEARN ANYTHING IN 1 HOUR"
+      ],
+      "title": "PRICE",
+      "x": 74,
+      "y": 54,
+      "at": {
+       "cue": "wheel"
+      }
+     }
+    }
+   ],
+   "cues": {
+    "ding": {
+     "word": "ding"
+    },
+    "wheel": {
+     "word": "wheel"
+    }
+   },
+   "spine": {
+    "MASTERED": {
+     "value": 100,
+     "at": {
+      "cue": "ding"
+     }
+    }
+   },
+   "n": 79
+  },
+  {
+   "text": "And it stops on one you didn't even know was on the list.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "bedroom_n",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "worried",
+       "pose": "sit",
+       "mark": "bed",
+       "prop": "phone"
+      }
+     ],
+     "subject": "you",
+     "wheel": {
+      "items": [
+       "COOKING",
+       "DRIVING",
+       "JUGGLING",
+       "BACKFLIPS",
+       "CHESS",
+       "SWIMMING",
+       "3 CHORDS",
+       "LEARN ANYTHING IN 1 HOUR"
+      ],
+      "title": "PRICE",
+      "x": 74,
+      "y": 54,
+      "at": "start"
+     }
+    }
+   ],
+   "n": 80
+  },
+  {
+   "text": "Learning anything in one hour.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "bedroom_n",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "shocked",
+       "pose": "sit",
+       "mark": "bed",
+       "prop": "phone"
+      }
+     ],
+     "subject": "you",
+     "wheel": {
+      "items": [
+       "COOKING",
+       "DRIVING",
+       "JUGGLING",
+       "BACKFLIPS",
+       "CHESS",
+       "SWIMMING",
+       "3 CHORDS",
+       "LEARN ANYTHING IN 1 HOUR"
+      ],
+      "stop": 7,
+      "spin": 22,
+      "vanish": true,
+      "title": "PRICE",
+      "x": 74,
+      "y": 54,
+      "at": "start"
+     }
+    }
+   ],
+   "spine": {
+    "FORGOTTEN": {
+     "value": 99,
+     "at": "end"
+    }
+   },
+   "minSeconds": 3.2,
+   "n": 81
+  },
+  {
+   "text": "You keep every skill you have left. You just can't get new ones for free anymore.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "stamp",
+     "text": "POWER DELETED",
+     "sub": "SKILL STORE HAS BEEN REMOVED",
+     "bg": "#FF5A5F"
+    },
+    {
+     "kind": "scene",
+     "set": "bedroom_n",
+     "cam": {
+      "from": {
+       "pos": [
+        0.6,
+        1.25,
+        0.9
+       ],
+       "target": [
+        -1.5,
+        0.95,
+        -1.1
+       ]
+      },
+      "to": {
+       "pos": [
+        0.35,
+        1.2,
+        0.6
+       ],
+       "target": [
+        -1.5,
+        0.95,
+        -1.1
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mood": "neutral",
+       "pose": "sit",
+       "mark": "bed"
+      }
+     ],
+     "at": {
+      "cue": "keep"
+     }
+    }
+   ],
+   "cues": {
+    "keep": {
+     "word": "keep"
+    }
+   },
+   "n": 82
+  },
+  {
+   "text": "The next morning, you try to make toast. You burn it. Cooking went weeks ago.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": {
+      "from": {
+       "pos": [
+        -1.1,
+        1.5,
+        0.7
+       ],
+       "target": [
+        -2.6,
+        1.1,
+        -2.3
+       ]
+      },
+      "to": {
+       "pos": [
+        -1.3,
+        1.45,
+        0.4
+       ],
+       "target": [
+        -2.6,
+        1.1,
+        -2.3
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mood": "shocked",
+       "pose": "stand",
+       "mark": "toast"
+      }
+     ],
+     "location": "THE NEXT MORNING",
+     "props": [
+      {
+       "kind": "smoke",
+       "pos": [
+        -2.15,
+        -2.75
+       ],
+       "y": 1.0
+      }
+     ],
+     "tags": [
+      {
+       "text": "− COOKING (WEEKS AGO)",
+       "x": 64,
+       "y": 30,
+       "color": "#FF5A5F",
+       "at": {
+        "cue": "cooking"
+       }
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "cooking": {
+     "word": "cooking"
+    }
+   },
+   "music": "sad",
+   "n": 83
+  },
+  {
+   "text": "Milo hands you a pan. \"Again,\" he says.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": {
+      "from": {
+       "pos": [
+        0.4,
+        1.55,
+        2.4
+       ],
+       "target": [
+        -0.6,
+        1.1,
+        -1.6
+       ]
+      },
+      "to": {
+       "pos": [
+        0.25,
+        1.5,
+        2.0
+       ],
+       "target": [
+        -0.6,
+        1.1,
+        -1.6
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mood": "sad",
+       "pose": "stand",
+       "mark": "stove",
+       "face": "milo"
+      },
+      {
+       "id": "milo",
+       "mood": "happy",
+       "pose": "holdUp",
+       "mark": "center",
+       "prop": "pan",
+       "face": "you"
+      }
+     ]
+    }
+   ],
+   "talker": "milo",
+   "n": 84
+  },
+  {
+   "text": "Downstairs, Jess asks your name. You don't say \"Um.\" You don't say it in Spanish. You just say it.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cafe_day",
+     "cam": {
+      "from": {
+       "pos": [
+        2.3,
+        1.55,
+        1.5
+       ],
+       "target": [
+        -0.5,
+        1.2,
+        -1.5
+       ]
+      },
+      "to": {
+       "pos": [
+        2.0,
+        1.55,
+        1.2
+       ],
+       "target": [
+        -0.5,
+        1.2,
+        -1.5
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "jess",
+       "mood": "happy",
+       "pose": "stand",
+       "mark": "jess",
+       "face": "you"
+      },
+      {
+       "id": "you",
+       "mood": "neutral",
+       "pose": "stand",
+       "mark": "customer",
+       "face": "jess"
+      }
+     ]
+    },
+    {
+     "kind": "scene",
+     "set": "cafe_day",
+     "cam": "medium",
+     "cast": [
+      {
+       "id": "jess",
+       "mood": "happy",
+       "pose": "stand",
+       "mark": "jess",
+       "face": "you",
+       "prop": "cup"
+      },
+      {
+       "id": "you",
+       "mood": "happy",
+       "pose": "stand",
+       "mark": "customer",
+       "face": "jess"
+      }
+     ],
+     "subject": "you",
+     "at": {
+      "cue": "just"
+     },
+     "tags": [
+      {
+       "text": "+ SAYING YOUR NAME",
+       "x": 64,
+       "y": 30,
+       "color": "#3DDC84",
+       "at": {
+        "cue": "say"
+       }
+      }
+     ]
+    }
+   ],
+   "cues": {
+    "just": {
+     "word": "just"
+    },
+    "say": {
+     "word": "say",
+     "nth": 3
+    }
+   },
+   "n": 85
+  },
+  {
+   "text": "And on your fridge there's a new list. Swimming. Spanish. Guitar. Whistling.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": {
+      "from": {
+       "pos": [
+        -0.6,
+        1.5,
+        1.6
+       ],
+       "target": [
+        1.0,
+        1.2,
+        -2.7
+       ]
+      },
+      "to": {
+       "pos": [
+        -0.4,
+        1.48,
+        1.2
+       ],
+       "target": [
+        1.0,
+        1.2,
+        -2.7
+       ]
+      }
+     },
+     "cast": [],
+     "grid": {
+      "slots": [
+       {
+        "label": "SWIMMING",
+        "state": "have"
+       },
+       {
+        "label": "SPANISH",
+        "state": "have"
+       },
+       {
+        "label": "GUITAR",
+        "state": "have"
+       },
+       {
+        "label": "WHISTLING",
+        "state": "have"
+       }
+      ],
+      "x": 30,
+      "y": 50,
+      "title": "THE SLOW WAY",
+      "at": {
+       "cue": "list"
+      }
+     }
+    }
+   ],
+   "cues": {
+    "list": {
+     "word": "list"
+    }
+   },
+   "n": 86
+  },
+  {
+   "text": "Learning them the slow way is going to take forever.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": "close",
+     "cast": [
+      {
+       "id": "you",
+       "mood": "neutral",
+       "pose": "stand",
+       "mark": "center"
+      }
+     ],
+     "subject": "you"
+    }
+   ],
+   "n": 87
+  },
+  {
+   "text": "And for the first time, that sounds kind of great.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": {
+      "from": {
+       "pos": [
+        0.4,
+        1.55,
+        2.4
+       ],
+       "target": [
+        -0.6,
+        1.1,
+        -1.6
+       ]
+      },
+      "to": {
+       "pos": [
+        0.25,
+        1.5,
+        2.0
+       ],
+       "target": [
+        -0.6,
+        1.1,
+        -1.6
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mood": "happy",
+       "pose": "holdUp",
+       "mark": "stove",
+       "prop": "pan"
+      },
+      {
+       "id": "milo",
+       "mood": "happy",
+       "pose": "strum",
+       "mark": "couch"
+      }
+     ]
+    }
+   ],
+   "n": 88
+  },
+  {
+   "text": "So if you had Skill Store for one day, what's the one skill you'd learn, and which one would you be scared to lose? Tell me in the comments.",
+   "voice": "narrator",
+   "shots": [
+    {
+     "kind": "pick",
+     "title": "ONE SKILL IN ONE HOUR?",
+     "options": [
+      [
+       "LEARN GUITAR",
+       "Risk: you forget how to swim"
+      ],
+      [
+       "LEARN A LANGUAGE",
+       "Risk: you forget how to drive"
+      ],
+      [
+       "FLY A PLANE",
+       "Risk: you forget how to walk"
+      ]
+     ]
+    }
+   ],
+   "music": "curious",
+   "minSeconds": 9,
+   "n": 89
+  }
+ ],
+ "music": "tense",
+ "sources": [
+  {
+   "claim": "About 20 hours of focused practice to get decent at a skill",
+   "url": "https://classcentral.com/classroom/youtube-the-first-20-hours-how-to-learn-anything-josh-kaufman-tedxcsu-158286"
+  },
+  {
+   "claim": "Practice explained about 12% of performance differences across 88 studies",
+   "url": "https://www.princeton.edu/news/2014/07/03/becoming-expert-takes-more-practice"
+  },
+  {
+   "claim": "Juggling grew grey matter that shrank back after stopping",
+   "url": "https://www.doi.org/10.1038/427311A"
+  },
+  {
+   "claim": "Patient H.M. improved at mirror drawing without remembering it",
+   "url": "https://pressbooks.cuny.edu/psy320/?p=997"
+  },
+  {
+   "claim": "A night of sleep gave about a 20% boost to a new motor skill",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/12123620/"
+  }
+ ]
+}

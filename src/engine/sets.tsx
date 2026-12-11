@@ -7,6 +7,7 @@ import {RIG} from '../rig/Character';
 import {CellMorning} from '../look/cellMorning';
 import {KitchenAM, CoffeeShop, BedroomNight} from '../look/rooms2';
 import {TestLot, ArenaBackstage} from '../look/rooms3';
+import {PierSunset, Underwater, ArenaStage} from '../look/rooms4';
 
 export type Mark = {pos: [number, number]; face: number; y?: number; seat?: number}; // seat: height of the seat surface for sitters // y: standing height (stairs, platforms) // face: radians, 0 = toward camera side (+z)
 export type Seat = {pos: [number, number]; face: number; chair?: string; stand?: boolean};
@@ -834,6 +835,21 @@ Object.assign(SETS, {
     name: 'YOUR ROOM · 11:58 PM', Component: BedroomNight, uniform: '#FFD23F', mood: 'night', sun: [1.5, 4, 3],
     marks: {bed: {pos: [-1.5, -1.1], face: Math.PI / 2, seat: 0.6}, center: {pos: [0.2, -0.6], face: 0}, desk: {pos: [2.4, -0.4], face: Math.PI}},
     seats: [], wide: {pos: [1.35, 1.45, 3.6], target: [-0.35, 1.05, -1.2]}, bg: '#1d1a45', ambience: 'ambience',
+  },
+  pier: {
+    name: 'THE PIER · SUNSET', Component: PierSunset, uniform: '#FFD23F', mood: 'golden', sun: [1.5, 3, -8],
+    marks: {you: {pos: [0.0, -8.6], face: Math.PI}, jess: {pos: [-0.6, -7.4], face: 2.6}, milo: {pos: [0.9, 0.2], face: 2.8}, center: {pos: [0, -3], face: 0}, edge: {pos: [0.0, -9.9], face: Math.PI}},
+    seats: [], wide: {pos: [1.0, 1.6, -3.2], target: [0.0, 0.9, -9.0]}, bg: '#f59a5c', ambience: 'ambience',
+  },
+  underwater: {
+    name: 'UNDER THE PIER', Component: Underwater, uniform: '#FFD23F', mood: 'day', sun: [0, 8, 0], fog: ['#2e7f9a', 3, 14],
+    marks: {you: {pos: [0, -1.5], face: 0}, milo: {pos: [0.9, -1.1], face: -0.8}, center: {pos: [0, -1.5], face: 0}},
+    seats: [], wide: {pos: [0.6, 1.4, 2.8], target: [0, 1.1, -1.5]}, bg: '#2e7f9a', ambience: 'ambience',
+  },
+  stage: {
+    name: 'ARENA · 9:00 PM', Component: ArenaStage, uniform: '#FFD23F', mood: 'night', sun: [0, 6, 4],
+    marks: {you: {pos: [-0.6, 0.5], face: 0.1}, milo: {pos: [0.6, 0.5], face: -0.1}, center: {pos: [0, 0.5], face: 0}},
+    seats: [], wide: {pos: [0, 1.4, 9.5], target: [0, 1.4, -1]}, bg: '#08080d', ambience: 'ambience',
   },
   mess_am: {...SETS.mess, marks: {...SETS.mess.marks, me: {pos: [-3.8, -2.38], face: 0}, opp: {pos: [-3.8, -0.82], face: Math.PI}, me2: {pos: [1.0, -2.38], face: 0}, opp2: {pos: [1.0, -0.82], face: Math.PI}}, name: 'MESS HALL · MORNING', mood: 'golden', sun: [-9, 5, 3], fog: ['#f3dcc0', 14, 30]},
   yard_day: {...SETS.yard, marks: {...SETS.yard.marks, race_a1: {pos: [-2.6, 1.0], face: Math.PI / 2}, race_a2: {pos: [5.2, 1.0], face: Math.PI / 2}, race_b1: {pos: [-3.0, 1.7], face: Math.PI / 2}, race_b2: {pos: [3.4, 1.7], face: Math.PI / 2}}, seats: [...SETS.yard.seats, ...FIGHT_RING], name: 'THE YARD', mood: 'day', sun: [6, 10, 6], wide: {pos: [4.4, 3.1, 5.4], target: [-0.6, 0.9, -1.3]}},

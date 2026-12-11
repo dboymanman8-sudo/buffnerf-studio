@@ -2,6 +2,7 @@
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import {useCurrentFrame} from 'remotion';
+import {Guitar as GuitarObj} from './objects';
 
 const M: React.FC<{c: string}> = ({c}) => <meshStandardMaterial color={c} roughness={0.85} />;
 const B: React.FC<{p: [number, number, number]; s: [number, number, number]; c: string; r?: [number, number, number]}> = ({p, s, c, r = [0, 0, 0]}) => (
@@ -126,4 +127,26 @@ const Smoke: React.FC<{k?: number}> = () => {
   );
 };
 
-export const PROPS: Record<string, React.FC<any>> = {smoke: Smoke, chess: Chessboard, crate: Crate, tally: Tally, chalkboard: Chalkboard, ball: Basketball, horse: Horse};
+/** Three balls in a juggling cascade, centred above the prop's position (place it at chest height in front of the hands). */
+const Juggle: React.FC = () => {
+  const f = useCurrentFrame();
+  const cols = ['#e0453f', '#47E1D0', '#FFD23F'];
+  return (
+    <group>
+      {cols.map((c, i) => {
+        const ph = ((f / 24 + i / 3) % 1);
+        const side = Math.floor(f / 24 + i / 3) % 2 ? 1 : -1;
+        const x = side * (0.22 - ph * 0.44);
+        const y = Math.sin(ph * Math.PI) * 0.42;
+        return <mesh key={i} position={[x, y, 0]} castShadow><sphereGeometry args={[0.065, 14, 10]} /><M c={c} /></mesh>;
+      })}
+    </group>
+  );
+};
+
+/** A held electric guitar (the detailed one), angled across the body. */
+const HeldGuitar: React.FC = () => (
+  <group rotation={[0.1, 0, -0.95]} scale={0.8}><GuitarObj p={[0, 0, 0]} c="#e0453f" /></group>
+);
+
+export const PROPS: Record<string, React.FC<any>> = {juggle: Juggle, guitar: HeldGuitar, smoke: Smoke, chess: Chessboard, crate: Crate, tally: Tally, chalkboard: Chalkboard, ball: Basketball, horse: Horse};

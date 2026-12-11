@@ -147,3 +147,51 @@ export const SkillGrid: React.FC<{slots: Slot[]; x?: number; y?: number; f0?: nu
     </div>
   );
 };
+
+/** The app's wheel: spins through what you have left and lands on `stop`. With `vanish`, it glitches and disappears
+ *  after landing (the app deleting itself). */
+export const SkillWheel: React.FC<{items: string[]; stop?: number; x?: number; y?: number; f0?: number; spin?: number; vanish?: boolean; title?: string}> = ({items, stop, x = 74, y = 52, f0 = 0, spin = 75, vanish, title = 'NEXT TO GO'}) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const k = pop(f, fps, f0);
+  const n = items.length, seg = 360 / n;
+  const t = Math.max(0, f - f0 - 6);
+  // angle: fast spin easing out; if no stop, it keeps spinning
+  const target = stop === undefined ? 0 : 360 * 5 - stop * seg;
+  const p = stop === undefined ? 0 : Math.min(1, t / spin);
+  const ease = 1 - Math.pow(1 - p, 3);
+  const ang = stop === undefined ? t * 14 : target * ease;
+  const landed = stop !== undefined && p >= 1;
+  const after = landed ? t - spin : 0;
+  const gl = vanish && landed && after > 25 ? Math.min(1, (after - 25) / 20) : 0;
+  const jit = gl > 0 ? Math.sin(f * 7.3) * 14 * gl : 0;
+  const R = 230;
+  const colors = ['#2a2f55', '#1f2444'];
+  return (
+    <div style={{position: 'absolute', left: `${x}%`, top: `${y}%`, transform: `translate(-50%,-50%) translateX(${jit}px) scale(${(0.6 + 0.4 * k) * (1 - gl * 0.3)})`, opacity: Math.min(1, k * 1.5) * (1 - gl), fontFamily: F, filter: gl > 0 ? `drop-shadow(${6 * gl}px 0 0 #FF5A5F) drop-shadow(${-6 * gl}px 0 0 #47E1D0)` : undefined}}>
+      <div style={{color: '#fff', fontSize: 16, fontWeight: 900, letterSpacing: 3, textAlign: 'center', marginBottom: 10, textShadow: '0 2px 8px rgba(0,0,0,0.6)'}}>SKILL STORE · {title}</div>
+      <div style={{position: 'relative', width: R * 2, height: R * 2}}>
+        <svg width={R * 2} height={R * 2} viewBox={`${-R} ${-R} ${R * 2} ${R * 2}`} style={{transform: `rotate(${ang}deg)`, filter: 'drop-shadow(0 10px 24px rgba(0,0,0,0.45))'}}>
+          <circle r={R - 2} fill="#141831" stroke="#fff" strokeOpacity={0.25} strokeWidth={3} />
+          {items.map((it, i) => {
+            const a0 = ((i * seg - 90 - seg / 2) * Math.PI) / 180, a1 = (((i + 1) * seg - 90 - seg / 2) * Math.PI) / 180;
+            const hit = landed && i === stop;
+            return (
+              <g key={i}>
+                <path d={`M0 0 L${Math.cos(a0) * (R - 6)} ${Math.sin(a0) * (R - 6)} A${R - 6} ${R - 6} 0 0 1 ${Math.cos(a1) * (R - 6)} ${Math.sin(a1) * (R - 6)} Z`} fill={hit ? '#FF5A5F' : colors[i % 2]} />
+                <g transform={`rotate(${i * seg})`}>
+                  <text x={0} y={-R * 0.58} fill="#fff" fontSize={n > 8 ? 17 : 20} fontWeight={900} textAnchor="middle" fontFamily="Mont, sans-serif">{it}</text>
+                </g>
+              </g>
+            );
+          })}
+          <circle r={26} fill="#FFD23F" stroke="#141414" strokeWidth={5} />
+        </svg>
+        {landed && stop !== undefined && (
+          <div style={{position: 'absolute', left: '50%', top: R * 2 + 14, transform: `translateX(-50%) scale(${spring({frame: after, fps, config: {damping: 10, stiffness: 200}})})`, background: '#FF5A5F', color: '#fff', fontSize: 26, fontWeight: 900, padding: '8px 20px', borderRadius: 14, whiteSpace: 'nowrap', border: '4px solid #141414'}}>− {items[stop]}</div>
+        )}
+        <svg width={40} height={40} style={{position: 'absolute', left: R - 20, top: -18}} viewBox="0 0 40 40"><path d="M20 38 L6 6 H34 Z" fill="#FF5A5F" stroke="#141414" strokeWidth={4} strokeLinejoin="round" /></svg>
+      </div>
+    </div>
+  );
+};

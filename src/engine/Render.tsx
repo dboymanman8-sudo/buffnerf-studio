@@ -9,7 +9,7 @@ import {SeriesCard, Mark} from '../brand/BuffNerf';
 import {BN, SERIES} from '../brand/mark';
 import {Caption, IntroCard, KWord, Location, NumberCard, Prompt, TitleCard} from '../overlays';
 import {MoodLights} from '../look/kit';
-import {CounterPanel, Tag, Bubble, ZoomBubble, PhoneCard, SkillGrid} from '../look/ui';
+import {CounterPanel, Tag, Bubble, ZoomBubble, PhoneCard, SkillGrid, SkillWheel} from '../look/ui';
 import {ART} from '../look/art';
 import {PROPS} from '../look/props';
 import {SETS} from './sets';
@@ -469,7 +469,8 @@ const ShotOverlay: React.FC<{ts: TShot; ep: Episode; timing?: Timing}> = ({ts, e
         </ZoomBubble>
       )}
       {shot.phone && <PhoneCard title={shot.phone.title} body={shot.phone.body} button={shot.phone.button} x={shot.phone.x} press={shot.phone.press} f0={shot.phone.at ? atFrame(shot.phone.at, line, ws, ts.lineDur) - off : 4} />}
-      {shot.grid && <SkillGrid slots={shot.grid.slots} x={shot.grid.x} y={shot.grid.y} f0={shot.grid.at ? atFrame(shot.grid.at, line, ws, ts.lineDur) - off : 4} />}
+      {shot.wheel && <SkillWheel items={shot.wheel.items} stop={shot.wheel.stop} spin={shot.wheel.spin} vanish={shot.wheel.vanish} title={shot.wheel.title} x={shot.wheel.x} y={shot.wheel.y} f0={shot.wheel.at ? atFrame(shot.wheel.at, line, ws, ts.lineDur) - off : 4} />}
+      {shot.grid && <SkillGrid slots={shot.grid.slots} title={shot.grid.title} x={shot.grid.x} y={shot.grid.y} f0={shot.grid.at ? atFrame(shot.grid.at, line, ws, ts.lineDur) - off : 4} />}
       {shot.stamp && <StampOver f0={Math.max(0, (shot.stamp.at ? atFrame(shot.stamp.at, line, ws, ts.lineDur) : 3) - (shot.stamp.at ? off : 0))} text={shot.stamp.text} sub={shot.stamp.sub} color={shot.stamp.color} />}
     </>
   );
@@ -500,7 +501,7 @@ export const EpisodeVideo: React.FC<EpisodeProps> = ({episode, timing}) => {
       {episode.captions !== false &&
         tl.lines.map((l, i) => (
           <Sequence key={`c${i}`} from={l.start} durationInFrames={l.dur}>
-            <Karaoke words={timing?.lines?.[String(episode.lines[i].n)]?.words ?? estWords(l.text)} speaker={l.voice === 'narrator' ? undefined : episode.cast[l.voice]?.name ?? l.voice} />
+            <Karaoke words={(timing?.lines?.[String(episode.lines[i].n)]?.words ?? estWords(l.text)).filter((w: any) => !w.sfx)} speaker={l.voice === 'narrator' ? undefined : episode.cast[l.voice]?.name ?? l.voice} />
           </Sequence>
         ))}
       {episode.counter ? <Counter ep={episode} tl={tl} /> : <HUD ep={episode} tl={tl} />}

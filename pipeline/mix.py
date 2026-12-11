@@ -42,11 +42,21 @@ if tl['scenes']:
     k = add('assets/sfx/ambience.mp3')
     on = '+'.join(f"between(t,{s['s']/FPS:.3f},{s['e']/FPS:.3f})" for s in tl['scenes'])
     filters.append(f"[{k}]aresample=48000,aloop=loop=-1:size=2e9,atrim=0:{total:.3f},volume=0.14,volume='if({on},1,0)':eval=frame[amb]"); parts.append('[amb]')
-bed = (tl['music'][0]['bed'] if tl['music'] else 'quirky')
-mf = f'assets/music/{bed}.mp3'
-if os.path.exists(mf):
+# music: one bed per section, switched where a line sets `music`, crossfaded over a second
+segs = tl['music'] or [{'f': 0, 'bed': 'quirky'}]
+mus = []
+for i, sg in enumerate(segs):
+    mf = f"assets/music/{sg['bed']}.mp3"
+    if not os.path.exists(mf):
+        continue
+    st = sg['f'] / FPS
+    en = (segs[i + 1]['f'] / FPS + 1.0) if i + 1 < len(segs) else total
+    dur = max(0.5, min(en, total) - st)
     k = add(mf)
-    filters.append(f"[{k}]aresample=48000,aloop=loop=-1:size=2e9,atrim=0:{total:.3f},afade=t=out:st={max(0,total-2):.3f}:d=2,volume=0.3[mus]")
+    filters.append(f"[{k}]aresample=48000,aloop=loop=-1:size=2e9,atrim=0:{dur:.3f},afade=t=in:d={0.01 if i == 0 else 1.0},afade=t=out:st={max(0, dur - (2.0 if i + 1 == len(segs) else 1.0)):.3f}:d={2.0 if i + 1 == len(segs) else 1.0},adelay={int(st * 1000)}|{int(st * 1000)},apad,atrim=0:{total:.3f}[m{i}]")
+    mus.append(f'[m{i}]')
+if mus:
+    filters.append(''.join(mus) + f'amix=inputs={len(mus)}:normalize=0,atrim=0:{total:.3f},volume=0.3[mus]')
     if voice:
         filters.append('[mus][key]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[mducked]'); parts.append('[mducked]')
     else:
