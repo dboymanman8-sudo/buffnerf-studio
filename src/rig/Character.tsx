@@ -35,6 +35,7 @@ export type Look = {
   mc?: boolean | 'quiff' | 'cowlick' | 'spikes'; // main-character kit: signature hair + headphones
   bandage?: boolean; // cheek bandage
   girl?: boolean; // only girls get hair in the soft style
+  sunglasses?: boolean; // dark shades worn over the eyes (silver rims)
   bucket?: string; // bucket hat colour
   uke?: boolean; // ukulele: on the back, or played in the 'strum' pose
   tank?: string; // tank top colour: jumpsuit top tied round the waist, bare arms
@@ -407,6 +408,14 @@ const HandProp: React.FC<{kind: string}> = ({kind}) => {
         <mesh castShadow><boxGeometry args={[0.42, 0.025, 0.3]} /><Toon c="#b8c0cc" /></mesh>
         <mesh position={[-0.08, 0.05, 0]}><sphereGeometry args={[0.07, 12, 8]} /><Toon c="#b5773b" /></mesh>
         <mesh position={[0.1, 0.04, 0.05]}><sphereGeometry args={[0.05, 10, 8]} /><Toon c="#7fae4c" /></mesh>
+      </group>
+    );
+  if (kind === 'clipboard')
+    return (
+      <group rotation={[0.3, 0.4, 0]} position={[0, 0.02, 0.06]}>
+        <mesh><boxGeometry args={[0.24, 0.32, 0.015]} /><Toon c="#8a5a3c" /></mesh>
+        <mesh position={[0, -0.01, 0.01]}><boxGeometry args={[0.2, 0.26, 0.004]} /><meshBasicMaterial color="#ffffff" /></mesh>
+        <mesh position={[0, 0.15, 0.012]}><boxGeometry args={[0.1, 0.03, 0.01]} /><Toon c="#9aa1ab" /></mesh>
       </group>
     );
   if (kind === 'pan')
@@ -820,6 +829,18 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
                 </mesh>
               ))}
             </>
+          )}
+          {look.sunglasses && (
+            <group position={[0, 0.07, 0]}>
+              {[-1, 1].map((sd) => (
+                <group key={sd} position={[sd * 0.12, 0, surfZ(0.12, 0.07, 0.03)]}>
+                  <mesh scale={[0.11, 0.085, 0.02]}><sphereGeometry args={[1, 18, 10]} /><meshBasicMaterial color="#c9d4e6" /></mesh>
+                  <mesh position={[0, 0, 0.01]} scale={[0.095, 0.072, 0.02]}><sphereGeometry args={[1, 18, 10]} /><meshBasicMaterial color="#2f3b5a" /></mesh>
+                  <mesh position={[0.03, 0.025, 0.025]} scale={[0.03, 0.012, 0.005]}><sphereGeometry args={[1, 8, 6]} /><meshBasicMaterial color="#ffffff" /></mesh>
+                </group>
+              ))}
+              <mesh position={[0, 0.01, surfZ(0, 0.08, 0.04)]}><boxGeometry args={[0.07, 0.014, 0.012]} /><meshBasicMaterial color="#c9d4e6" /></mesh>
+            </group>
           )}
           {look.shades && (
             <group position={[0, 0.26, surfZ(0, 0.26, 0.02)]} rotation={[-0.55, 0, 0]}>

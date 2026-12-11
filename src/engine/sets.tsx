@@ -6,6 +6,7 @@ import {CellNight, Sky, Floodlights} from '../look/rooms';
 import {RIG} from '../rig/Character';
 import {CellMorning} from '../look/cellMorning';
 import {KitchenAM, CoffeeShop, BedroomNight} from '../look/rooms2';
+import {TestLot, ArenaBackstage} from '../look/rooms3';
 
 export type Mark = {pos: [number, number]; face: number; y?: number; seat?: number}; // seat: height of the seat surface for sitters // y: standing height (stairs, platforms) // face: radians, 0 = toward camera side (+z)
 export type Seat = {pos: [number, number]; face: number; chair?: string; stand?: boolean};
@@ -809,9 +810,19 @@ Object.assign(SETS, {
     marks: {you: {pos: [0.2, -0.45], face: 0.25}, dexbunk: {pos: [-1.78, -0.75], face: 1.35}, center: {pos: [0.2, -0.45], face: 0.25}},
     seats: [], wide: {pos: [1.45, 1.4, 3.3], target: [-0.45, 1.0, -1.1]}, bg: '#efdfc2', ambience: 'ambience',
   },
+  testlot: {
+    name: 'DMV TEST CENTER', Component: TestLot, uniform: '#FFD23F', mood: 'day', sun: [-4, 6, 4],
+    marks: {you: {pos: [-1.5, 1.1], face: 0.3}, dana: {pos: [-0.4, 1.0], face: -1.2}, center: {pos: [-1.5, 1.1], face: 0.3}},
+    seats: [], wide: {pos: [1.8, 1.6, 5.4], target: [-1.0, 0.9, 0.4]}, bg: '#9fd3f5', ambience: 'ambience',
+  },
+  backstage: {
+    name: 'BACKSTAGE · 8:55 PM', Component: ArenaBackstage, uniform: '#FFD23F', mood: 'night', sun: [2, 4, 3],
+    marks: {you: {pos: [0.4, -1.3], face: 0.25}, center: {pos: [0.4, -1.3], face: 0.25}},
+    seats: [], wide: {pos: [1.0, 1.5, 3.4], target: [0.0, 1.1, -1.8]}, bg: '#1b1d2a', ambience: 'ambience',
+  },
   kitchen_am: {
     name: 'YOUR APARTMENT · 7:42 AM', Component: KitchenAM, uniform: '#FFD23F', mood: 'day', sun: [-3, 5, 4],
-    marks: {stove: {pos: [-0.6, -1.75], face: 0}, toast: {pos: [-2.1, -1.95], face: 0.35}, couch: {pos: [2.72, -1.22], face: -0.6, seat: 0.45}, center: {pos: [0.6, -0.2], face: 0}, door: {pos: [-3.3, 0.6], face: Math.PI / 2}},
+    marks: {stove: {pos: [-0.6, -1.75], face: 0}, toast: {pos: [-2.45, -2.0], face: 0.35}, couch: {pos: [2.72, -1.22], face: -0.6, seat: 0.45}, center: {pos: [0.6, -0.2], face: 0}, door: {pos: [-3.3, 0.6], face: Math.PI / 2}},
     seats: [], wide: {pos: [1.2, 1.7, 4.6], target: [-0.2, 1.0, -1.2]}, bg: '#f4e6c8', ambience: 'ambience',
   },
   cafe_day: {
