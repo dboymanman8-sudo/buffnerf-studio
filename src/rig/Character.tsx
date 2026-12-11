@@ -69,14 +69,23 @@ const shade = (c: string, k = 0.86) => new THREE.Color(c).multiplyScalar(k).getS
 const Toon = ({c}: {c: string}) => (RIG.soft ? <meshBasicMaterial color={c} toneMapped={false} /> : RIG.clean ? <meshStandardMaterial color={c} roughness={RIG.soft ? 1 : 0.85} metalness={0} /> : <meshToonMaterial color={c} gradientMap={toonGrad()} />);
 
 /** A shaded part with an ink outline (inverted hull). r = the part's rough radius, so the line has an even width. */
+const MCLine = React.createContext(false);
 const Part: React.FC<{geo: React.ReactNode; c: string; r: number; p?: [number, number, number]; rot?: [number, number, number]; s?: [number, number, number]; line?: number; cast?: boolean}> = ({geo, c, r, p = [0, 0, 0], rot = [0, 0, 0], s = [1, 1, 1], line = 0.022, cast = true}) => {
   const k = 1 + line / r;
+  const mc = React.useContext(MCLine);
+  const km = 1 + 0.016 / r;
   return (
     <group position={p} rotation={rot}>
       <mesh scale={s} castShadow={cast}>
         {geo}
         <Toon c={c} />
       </mesh>
+      {mc && line > 0 && (
+        <mesh scale={[s[0] * km, s[1] * km, s[2] * km]}>
+          {geo}
+          <meshBasicMaterial color="#fff4d8" side={THREE.BackSide} toneMapped={false} />
+        </mesh>
+      )}
       {!RIG.clean && (
         <mesh scale={[s[0] * k, s[1] * k, s[2] * k]}>
           {geo}
@@ -102,7 +111,7 @@ const FACE: Record<Mood, {brow: number; browY: number; lid: number; mouth: null 
 const R = 0.42; // head radius
 const surfZ = (x: number, y: number, off = 0) => Math.sqrt(Math.max(0.001, R * R - x * x - y * y)) + off;
 
-const Eye: React.FC<{x: number; f: (typeof FACE)['neutral']; gaze: [number, number]; blink: boolean; sparkle?: boolean; lidColor: string; browColor: string; classic: boolean; big?: boolean}> = ({x, f, gaze, blink, sparkle, lidColor, browColor, classic, big}) => {
+const Eye: React.FC<{x: number; f: (typeof FACE)['neutral']; gaze: [number, number]; blink: boolean; sparkle?: boolean; lidColor: string; browColor: string; classic: boolean; big?: boolean; iris?: string}> = ({x, f, gaze, blink, sparkle, lidColor, browColor, classic, big, iris}) => {
   const ey = 0.07;
   const lid = blink ? 1 : f.lid;
   const side = Math.sign(x);
@@ -122,6 +131,12 @@ const Eye: React.FC<{x: number; f: (typeof FACE)['neutral']; gaze: [number, numb
         <mesh position={[0, 0, z - 0.004]} scale={[ew + 0.012, eh + 0.012, 0.045]}>
           <sphereGeometry args={[1, 24, 16]} />
           <meshBasicMaterial color={INK} />
+        </mesh>
+      )}
+      {lid < 0.98 && iris && (
+        <mesh position={[gaze[0] * 0.02, gaze[1] * 0.025 - 0.01, z + 0.046]} scale={[0.062 * f.pupil, 0.072 * f.pupil, 0.02]}>
+          <sphereGeometry args={[1, 18, 12]} />
+          <meshBasicMaterial color={iris} />
         </mesh>
       )}
       {lid < 0.98 && (
@@ -210,8 +225,8 @@ const MC_STYLES: Record<string, Spike[]> = {
   ],
   // one big curl up front + a small one behind (the old tuft, grown up)
   cowlick: [
-    [0.04, 0.43, 0.06, -0.2, -0.35, 0.16, 0.56],
-    [-0.1, 0.41, -0.06, -0.4, 0.45, 0.11, 0.34],
+    [0.04, 0.45, 0.06, -0.2, -0.38, 0.17, 0.72],
+    [-0.11, 0.42, -0.07, -0.45, 0.5, 0.12, 0.4],
   ],
   // five tidy spikes all swept straight back
   spikes: [
@@ -222,7 +237,26 @@ const MC_STYLES: Record<string, Spike[]> = {
     [0.11, 0.3, -0.24, -1.05, -0.2, 0.15, 0.42],
   ],
 };
-const MCHair: React.FC<{style: string; c: string}> = ({style, c}) => (
+const curl = (pts: [number, number, number][], r0: number, r1: number, n = 16) => {
+  const curve = new THREE.CatmullRomCurve3(pts.map((q) => new THREE.Vector3(...q)));
+  return Array.from({length: n}, (_, i) => {
+    const k = i / (n - 1);
+    const q = curve.getPoint(k);
+    return {p: [q.x, q.y, q.z] as [number, number, number], r: r0 + (r1 - r0) * k};
+  });
+};
+const CURLS = {
+  main: curl([[0.0, 0.34, 0.04], [0.04, 0.5, 0.08], [0.13, 0.6, 0.13], [0.23, 0.58, 0.17]], 0.11, 0.04, 14),
+  small: curl([[-0.1, 0.36, -0.06], [-0.16, 0.47, -0.08], [-0.25, 0.5, -0.1]], 0.075, 0.03, 10),
+};
+const MCHair: React.FC<{style: string; c: string}> = ({style, c}) => style === 'cowlick' ? (
+  <>
+    <Part geo={<sphereGeometry args={[R, 32, 16, 0, Math.PI * 2, 0, 0.95]} />} c={c} r={R} p={[0, 0.0, -0.03]} rot={[-0.42, 0, 0]} s={[1.035, 1.035, 1.035]} cast={false} />
+    {[...CURLS.main, ...CURLS.small].map((b, i) => (
+      <Part key={i} geo={<sphereGeometry args={[b.r, 12, 10]} />} c={c} r={b.r} p={b.p} cast={false} line={0.012} />
+    ))}
+  </>
+) : (
   <>
     <Part geo={<sphereGeometry args={[R, 32, 16, 0, Math.PI * 2, 0, 0.95]} />} c={c} r={R} p={[0, 0.0, -0.03]} rot={[-0.42, 0, 0]} s={[1.035, 1.035, 1.035]} cast={false} />
     {(MC_STYLES[style] ?? MC_STYLES.quiff).map(([x, y, z, rx, rz, r, h], i) => (
@@ -321,13 +355,13 @@ const Arm: React.FC<{side: 1 | -1; rx: number; rz: number; color: string; hand: 
   </group>
 );
 
-const Leg: React.FC<{side: 1 | -1; hip: number; knee: number; color: string; shoe?: string}> = ({side, hip, knee, color, shoe = '#f4f1ea'}) => (
+const Leg: React.FC<{side: 1 | -1; hip: number; knee: number; color: string; shoe?: string; kicks?: boolean}> = ({side, hip, knee, color, shoe = '#f4f1ea', kicks}) => (
   <group position={[side * (RIG.soft ? 0.07 : RIG.clean ? 0.085 : 0.11), 0.62, 0]} rotation={[hip, 0, 0]}>
     <Part geo={<cylinderGeometry args={[0.085, 0.08, 0.32, 12]} />} c={color} r={0.085} p={[0, -0.15, 0]} s={RIG.soft ? [0.45, 1, 0.45] : RIG.clean ? [0.68, 1, 0.68] : [1, 1, 1]} />
     <group position={[0, -0.3, 0]} rotation={[knee, 0, 0]}>
       <Part geo={<cylinderGeometry args={[0.08, 0.075, 0.3, 12]} />} c={color} r={0.08} p={[0, -0.14, 0]} s={RIG.soft ? [0.45, 1, 0.45] : RIG.clean ? [0.68, 1, 0.68] : [1, 1, 1]} />
-      <Part geo={<sphereGeometry args={[0.1, 18, 12]} />} c={RIG.soft ? color : shoe} r={0.1} p={[0, -0.29, 0.035]} s={RIG.soft ? [0.5, 0.42, 1.0] : [0.82, 0.62, 1.4]} line={0.018} />
-      {!RIG.soft && <Part geo={<cylinderGeometry args={[0.085, 0.085, 0.035, 18]} />} c="#f4f1ea" r={0.085} p={[0, -0.335, 0.05]} s={[1, 1, 1.62]} line={0.014} />}
+      <Part geo={<sphereGeometry args={[0.1, 18, 12]} />} c={RIG.soft && !kicks ? color : shoe} r={0.1} p={[0, -0.29, 0.035]} s={RIG.soft ? (kicks ? [0.7, 0.55, 1.25] : [0.5, 0.42, 1.0]) : [0.82, 0.62, 1.4]} line={0.018} />
+      {(!RIG.soft || kicks) && <Part geo={<cylinderGeometry args={[0.085, 0.085, 0.035, 18]} />} c="#f4f1ea" r={0.085} p={[0, -0.335, 0.05]} s={[1, 1, 1.62]} line={0.014} />}
     </group>
   </group>
 );
@@ -579,19 +613,21 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
   // talking: a small nod on each syllable
   const nod = talk * 0.06;
   // talking gesture: a smooth, continuous hand movement for the whole line (never snaps per syllable)
+  if (look.mc && RIG.soft && pose === 'stand' && gesture < 0.05) { lA = {rx: -0.32, rz: 0.14}; rA = {rx: -0.32, rz: -0.14}; }
   if (gesture > 0 && pose === 'stand') rA = {rx: rA.rx + (-0.45 - 0.12 * Math.sin(t * 2.6) - rA.rx) * gesture, rz: rA.rz + (0.28 - rA.rz) * gesture};
   const propNode = prop === 'cup' ? <Cup /> : prop === 'phone' ? <Phone /> : prop ? <HandProp kind={prop} /> : null;
   const hand = skin;
 
   return (
+    <MCLine.Provider value={!!look.mc && RIG.soft}>
     <group position={position} rotation={[0, rotY, 0]} scale={scale}>
       <group
         position={pose === 'down' ? [0, 0.26, 0.15] : lie === 'back' ? [0, 0.62, 0.0] : lie === 'front' ? [0, 0.3 + lift, 0] : [0, lift, 0]}
         rotation={pose === 'down' ? [-1.5, 0, 0.1] : lie === 'back' ? [-1.57, 0, 0] : lie === 'front' ? [1.45, 0, 0] : [lean + tilt, 0, 0]}
       >
       <group position={[0, bodyY + bob, 0]} rotation={[0, 0, sway * 0.3]}>
-        <Leg side={-1} hip={lL.hip} knee={lL.knee} color={RIG.soft ? '#1b1b22' : pants} shoe={look.shoes} />
-        <Leg side={1} hip={rL.hip} knee={rL.knee} color={RIG.soft ? '#1b1b22' : pants} shoe={look.shoes} />
+        <Leg side={-1} hip={lL.hip} knee={lL.knee} color={RIG.soft ? '#1b1b22' : pants} shoe={look.shoes} kicks={!!look.mc} />
+        <Leg side={1} hip={rL.hip} knee={rL.knee} color={RIG.soft ? '#1b1b22' : pants} shoe={look.shoes} kicks={!!look.mc} />
         <group scale={RIG.soft ? [0.66, 0.97, 0.62] : RIG.clean ? [0.8, 1, 0.8] : [1, 1, 1]}>
         <Part geo={<sphereGeometry args={[0.235, 20, 12]} />} c={pants} r={0.235} p={[0, 0.7, 0]} s={[1, 0.5, 0.95]} />
         <Part geo={<cylinderGeometry args={[0.24, 0.245, 0.42, 22, 1, true]} />} c={look.tank ?? look.shirt} r={0.24} p={[0, 0.89, 0]} />
@@ -692,8 +728,8 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
               )}
             </>
           )}
-          <Eye big={face === 'big'} x={RIG.soft ? -0.12 : -0.15} f={f} gaze={gaze} blink={blink} sparkle={look.sparkle} lidColor={skin} browColor={classic ? INK : hairC} classic={classic} />
-          <Eye big={face === 'big'} x={RIG.soft ? 0.12 : 0.15} f={f} gaze={gaze} blink={blink} sparkle={look.sparkle} lidColor={skin} browColor={classic ? INK : hairC} classic={classic} />
+          <Eye big={face === 'big' || !!look.mc} iris={look.mc && RIG.soft ? '#2fbfb0' : undefined} x={RIG.soft ? -0.12 : -0.15} f={f} gaze={gaze} blink={blink} sparkle={look.sparkle} lidColor={skin} browColor={classic ? INK : hairC} classic={classic} />
+          <Eye big={face === 'big' || !!look.mc} iris={look.mc && RIG.soft ? '#2fbfb0' : undefined} x={RIG.soft ? 0.12 : 0.15} f={f} gaze={gaze} blink={blink} sparkle={look.sparkle} lidColor={skin} browColor={classic ? INK : hairC} classic={classic} />
           <group scale={RIG.soft ? (face === 'big' ? 0.62 : 0.72) : 1} position={[0, RIG.soft ? (face === 'big' ? -0.075 : -0.05) : 0, RIG.soft ? (face === 'big' ? 0.16 : 0.12) : 0]}><Mouth kind={f.mouth} talk={talk} classic={classic} /></group>
           {mood === 'crying' && (
             <>
@@ -752,5 +788,6 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
       </group>
       </group>
     </group>
+    </MCLine.Provider>
   );
 };

@@ -128,3 +128,39 @@ export const HairSheet: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+const CamLine: React.FC = () => {
+  const {camera} = useThree() as any;
+  camera.fov = 14; camera.aspect = 1920 / 1080; camera.position.set(0, 1.4, 13.5); camera.lookAt(0, 1.0, 0); camera.updateProjectionMatrix();
+  return null;
+};
+const CamClose: React.FC = () => {
+  const {camera} = useThree() as any;
+  camera.fov = 10; camera.aspect = 1; camera.position.set(0.2, 1.55, 9); camera.lookAt(0.2, 1.25, 0); camera.updateProjectionMatrix();
+  return null;
+};
+export const MCLineup: React.FC = () => {
+  RIG.soft = true; RIG.clean = true;
+  if (!useFonts()) return null;
+  return (
+    <AbsoluteFill style={{background: 'linear-gradient(180deg,#e8d9bf,#cdbb9c)'}}>
+      <ThreeCanvas width={1920} height={1080} gl={{antialias: true}}>
+        <CamLine />
+        <ambientLight intensity={1} />
+        <Character look={EXTRA('short')} position={[-2.7, 0, -0.6]} mood="neutral" rotY={0.3} />
+        <Character look={EXTRA('curly')} position={[-1.5, 0, -1.0]} mood="neutral" rotY={0.2} />
+        <Character look={DEX} position={[-1.1, 0, 0.3]} mood="happy" rotY={0.35} face="big" />
+        <Character look={HERO} position={[0.35, 0, 0.5]} mood="happy" rotY={-0.15} />
+        <Character look={EXTRA('buzz')} position={[1.6, 0, -0.8]} mood="neutral" rotY={-0.3} />
+        <Character look={EXTRA('spiky')} position={[2.7, 0, -0.3]} mood="neutral" rotY={-0.4} />
+      </ThreeCanvas>
+      <div style={{position: 'absolute', right: 30, top: 30, width: 420, height: 420, borderRadius: 24, overflow: 'hidden', background: '#f5ead6', boxShadow: '0 6px 20px rgba(0,0,0,0.2)'}}>
+        <ThreeCanvas width={420} height={420} gl={{antialias: true}}>
+          <CamClose />
+          <ambientLight intensity={1} />
+          <Character look={HERO} position={[0.2, 0, 0]} mood="happy" rotY={-0.25} />
+        </ThreeCanvas>
+      </div>
+    </AbsoluteFill>
+  );
+};

@@ -16,7 +16,7 @@ import {SETS} from './sets';
 import {CamMove, TShot, Timeline, V3, atFrame, castPos, resolve, spineAt} from './resolve';
 import type {CardShot, CastRef, Episode, SceneShot, Timing, Word} from './schema';
 
-export const HERO: Look = {shirt: '#FFD23F', hoodie: true, pants: '#34406a', tuft: true, mc: true, sparkle: true, chestLogo: true, shoes: '#FF5A5F'};
+export const HERO: Look = {shirt: '#FFD23F', hoodie: true, pants: '#34406a', tuft: true, mc: 'cowlick', sparkle: true, chestLogo: true, shoes: '#FF5A5F'};
 // Background extras: a deterministic, varied crowd (skin tone, hair, clothes, accessories)
 const SHIRTS = ['#5b7cfa', '#ff8a3d', '#9b59d0', '#e84a3c', '#26b5a8', '#f2f2f2', '#3fae6a', '#ff5c8a', '#2b2f45', '#c9925f', '#2f6fe4', '#7a8794', '#ffcf4a', '#1f8a4c'];
 const STYLES: Hair[] = ['short', 'long', 'curly', 'buzz', 'ponytail', 'afro', 'bun', 'side', 'bald', 'buns', 'spiky', 'long'];

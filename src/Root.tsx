@@ -1,6 +1,6 @@
 import {StyleTest} from './look/StyleTest';
 import {StyleFrame, StyleFrameEp01} from './look/StyleFrame';
-import {FaceSheet, MCSheet, HairSheet} from './look/FaceSheet';
+import {FaceSheet, MCSheet, HairSheet, MCLineup} from './look/FaceSheet';
 import {HeroTest} from './thumbs/HeroTest';
 import {ThumbEp01} from './thumbs/Ep01';
 import {Composition, Still} from 'remotion';
@@ -45,6 +45,7 @@ export const Root = () => (
     <Still id="FaceSheet" component={FaceSheet} width={1920} height={1080} />
     <Still id="MCSheet" component={MCSheet} width={1920} height={1080} />
     <Still id="HairSheet" component={HairSheet} width={1920} height={1080} />
+    <Still id="MCLineup" component={MCLineup} width={1920} height={1080} />
     <Still id="HeroTest" component={HeroTest} width={1920} height={1280} />
     <Still id="ThumbEp01" component={ThumbEp01} width={1280} height={720} />
   </>
