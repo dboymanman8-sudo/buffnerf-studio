@@ -25,9 +25,11 @@ export type Look = {
   sparkle?: boolean;
   chestLogo?: boolean;
   shoes?: string;
+  beanie?: string; // knit hat colour: a friend's signature piece
+  tank?: string; // tank top colour: jumpsuit top tied round the waist, bare arms
 };
 
-export type CharProps = { seat?: number; /** height of the seat surface for sitting poses (default 0.45) */
+export type CharProps = { face?: 'small' | 'big'; seat?: number; /** height of the seat surface for sitting poses (default 0.45) */
   look: Look;
   mood?: Mood;
   pose?: Pose;
@@ -97,13 +99,13 @@ const FACE: Record<Mood, {brow: number; browY: number; lid: number; mouth: null 
 const R = 0.42; // head radius
 const surfZ = (x: number, y: number, off = 0) => Math.sqrt(Math.max(0.001, R * R - x * x - y * y)) + off;
 
-const Eye: React.FC<{x: number; f: (typeof FACE)['neutral']; gaze: [number, number]; blink: boolean; sparkle?: boolean; lidColor: string; browColor: string; classic: boolean}> = ({x, f, gaze, blink, sparkle, lidColor, browColor, classic}) => {
+const Eye: React.FC<{x: number; f: (typeof FACE)['neutral']; gaze: [number, number]; blink: boolean; sparkle?: boolean; lidColor: string; browColor: string; classic: boolean; big?: boolean}> = ({x, f, gaze, blink, sparkle, lidColor, browColor, classic, big}) => {
   const ey = 0.07;
   const lid = blink ? 1 : f.lid;
   const side = Math.sign(x);
   const z = classic ? surfZ(x, ey, -0.03) : surfZ(x, ey, -0.012);
-  const ew = RIG.soft ? 0.072 : classic ? 0.11 : 0.095;
-  const eh = RIG.soft ? 0.092 : classic ? 0.15 : 0.12;
+  const ew = RIG.soft ? (big ? 0.088 : 0.072) : classic ? 0.11 : 0.095;
+  const eh = RIG.soft ? (big ? 0.112 : 0.092) : classic ? 0.15 : 0.12;
   // Classic black head: brows sit on the white of the eye. Skin heads: dark brows above the eye.
   const browY = classic ? 0.12 + f.browY : eh + 0.07 + f.browY;
   const browZ = classic ? z + 0.045 : surfZ(x, ey + browY, 0.012);
@@ -120,12 +122,12 @@ const Eye: React.FC<{x: number; f: (typeof FACE)['neutral']; gaze: [number, numb
         </mesh>
       )}
       {lid < 0.98 && (
-        <mesh position={[gaze[0] * (RIG.soft ? 0.02 : 0.03), gaze[1] * 0.025 - 0.01, z + (RIG.soft ? 0.05 : 0.058)]} scale={RIG.soft ? [0.034 * f.pupil, 0.042 * f.pupil, 0.02] : [0.05 * f.pupil, 0.06 * f.pupil, 0.02]}>
+        <mesh position={[gaze[0] * (RIG.soft ? 0.02 : 0.03), gaze[1] * 0.025 - 0.01, z + (RIG.soft ? 0.05 : 0.058)]} scale={RIG.soft ? [(big ? 0.046 : 0.034) * f.pupil, (big ? 0.056 : 0.042) * f.pupil, 0.02] : [0.05 * f.pupil, 0.06 * f.pupil, 0.02]}>
           <sphereGeometry args={[1, 16, 12]} />
           <meshBasicMaterial color={INK} />
         </mesh>
       )}
-      {(sparkle || !classic) && !RIG.soft && lid < 0.5 && (
+      {(sparkle || !classic) && (!RIG.soft || big) && lid < 0.5 && (
         <mesh position={[gaze[0] * 0.03 + 0.02, gaze[1] * 0.035 + 0.02, z + 0.07]}>
           <sphereGeometry args={[0.016, 10, 8]} />
           <meshBasicMaterial color="#ffffff" />
@@ -380,7 +382,7 @@ const HookBadge = () => {
   );
 };
 
-export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = 'stand', position = [0, 0, 0], rotY = 0, scale = 1, gaze = [0, 0], prop = null, t = 0, blink = false, talk = 0, gesture = 0, k = 0, seat = 0.45}) => {
+export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = 'stand', position = [0, 0, 0], rotY = 0, scale = 1, gaze = [0, 0], prop = null, t = 0, blink = false, talk = 0, gesture = 0, k = 0, seat = 0.45, face = 'small'}) => {
   const f = FACE[mood];
   const classic = RIG.soft || !look.skin;
   const skin = RIG.soft ? '#0d0d12' : look.skin ?? HERO_HEAD;
@@ -557,8 +559,17 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
         <Leg side={1} hip={rL.hip} knee={rL.knee} color={RIG.soft ? '#1b1b22' : pants} shoe={look.shoes} />
         <group scale={RIG.soft ? [0.66, 0.97, 0.62] : RIG.clean ? [0.8, 1, 0.8] : [1, 1, 1]}>
         <Part geo={<sphereGeometry args={[0.235, 20, 12]} />} c={pants} r={0.235} p={[0, 0.7, 0]} s={[1, 0.5, 0.95]} />
-        <Part geo={<cylinderGeometry args={[0.24, 0.245, 0.42, 22, 1, true]} />} c={look.shirt} r={0.24} p={[0, 0.89, 0]} />
-        <Part geo={<sphereGeometry args={[0.24, 22, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />} c={look.shirt} r={0.24} p={[0, 1.1, 0]} s={[1, 0.72, 1]} />
+        <Part geo={<cylinderGeometry args={[0.24, 0.245, 0.42, 22, 1, true]} />} c={look.tank ?? look.shirt} r={0.24} p={[0, 0.89, 0]} />
+        <Part geo={<sphereGeometry args={[0.24, 22, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />} c={look.tank ?? look.shirt} r={0.24} p={[0, 1.1, 0]} s={[1, 0.72, 1]} />
+        {look.tank && (
+          <>
+            {/* jumpsuit top tied round the waist: knot band + two hanging sleeves */}
+            <Part geo={<torusGeometry args={[0.245, 0.06, 10, 28]} />} c={look.shirt} r={0.06} p={[0, 0.72, 0]} rot={[Math.PI / 2, 0, 0]} />
+            <Part geo={<sphereGeometry args={[0.075, 12, 10]} />} c={shade(look.shirt)} r={0.075} p={[0.2, 0.72, 0.17]} />
+            <Part geo={<boxGeometry args={[0.1, 0.3, 0.06]} />} c={look.shirt} r={0.05} p={[0.27, 0.58, 0.12]} rot={[0, 0.5, 0.12]} />
+            <Part geo={<boxGeometry args={[0.1, 0.27, 0.06]} />} c={shade(look.shirt)} r={0.05} p={[-0.27, 0.6, 0.06]} rot={[0, -0.6, -0.1]} />
+          </>
+        )}
         {look.vest && <Part geo={<capsuleGeometry args={[0.245, 0.26, 8, 16, 1]} />} c={look.vest} r={0.245} p={[0, 0.95, 0.01]} s={[1.02, 1, 1.02]} line={0.012} />}
         {look.tie && (
           <mesh position={[0, 0.98, 0.247]}>
@@ -603,8 +614,8 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
         {look.chestLogo && <HookBadge />}
         {look.apron && <Part geo={<boxGeometry args={[0.36, 0.56, 0.02]} />} c={look.apron} r={0.1} p={[0, 0.86, 0.245]} line={0.01} />}
         </group>
-        <Arm side={-1} rx={lA.rx} rz={lA.rz} color={look.shirt} hand={hand} cuff={look.hoodie ? shade(look.shirt) : undefined} />
-        <Arm side={1} rx={rA.rx} rz={rA.rz} color={look.shirt} hand={hand} prop={propNode} cuff={look.hoodie ? shade(look.shirt) : undefined} />
+        <Arm side={-1} rx={lA.rx} rz={lA.rz} color={look.tank ? skin : look.shirt} hand={hand} cuff={look.hoodie ? shade(look.shirt) : undefined} />
+        <Arm side={1} rx={rA.rx} rz={rA.rz} color={look.tank ? skin : look.shirt} hand={hand} prop={propNode} cuff={look.hoodie ? shade(look.shirt) : undefined} />
         {(pose === 'bench' || pose === 'benchFail') && <Barbell rx={rA.rx} />}
         {/* neck + head */}
         {!classic && <Part geo={<cylinderGeometry args={[0.08, 0.09, 0.16, 12]} />} c={skin} r={0.08} p={[0, 1.31, 0]} />}
@@ -632,9 +643,9 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
               )}
             </>
           )}
-          <Eye x={RIG.soft ? -0.12 : -0.15} f={f} gaze={gaze} blink={blink} sparkle={look.sparkle} lidColor={skin} browColor={classic ? INK : hairC} classic={classic} />
-          <Eye x={RIG.soft ? 0.12 : 0.15} f={f} gaze={gaze} blink={blink} sparkle={look.sparkle} lidColor={skin} browColor={classic ? INK : hairC} classic={classic} />
-          <group scale={RIG.soft ? 0.72 : 1} position={[0, RIG.soft ? -0.05 : 0, RIG.soft ? 0.12 : 0]}><Mouth kind={f.mouth} talk={talk} classic={classic} /></group>
+          <Eye big={face === 'big'} x={RIG.soft ? -0.12 : -0.15} f={f} gaze={gaze} blink={blink} sparkle={look.sparkle} lidColor={skin} browColor={classic ? INK : hairC} classic={classic} />
+          <Eye big={face === 'big'} x={RIG.soft ? 0.12 : 0.15} f={f} gaze={gaze} blink={blink} sparkle={look.sparkle} lidColor={skin} browColor={classic ? INK : hairC} classic={classic} />
+          <group scale={RIG.soft ? (face === 'big' ? 0.62 : 0.72) : 1} position={[0, RIG.soft ? (face === 'big' ? -0.075 : -0.05) : 0, RIG.soft ? (face === 'big' ? 0.16 : 0.12) : 0]}><Mouth kind={f.mouth} talk={talk} classic={classic} /></group>
           {mood === 'crying' && (
             <>
               <mesh position={[-0.17, -0.12, 0.37]} scale={[0.035, 0.06, 0.03]}>
@@ -667,6 +678,13 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
               <Part geo={<coneGeometry args={[0.07, 0.24, 12]} />} c={INK} r={0.07} p={[0, 0.07, 0]} rot={[0.35, 0, -0.35]} cast={false} line={0} />
               <Part geo={<coneGeometry args={[0.05, 0.16, 12]} />} c={INK} r={0.05} p={[-0.09, 0.03, 0.02]} rot={[0.2, 0, 0.5]} cast={false} line={0} />
             </group>
+          )}
+          {look.beanie && (
+            <>
+              <Part geo={<sphereGeometry args={[R, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2.15]} />} c={look.beanie} r={R} p={[0, 0.06, -0.01]} rot={[-0.18, 0, 0]} s={[1.07, 1.12, 1.07]} cast={false} />
+              <Part geo={<torusGeometry args={[R * 1.02, 0.055, 10, 32]} />} c={shade(look.beanie)} r={0.055} p={[0, 0.17, 0.0]} rot={[Math.PI / 2 - 0.18, 0, 0]} cast={false} />
+              <Part geo={<sphereGeometry args={[0.08, 12, 10]} />} c={look.beanie} r={0.08} p={[0, 0.56, -0.08]} cast={false} />
+            </>
           )}
           {look.cap && (
             <>

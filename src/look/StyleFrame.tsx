@@ -11,6 +11,7 @@ import {Glow, StringLights, CityWindow, Books, KitBox as B} from './kit';
 import {Plant, canvasTex} from '../set/Cafe';
 import {CounterPanel, Tag, ZoomBubble} from './ui';
 import {Forearm} from './art/Forearm';
+import {DEX} from './FaceSheet';
 
 import {Photos} from './kit';
 
@@ -191,7 +192,7 @@ export const CellMorning: React.FC = () => {
       </mesh>
       <Glow p={[0.6, 2.45, -2.3]} c="#ffcf8a" size={2.0} o={0.5} />
       {/* bunk bed */}
-      {[0.25, 1.45].map((y, i) => (
+      {[0.25, 1.7].map((y, i) => (
         <group key={i}>
           <B p={[-2.15, y, -1.2]} s={[1.0, 0.07, 2.1]} c="#3b4258" />
           <B p={[-2.15, y + 0.09, -1.2]} s={[0.92, 0.12, 2.0]} c="#f1ebdd" />
@@ -199,7 +200,7 @@ export const CellMorning: React.FC = () => {
           <B p={[-2.15, y + 0.2, -2.0]} s={[0.62, 0.12, 0.32]} c="#ffffff" />
         </group>
       ))}
-      {[[-2.62, -2.22], [-1.68, -2.22], [-2.62, -0.18], [-1.68, -0.18]].map(([x, z], i) => <B key={i} p={[x, 0.95, z]} s={[0.06, 1.9, 0.06]} c="#3b4258" />)}
+      {[[-2.62, -2.22], [-1.68, -2.22], [-2.62, -0.18], [-1.68, -0.18]].map(([x, z], i) => <B key={i} p={[x, 1.05, z]} s={[0.06, 2.1, 0.06]} c="#3b4258" />)}
       {/* tally marks, photos, string lights on the left wall */}
 
       <Photos p={[-2.77, 2.3, -1.35]} rotY={Math.PI / 2} n={4} />
@@ -306,8 +307,8 @@ export const StyleFrameEp01: React.FC = () => {
         <directionalLight position={[0.8, 4.5, -5]} intensity={1.6} color="#ffc98a" castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-camera-left={-6} shadow-camera-right={6} shadow-camera-top={6} shadow-camera-bottom={-6} shadow-radius={8} />
         <directionalLight position={[3, 3, 4]} intensity={0.45} color="#cfd8ff" />
         <CellMorning />
-        <Character look={dex} position={[-1.78, 0, -0.75]} rotY={1.35} mood="shocked" pose="sit" seat={0.47} gaze={[0.2, 0.1]} />
-        <Character look={HERO} position={[0.2, 0, -0.45]} rotY={0.25} mood="shocked" pose="holdUp" prop={"packet" as any} gaze={[0.5, 0.2]} />
+        <Character look={DEX} face="big" position={[-1.78, 0, -0.75]} rotY={1.35} mood="happy" pose="sit" seat={0.47} gaze={[0.2, 0.1]} />
+        <Character look={HERO} position={[0.2, 0, -0.45]} rotY={0.25} mood="happy" face="big" pose="holdUp" prop={"packet" as any} gaze={[0.5, 0.2]} />
       </ThreeCanvas>
       <FilmLook />
       <CounterPanel label="LEVEL" value="2" label2="LOSSES" value2="1" progress={0.02} />
