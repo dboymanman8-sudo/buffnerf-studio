@@ -9,7 +9,7 @@ import {SeriesCard, Mark} from '../brand/BuffNerf';
 import {BN, SERIES} from '../brand/mark';
 import {Caption, IntroCard, KWord, Location, NumberCard, Prompt, TitleCard} from '../overlays';
 import {MoodLights} from '../look/kit';
-import {CounterPanel, Tag, Bubble, ZoomBubble} from '../look/ui';
+import {CounterPanel, Tag, Bubble, ZoomBubble, PhoneCard, SkillGrid} from '../look/ui';
 import {ART} from '../look/art';
 import {PROPS} from '../look/props';
 import {SETS} from './sets';
@@ -202,6 +202,7 @@ const Scene: React.FC<{ts: TShot; ep: Episode; tl: Timeline; timing?: Timing}> =
             blink={(g + hash(c.id) * 5) % 110 < 4 && mood !== 'shocked'}
             talk={talk}
             k={tm}
+            seat={SETS[shot.set]?.marks[(w as any).mark ?? c.mark]?.seat ?? SETS[shot.set]?.marks[c.mark]?.seat}
             gesture={line.voice === c.id || line.talker === c.id ? interpolate(lf, [0, 10, ts.lineDur - 10, ts.lineDur], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 0}
           />
         );
@@ -467,6 +468,8 @@ const ShotOverlay: React.FC<{ts: TShot; ep: Episode; timing?: Timing}> = ({ts, e
           {React.createElement(ART[shot.zoom.art] ?? ART.forearm)}
         </ZoomBubble>
       )}
+      {shot.phone && <PhoneCard title={shot.phone.title} body={shot.phone.body} button={shot.phone.button} x={shot.phone.x} press={shot.phone.press} f0={shot.phone.at ? atFrame(shot.phone.at, line, ws, ts.lineDur) - off : 4} />}
+      {shot.grid && <SkillGrid slots={shot.grid.slots} x={shot.grid.x} y={shot.grid.y} f0={shot.grid.at ? atFrame(shot.grid.at, line, ws, ts.lineDur) - off : 4} />}
       {shot.stamp && <StampOver f0={Math.max(0, (shot.stamp.at ? atFrame(shot.stamp.at, line, ws, ts.lineDur) : 3) - (shot.stamp.at ? off : 0))} text={shot.stamp.text} sub={shot.stamp.sub} color={shot.stamp.color} />}
     </>
   );

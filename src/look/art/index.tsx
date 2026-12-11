@@ -2,6 +2,7 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {Forearm} from './Forearm';
+import {CupUm} from './Cup';
 
 const BG: React.FC<{a?: string; b?: string}> = ({a = '#2e3560', b = '#171a30'}) => (
   <>
@@ -191,4 +192,4 @@ const TvBox: React.FC = () => {
   );
 };
 
-export const ART: Record<string, React.FC> = {forearm: Forearm, brain: Brain, study: Study, stopwatch: Stopwatch, bone: Bone, lungs: Lungs, pain: Pain, teach: Teach, grip: Grip, horseRide: HorseRide, tvbox: TvBox};
+export const ART: Record<string, React.FC> = {forearm: Forearm, brain: Brain, study: Study, stopwatch: Stopwatch, bone: Bone, lungs: Lungs, pain: Pain, teach: Teach, grip: Grip, horseRide: HorseRide, tvbox: TvBox, cup: CupUm};

@@ -84,3 +84,66 @@ export const ZoomBubble: React.FC<{x: number; y: number; r: number; from: [numbe
     </>
   );
 };
+
+/** A phone sliding up with an app notification (the Skill Store style gadget). */
+export const PhoneCard: React.FC<{title: string; body: string; button?: string; app?: string; x?: number; f0?: number; press?: number}> = ({title, body, button, app = 'SKILL STORE', x = 74, f0 = 0, press}) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const k = pop(f, fps, f0);
+  const pressed = press !== undefined && f >= f0 + press;
+  const pk = press !== undefined ? spring({frame: f - f0 - press, fps, config: {damping: 10, stiffness: 300}}) : 0;
+  return (
+    <div style={{position: 'absolute', left: `${x}%`, top: '50%', transform: `translate(-50%, ${-50 + (1 - k) * 80}%) rotate(${(1 - k) * 6 - 2}deg)`, opacity: Math.min(1, k * 1.5)}}>
+      <div style={{width: 320, height: 600, borderRadius: 46, background: '#16182a', padding: 14, boxShadow: '0 20px 50px rgba(0,0,0,0.35)'}}>
+        <div style={{width: '100%', height: '100%', borderRadius: 34, background: 'linear-gradient(180deg,#2b2f6b,#1b1d3d)', position: 'relative', overflow: 'hidden', fontFamily: F}}>
+          <div style={{position: 'absolute', top: 12, left: '50%', transform: 'translateX(-50%)', width: 90, height: 24, borderRadius: 12, background: '#0c0d18'}} />
+          <div style={{position: 'absolute', top: 70, left: 0, right: 0, textAlign: 'center', color: '#fff', fontSize: 58, fontWeight: 800, opacity: 0.9}}>11:58</div>
+          <div style={{position: 'absolute', top: 210, left: 14, right: 14, background: 'rgba(255,255,255,0.95)', borderRadius: 22, padding: '16px 16px 18px', color: '#16181f'}}>
+            <div style={{display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10}}>
+              <div style={{width: 36, height: 36, borderRadius: 10, background: '#3DDC84', color: '#fff', fontWeight: 900, fontSize: 22, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>▲</div>
+              <div style={{fontSize: 14, fontWeight: 800, letterSpacing: 1.5, opacity: 0.6}}>{app}</div>
+            </div>
+            <div style={{fontSize: 22, fontWeight: 900, lineHeight: 1.15}}>{title}</div>
+            <div style={{fontSize: 17, fontWeight: 600, lineHeight: 1.3, marginTop: 6, opacity: 0.75}}>{body}</div>
+            {button && (
+              <div style={{marginTop: 14, background: pressed ? '#2bb86b' : '#3DDC84', color: '#fff', borderRadius: 14, padding: '10px 0', textAlign: 'center', fontSize: 20, fontWeight: 900, transform: `scale(${pressed ? 1 - 0.08 * (1 - pk) : 1})`}}>{button}</div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export type Slot = {label: string; state: 'have' | 'new' | 'gone' | 'locked'};
+/** The app's skill grid: learned skills light up green, deleted ones grey out with a red flash. */
+export const SkillGrid: React.FC<{slots: Slot[]; x?: number; y?: number; f0?: number; title?: string}> = ({slots, x = 76, y = 56, f0 = 0, title = 'YOUR SKILLS'}) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const k = pop(f, fps, f0);
+  const ev = f - f0 - 10; // the change lands 10 frames after the panel arrives
+  return (
+    <div style={{position: 'absolute', left: `${x}%`, top: `${y}%`, transform: `translate(-50%,-50%) scale(${0.6 + 0.4 * k})`, opacity: Math.min(1, k * 1.5), fontFamily: F}}>
+      <div style={{background: 'rgba(16,18,34,0.86)', borderRadius: 20, padding: '14px 16px 16px', border: '1.5px solid rgba(255,255,255,0.14)', boxShadow: '0 10px 30px rgba(0,0,0,0.3)'}}>
+        <div style={{display: 'flex', alignItems: 'center', gap: 8, color: '#fff', fontSize: 14, fontWeight: 800, letterSpacing: 2, marginBottom: 10}}>
+          <div style={{width: 20, height: 20, borderRadius: 6, background: '#3DDC84', fontSize: 12, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>▲</div>
+          SKILL STORE · {title}
+        </div>
+        <div style={{display: 'grid', gridTemplateColumns: 'repeat(3, 150px)', gap: 8}}>
+          {slots.map((s, i) => {
+            const live = ev >= 0;
+            const nk = s.state === 'new' && live ? spring({frame: ev, fps, config: {damping: 9, stiffness: 220}}) : 0;
+            const gone = s.state === 'gone' && live;
+            const flash = gone ? Math.max(0, 1 - ev / 12) : 0;
+            const bg = s.state === 'new' && live ? '#3DDC84' : gone ? `rgba(255,90,95,${0.15 + flash * 0.7})` : s.state === 'locked' ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.14)';
+            return (
+              <div key={i} style={{height: 46, borderRadius: 12, background: bg, color: gone ? 'rgba(255,255,255,0.35)' : s.state === 'locked' ? 'rgba(255,255,255,0.35)' : s.state === 'new' && live ? '#0f2a1b' : '#fff', fontSize: 15, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: gone ? 'line-through' : 'none', transform: `scale(${1 + 0.12 * nk * (1 - Math.min(1, ev / 20))})`, boxShadow: s.state === 'new' && live ? '0 0 18px rgba(61,220,132,0.6)' : 'none'}}>
+                {s.state === 'locked' ? '???' : s.label}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+};

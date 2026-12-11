@@ -54,6 +54,8 @@ export type SceneShot = {
   tags?: {text: string; x: number; y: number; color?: string; at?: At}[]; // small labels pinned to the scene (x, y in %)
   bubble?: {text: string; x: number; y: number; thought?: boolean; side?: 'left' | 'right'; at?: At};
   props?: {kind: string; pos: [number, number]; y?: number; face?: number; scale?: number; pose?: string; text?: string}[]; // extra props for this shot
+  phone?: {title: string; body: string; button?: string; x?: number; press?: number; at?: At}; // phone with an app notification
+  grid?: {slots: {label: string; state: 'have' | 'new' | 'gone' | 'locked'}[]; x?: number; y?: number; at?: At}; // the app's skill grid
   zoom?: {art: string; label?: string; x: number; y: number; r: number; from: [number, number]; at?: At}; // magnifier bubble with an illustration
 };
 export type CardShot =

@@ -1,0 +1,878 @@
+{
+ "id": "ep02-demo",
+ "title": "What If You Could Learn Any Skill in One Hour?",
+ "series": "power",
+ "format": "long",
+ "style": "soft",
+ "voices": {
+  "narrator": "tMvyQtpCVQ0DkixuYm6J"
+ },
+ "voiceModel": "eleven_v3",
+ "counter": {
+  "key": "MASTERED",
+  "label": "MASTERED",
+  "key2": "FORGOTTEN",
+  "label2": "FORGOTTEN",
+  "max": 100,
+  "icon": "\u25b2"
+ },
+ "spine": [
+  {
+   "key": "MASTERED",
+   "label": "MASTERED",
+   "side": "left",
+   "start": 0
+  },
+  {
+   "key": "FORGOTTEN",
+   "label": "FORGOTTEN",
+   "side": "right",
+   "start": 0
+  }
+ ],
+ "cast": {
+  "you": {
+   "name": "You",
+   "look": {
+    "shirt": "#FFD23F"
+   }
+  },
+  "milo": {
+   "name": "Milo",
+   "look": {
+    "shirt": "#3f8f5a",
+    "pants": "#2a2c36",
+    "skin": "#c68642",
+    "bucket": "#e0605a",
+    "uke": true
+   }
+  },
+  "jess": {
+   "name": "Jess",
+   "look": {
+    "shirt": "#f4f1ea",
+    "pants": "#2a2c36",
+    "skin": "#e8b48f",
+    "girl": true,
+    "hair": "ponytail",
+    "hairColor": "#7a4a2a",
+    "apron": "#2f6f6b"
+   }
+  }
+ },
+ "lines": [
+  {
+   "n": 11,
+   "text": "And you can't talk to Jess, the barista downstairs. Every morning she asks your name. Every morning you say, \"Um.\"",
+   "cues": {
+    "um": {
+     "word": "um"
+    }
+   },
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cafe_day",
+     "cam": {
+      "from": {
+       "pos": [
+        2.3,
+        1.55,
+        1.5
+       ],
+       "target": [
+        -0.5,
+        1.2,
+        -1.5
+       ]
+      },
+      "to": {
+       "pos": [
+        2.0,
+        1.55,
+        1.2
+       ],
+       "target": [
+        -0.5,
+        1.2,
+        -1.5
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "jess",
+       "mark": "jess",
+       "mood": "happy",
+       "pose": "stand",
+       "face": "you"
+      },
+      {
+       "id": "you",
+       "mark": "customer",
+       "mood": "worried",
+       "pose": "stand",
+       "face": "jess"
+      }
+     ],
+     "location": "THE DAILY GRIND"
+    },
+    {
+     "kind": "scene",
+     "set": "cafe_day",
+     "cam": {
+      "from": {
+       "pos": [
+        1.0,
+        1.55,
+        -2.95
+       ],
+       "target": [
+        0.0,
+        1.2,
+        -0.75
+       ]
+      },
+      "to": {
+       "pos": [
+        0.95,
+        1.55,
+        -2.85
+       ],
+       "target": [
+        0.0,
+        1.2,
+        -0.75
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "jess",
+       "mark": "jess",
+       "mood": "happy",
+       "pose": "stand",
+       "face": "you"
+      },
+      {
+       "id": "you",
+       "mark": "customer",
+       "mood": "worried",
+       "pose": "stand",
+       "face": "jess"
+      }
+     ],
+     "at": {
+      "cue": "um"
+     },
+     "tags": [
+      {
+       "text": "\u2212 TALKING TO JESS",
+       "x": 60,
+       "y": 34,
+       "color": "#FF5A5F"
+      }
+     ]
+    }
+   ],
+   "voice": "narrator"
+  },
+  {
+   "n": 12,
+   "text": "So she writes \"Um\" on your cup. You've been \"Um\" for four months.",
+   "cues": {
+    "writes": {
+     "word": "writes"
+    }
+   },
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "cafe_day",
+     "cam": "medium",
+     "subject": "jess",
+     "cast": [
+      {
+       "id": "jess",
+       "mark": "jess",
+       "mood": "smug",
+       "pose": "stand",
+       "prop": "cup",
+       "face": "camera"
+      },
+      {
+       "id": "you",
+       "mark": "customer",
+       "mood": "worried",
+       "pose": "stand",
+       "face": "jess"
+      }
+     ],
+     "zoom": {
+      "art": "cup",
+      "label": "4 MONTHS OF \"UM\"",
+      "x": 74,
+      "y": 48,
+      "r": 150,
+      "from": [
+       48,
+       52
+      ],
+      "at": {
+       "cue": "writes"
+      }
+     }
+    }
+   ],
+   "voice": "narrator"
+  },
+  {
+   "n": 13,
+   "text": "Then there's your roommate, Milo. Milo has been learning the ukulele for two years.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": {
+      "from": {
+       "pos": [
+        0.9,
+        1.35,
+        0.9
+       ],
+       "target": [
+        2.75,
+        0.95,
+        -1.25
+       ]
+      },
+      "to": {
+       "pos": [
+        1.1,
+        1.3,
+        0.6
+       ],
+       "target": [
+        2.75,
+        0.95,
+        -1.25
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "milo",
+       "mark": "couch",
+       "mood": "happy",
+       "pose": "strum"
+      }
+     ],
+     "location": "YOUR APARTMENT",
+     "tags": [
+      {
+       "text": "MILO \u00b7 ROOMMATE",
+       "x": 56,
+       "y": 30,
+       "color": "#47E1D0"
+      },
+      {
+       "text": "UKULELE: 2 YEARS",
+       "x": 56,
+       "y": 37,
+       "color": "#FFD23F"
+      }
+     ]
+    }
+   ],
+   "voice": "narrator"
+  },
+  {
+   "n": 14,
+   "text": "He knows three chords. He plays them badly. Every single night.",
+   "cues": {
+    "badly": {
+     "word": "badly"
+    }
+   },
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": "close",
+     "subject": "milo",
+     "cast": [
+      {
+       "id": "milo",
+       "mark": "couch",
+       "mood": "happy",
+       "pose": "strum"
+      }
+     ],
+     "tags": [
+      {
+       "text": "CHORDS KNOWN: 3",
+       "x": 58,
+       "y": 33,
+       "color": "#FF5A5F"
+      }
+     ]
+    },
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": {
+      "from": {
+       "pos": [
+        0.4,
+        1.55,
+        2.4
+       ],
+       "target": [
+        -0.5,
+        1.15,
+        -1.6
+       ]
+      },
+      "to": {
+       "pos": [
+        0.25,
+        1.5,
+        2.0
+       ],
+       "target": [
+        -0.55,
+        1.15,
+        -1.6
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mark": "stove",
+       "mood": "angry",
+       "pose": "stand"
+      },
+      {
+       "id": "milo",
+       "mark": "couch",
+       "mood": "happy",
+       "pose": "strum"
+      }
+     ],
+     "at": {
+      "cue": "badly"
+     }
+    }
+   ],
+   "voice": "narrator"
+  },
+  {
+   "n": 15,
+   "text": "Then one night, your phone buzzes.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "bedroom_n",
+     "cam": {
+      "from": {
+       "pos": [
+        0.6,
+        1.25,
+        0.9
+       ],
+       "target": [
+        -1.5,
+        0.95,
+        -1.1
+       ]
+      },
+      "to": {
+       "pos": [
+        0.35,
+        1.2,
+        0.6
+       ],
+       "target": [
+        -1.5,
+        0.95,
+        -1.1
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bed",
+       "mood": "neutral",
+       "pose": "sit",
+       "prop": "phone"
+      }
+     ],
+     "location": "11:58 PM"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "start",
+     "tag": "tick"
+    }
+   ],
+   "voice": "narrator"
+  },
+  {
+   "n": 16,
+   "text": "There's a new app on it. You never downloaded it. It's called Skill Store.",
+   "cues": {
+    "store": {
+     "word": "store"
+    }
+   },
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "bedroom_n",
+     "cam": "close",
+     "subject": "you",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bed",
+       "mood": "shocked",
+       "pose": "sit",
+       "prop": "phone"
+      }
+     ],
+     "phone": {
+      "title": "New app installed",
+      "body": "Skill Store",
+      "x": 74,
+      "at": {
+       "cue": "store"
+      }
+     }
+    }
+   ],
+   "voice": "narrator"
+  },
+  {
+   "n": 17,
+   "text": "\"Learn any skill in one hour,\" it says. \"Price: one random skill.\"",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "bedroom_n",
+     "cam": {
+      "from": {
+       "pos": [
+        0.6,
+        1.25,
+        0.9
+       ],
+       "target": [
+        -1.5,
+        0.95,
+        -1.1
+       ]
+      },
+      "to": {
+       "pos": [
+        0.35,
+        1.2,
+        0.6
+       ],
+       "target": [
+        -1.5,
+        0.95,
+        -1.1
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bed",
+       "mood": "neutral",
+       "pose": "sit",
+       "prop": "phone"
+      }
+     ],
+     "phone": {
+      "title": "Learn any skill in one hour.",
+      "body": "Price: one random skill.",
+      "button": "ACCEPT",
+      "x": 72
+     }
+    }
+   ],
+   "voice": "narrator"
+  },
+  {
+   "n": 18,
+   "text": "You laugh, tap Accept, and pick the thing you're worst at. Cooking.",
+   "cues": {
+    "cooking": {
+     "word": "cooking"
+    }
+   },
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "bedroom_n",
+     "cam": "close",
+     "subject": "you",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bed",
+       "mood": "happy",
+       "pose": "sit",
+       "prop": "phone"
+      }
+     ],
+     "phone": {
+      "title": "Learn any skill in one hour.",
+      "body": "Price: one random skill.",
+      "button": "ACCEPT",
+      "x": 72,
+      "press": 22
+     }
+    },
+    {
+     "kind": "scene",
+     "set": "bedroom_n",
+     "cam": {
+      "from": {
+       "pos": [
+        0.6,
+        1.25,
+        0.9
+       ],
+       "target": [
+        -1.5,
+        0.95,
+        -1.1
+       ]
+      },
+      "to": {
+       "pos": [
+        0.35,
+        1.2,
+        0.6
+       ],
+       "target": [
+        -1.5,
+        0.95,
+        -1.1
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mark": "bed",
+       "mood": "smug",
+       "pose": "sit",
+       "prop": "phone"
+      }
+     ],
+     "at": {
+      "cue": "cooking"
+     },
+     "tags": [
+      {
+       "text": "SKILL CHOSEN: COOKING",
+       "x": 58,
+       "y": 34,
+       "color": "#3DDC84"
+      }
+     ]
+    }
+   ],
+   "voice": "narrator"
+  },
+  {
+   "n": 19,
+   "text": "One hour of cooking videos later, you crack an egg one-handed.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": {
+      "from": {
+       "pos": [
+        0.4,
+        1.55,
+        2.4
+       ],
+       "target": [
+        -0.5,
+        1.15,
+        -1.6
+       ]
+      },
+      "to": {
+       "pos": [
+        0.25,
+        1.5,
+        2.0
+       ],
+       "target": [
+        -0.55,
+        1.15,
+        -1.6
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mark": "stove",
+       "mood": "neutral",
+       "pose": "stand",
+       "prop": "pan"
+      },
+      {
+       "id": "milo",
+       "mark": "couch",
+       "mood": "happy",
+       "pose": "strum"
+      }
+     ],
+     "location": "ONE HOUR LATER"
+    }
+   ],
+   "voice": "narrator"
+  },
+  {
+   "n": 20,
+   "text": "You flip an omelette so perfect that Milo stops playing mid-chord.",
+   "cues": {
+    "milo": {
+     "word": "milo"
+    }
+   },
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": "medium",
+     "subject": "you",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "stove",
+       "mood": "happy",
+       "pose": "holdUp",
+       "prop": "pan"
+      },
+      {
+       "id": "milo",
+       "mark": "couch",
+       "mood": "happy",
+       "pose": "strum"
+      }
+     ]
+    },
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": {
+      "from": {
+       "pos": [
+        0.9,
+        1.35,
+        0.9
+       ],
+       "target": [
+        2.75,
+        0.95,
+        -1.25
+       ]
+      },
+      "to": {
+       "pos": [
+        1.1,
+        1.3,
+        0.6
+       ],
+       "target": [
+        2.75,
+        0.95,
+        -1.25
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "milo",
+       "mark": "couch",
+       "mood": "shocked",
+       "pose": "sit"
+      }
+     ],
+     "at": {
+      "cue": "milo"
+     }
+    }
+   ],
+   "voice": "narrator"
+  },
+  {
+   "n": 21,
+   "text": "And then you hear it.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": "close",
+     "subject": "you",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "stove",
+       "mood": "happy",
+       "pose": "holdUp",
+       "prop": "pan"
+      }
+     ]
+    }
+   ],
+   "voice": "narrator"
+  },
+  {
+   "n": 22,
+   "text": "Ding.",
+   "minSeconds": 1.8,
+   "cues": {
+    "ding": {
+     "word": "ding"
+    }
+   },
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": "medium",
+     "subject": "you",
+     "cast": [
+      {
+       "id": "you",
+       "mark": "stove",
+       "mood": "happy",
+       "pose": "holdUp",
+       "prop": "pan"
+      }
+     ],
+     "stamp": {
+      "text": "DING!",
+      "sub": "COOKING MASTERED",
+      "color": "#3DDC84",
+      "at": {
+       "cue": "ding"
+      }
+     }
+    }
+   ],
+   "spine": {
+    "MASTERED": {
+     "value": 1,
+     "at": {
+      "cue": "ding"
+     }
+    }
+   },
+   "voice": "narrator"
+  },
+  {
+   "n": 23,
+   "text": "Cooking: mastered.",
+   "shots": [
+    {
+     "kind": "scene",
+     "set": "kitchen_am",
+     "cam": {
+      "from": {
+       "pos": [
+        0.4,
+        1.55,
+        2.4
+       ],
+       "target": [
+        -0.5,
+        1.15,
+        -1.6
+       ]
+      },
+      "to": {
+       "pos": [
+        0.25,
+        1.5,
+        2.0
+       ],
+       "target": [
+        -0.55,
+        1.15,
+        -1.6
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mark": "stove",
+       "mood": "smug",
+       "pose": "holdUp",
+       "prop": "pan"
+      },
+      {
+       "id": "milo",
+       "mark": "couch",
+       "mood": "shocked",
+       "pose": "sit"
+      }
+     ],
+     "grid": {
+      "slots": [
+       {
+        "label": "WALKING",
+        "state": "have"
+       },
+       {
+        "label": "WHISTLING",
+        "state": "have"
+       },
+       {
+        "label": "TYPING",
+        "state": "have"
+       },
+       {
+        "label": "MATH",
+        "state": "have"
+       },
+       {
+        "label": "COOKING",
+        "state": "new"
+       },
+       {
+        "label": "TIE A KNOT",
+        "state": "have"
+       }
+      ],
+      "x": 76,
+      "y": 54
+     },
+     "tags": [
+      {
+       "text": "+ COOKING",
+       "x": 18,
+       "y": 30,
+       "color": "#3DDC84"
+      }
+     ]
+    }
+   ],
+   "voice": "narrator"
+  }
+ ]
+}

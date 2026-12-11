@@ -4,7 +4,7 @@ import {drawMark} from '../brand/mark';
 
 export type Mood = 'confident' | 'neutral' | 'happy' | 'smug' | 'worried' | 'sad' | 'angry' | 'shocked' | 'crying';
 export type Pose = 'stand' | 'walk' | 'holdUp' | 'armsUp' | 'shrug' | 'sit' | 'point' | 'punch' | 'guard' | 'flex' | 'down'
-  | 'run' | 'hang' | 'pullup' | 'tired' | 'pushup' | 'wrestle' | 'wrestleLose' | 'bench' | 'benchFail' | 'hug' | 'clasp' | 'catch' | 'sing' | 'knit' | 'flick' | 'cheer' | 'chess' | 'teach';
+  | 'run' | 'hang' | 'pullup' | 'tired' | 'pushup' | 'wrestle' | 'wrestleLose' | 'bench' | 'benchFail' | 'hug' | 'clasp' | 'catch' | 'sing' | 'knit' | 'flick' | 'cheer' | 'chess' | 'teach' | 'strum';
 export type Hair = 'short' | 'buzz' | 'long' | 'ponytail' | 'bun' | 'buns' | 'curly' | 'afro' | 'bald' | 'spiky' | 'side';
 
 export type Look = {
@@ -35,6 +35,8 @@ export type Look = {
   mc?: boolean | 'quiff' | 'cowlick' | 'spikes'; // main-character kit: signature hair + headphones
   bandage?: boolean; // cheek bandage
   girl?: boolean; // only girls get hair in the soft style
+  bucket?: string; // bucket hat colour
+  uke?: boolean; // ukulele: on the back, or played in the 'strum' pose
   tank?: string; // tank top colour: jumpsuit top tied round the waist, bare arms
 };
 
@@ -407,6 +409,14 @@ const HandProp: React.FC<{kind: string}> = ({kind}) => {
         <mesh position={[0.1, 0.04, 0.05]}><sphereGeometry args={[0.05, 10, 8]} /><Toon c="#7fae4c" /></mesh>
       </group>
     );
+  if (kind === 'pan')
+    return (
+      <group rotation={[1.45, 0, 0]} position={[0, 0, 0.05]}>
+        <mesh position={[0, 0, 0.28]}><cylinderGeometry args={[0.17, 0.15, 0.05, 24]} /><Toon c="#2a2c36" /></mesh>
+        <mesh position={[0, 0, 0.08]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.022, 0.022, 0.22, 8]} /><Toon c="#2a2c36" /></mesh>
+        <mesh position={[0, 0.03, 0.28]} scale={[1, 0.25, 0.8]}><sphereGeometry args={[0.12, 16, 10]} /><Toon c="#ffd75e" /></mesh>
+      </group>
+    );
   if (kind === 'packet') return <mesh rotation={[0.3, 0, 0.4]}><boxGeometry args={[0.1, 0.07, 0.015]} /><meshBasicMaterial color="#e63a2e" /></mesh>;
   if (kind === 'ball') return <mesh position={[0, -0.05, 0.08]} castShadow><sphereGeometry args={[0.12, 16, 12]} /><Toon c="#e8742c" /></mesh>;
   if (kind === 'cash')
@@ -458,13 +468,14 @@ const HookBadge = () => {
   );
 };
 
-export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = 'stand', position = [0, 0, 0], rotY = 0, scale = 1, gaze = [0, 0], prop = null, t = 0, blink = false, talk = 0, gesture = 0, k = 0, seat = 0.45, face = 'small'}) => {
+export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = 'stand', position = [0, 0, 0], rotY = 0, scale = 1, gaze = [0, 0], prop = null, t = 0, blink = false, talk = 0, gesture = 0, k = 0, seat, face = 'small'}) => {
+  const seatH = seat ?? 0.45;
   const f = look.old ? {...FACE[mood], lid: Math.max(FACE[mood].lid, 0.32)} : FACE[mood];
   const classic = RIG.soft || !look.skin;
   const toned = RIG.soft && RIG.skinTones && !!look.skin; // soft style, but a human skin tone instead of the black head
   const skin = toned ? look.skin! : RIG.soft ? '#0d0d12' : look.skin ?? HERO_HEAD;
   const face2d = classic && !toned;
-  const hairC = RIG.soft ? '#17161d' : look.hairColor ?? look.buns ?? '#2a1a12';
+  const hairC = RIG.soft ? (look.girl ? look.hairColor ?? '#5a3a26' : '#17161d') : look.hairColor ?? look.buns ?? '#2a1a12';
   const pants = look.pants ?? '#2b2f45';
   let lA = {rx: 0.05, rz: -0.18};
   let rA = {rx: 0.05, rz: 0.18};
@@ -495,7 +506,7 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
   if (pose === 'sit') {
     lL = {hip: -1.5, knee: 1.5};
     rL = {hip: -1.5, knee: 1.5};
-    bodyY = -0.17 + (seat - 0.45);
+    bodyY = -0.17 + (seatH - 0.45);
     lA = {rx: -0.6, rz: -0.1};
     rA = {rx: prop ? -1.1 : -0.6, rz: 0.1};
     sway *= 0.5;
@@ -615,14 +626,18 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
     rA = {rx: -1.7, rz: 0.5};
     lA = {rx: -0.3, rz: -0.3};
   }
-  if ((pose === 'sit' || pose === 'chess' || pose === 'knit' || pose === 'clasp') && pose !== 'sit') {
+  if (((pose === 'sit' || pose === 'chess' || pose === 'knit' || pose === 'clasp') && pose !== 'sit') || (pose === 'strum' && seat !== undefined)) {
     lL = {hip: -1.5, knee: 1.5};
     rL = {hip: -1.5, knee: 1.5};
-    bodyY = -0.17;
+    bodyY = -0.17 + (seatH - 0.45);
   }
   // talking: a small nod on each syllable
   const nod = talk * 0.06;
   // talking gesture: a smooth, continuous hand movement for the whole line (never snaps per syllable)
+  if (pose === 'strum') {
+    lA = {rx: -1.05, rz: 0.12}; // fretting hand forward on the neck
+    rA = {rx: -0.75 + Math.sin(t * 16) * 0.14, rz: 0.12}; // strumming hand on the body
+  }
   const caned = look.old && (pose === 'stand' || pose === 'walk') && !prop;
   if (look.old && ['stand', 'walk', 'point', 'holdUp', 'shrug', 'flick'].includes(pose)) { lean += 0.38; lL = {hip: lL.hip - 0.3, knee: lL.knee + 0.25}; rL = {hip: rL.hip - 0.3, knee: rL.knee + 0.25}; }
   if (caned) lA = {rx: -0.42, rz: -0.1};
@@ -720,6 +735,15 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
                 <mesh position={[sd * 0.03, 0, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.05, 0.05, 0.02, 14]} /><Toon c="#2a2d3a" /></mesh>
               </group>
             ))}
+          </group>
+        )}
+        {look.uke && (
+          <group position={pose === 'strum' ? [0.02, 0.92, 0.26] : [0.05, 0.95, -0.2]} rotation={pose === 'strum' ? [0.1, 0, -0.95] : [0, 0, 0.6]}>
+            <mesh scale={[1, 1.15, 0.45]}><sphereGeometry args={[0.13, 18, 12]} /><Toon c="#c98a4b" /></mesh>
+            <mesh position={[0, 0.1, 0]} scale={[0.85, 0.9, 0.45]}><sphereGeometry args={[0.1, 16, 10]} /><Toon c="#c98a4b" /></mesh>
+            <mesh position={[0, 0.02, 0.06]}><cylinderGeometry args={[0.035, 0.035, 0.01, 14]} /><meshBasicMaterial color="#3b2416" /></mesh>
+            <mesh position={[0, 0.34, 0.01]}><boxGeometry args={[0.045, 0.34, 0.03]} /><Toon c="#6b4226" /></mesh>
+            <mesh position={[0, 0.53, 0.01]}><boxGeometry args={[0.07, 0.07, 0.03]} /><Toon c="#4a2d1a" /></mesh>
           </group>
         )}
         {look.chain && (
@@ -841,6 +865,12 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
               <Part geo={<sphereGeometry args={[R, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2.15]} />} c={look.beanie} r={R} p={[0, 0.06, -0.01]} rot={[-0.18, 0, 0]} s={[1.07, 1.12, 1.07]} cast={false} />
               <Part geo={<torusGeometry args={[R * 1.02, 0.055, 10, 32]} />} c={shade(look.beanie)} r={0.055} p={[0, 0.17, 0.0]} rot={[Math.PI / 2 - 0.18, 0, 0]} cast={false} />
               <Part geo={<sphereGeometry args={[0.08, 12, 10]} />} c={look.beanie} r={0.08} p={[0, 0.56, -0.08]} cast={false} />
+            </>
+          )}
+          {look.bucket && (
+            <>
+              <Part geo={<cylinderGeometry args={[0.36, 0.43, 0.3, 24]} />} c={look.bucket} r={0.4} p={[0, 0.38, -0.01]} rot={[-0.12, 0, 0]} cast={false} />
+              <Part geo={<cylinderGeometry args={[0.6, 0.6, 0.03, 28]} />} c={shade(look.bucket)} r={0.05} p={[0, 0.25, 0.01]} rot={[-0.12, 0, 0]} line={0.01} cast={false} />
             </>
           )}
           {look.cap && (

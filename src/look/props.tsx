@@ -1,6 +1,7 @@
 // Per-shot props: placed by a shot's `props` list so the picture can show exactly what the narrator says.
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
+import {useCurrentFrame} from 'remotion';
 
 const M: React.FC<{c: string}> = ({c}) => <meshStandardMaterial color={c} roughness={0.85} />;
 const B: React.FC<{p: [number, number, number]; s: [number, number, number]; c: string; r?: [number, number, number]}> = ({p, s, c, r = [0, 0, 0]}) => (
@@ -107,4 +108,22 @@ export const Horse: React.FC<{pose?: string; t?: number; k?: number}> = ({pose =
   );
 };
 
-export const PROPS: Record<string, React.FC<any>> = {chess: Chessboard, crate: Crate, tally: Tally, chalkboard: Chalkboard, ball: Basketball, horse: Horse};
+/** Burnt-toast smoke: grey puffs drifting up and swelling. */
+const Smoke: React.FC<{k?: number}> = () => {
+  const f = useCurrentFrame();
+  return (
+    <group>
+      {Array.from({length: 7}, (_, i) => {
+        const ph = ((f / 40 + i / 7) % 1);
+        return (
+          <mesh key={i} position={[Math.sin(i * 2.1 + f / 25) * 0.08, ph * 1.2, Math.cos(i * 1.3) * 0.05]} scale={0.08 + ph * 0.22}>
+            <sphereGeometry args={[1, 12, 8]} />
+            <meshBasicMaterial color="#6b6d78" transparent opacity={0.55 * (1 - ph)} depthWrite={false} />
+          </mesh>
+        );
+      })}
+    </group>
+  );
+};
+
+export const PROPS: Record<string, React.FC<any>> = {smoke: Smoke, chess: Chessboard, crate: Crate, tally: Tally, chalkboard: Chalkboard, ball: Basketball, horse: Horse};

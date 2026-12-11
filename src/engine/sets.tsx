@@ -5,8 +5,9 @@ import {Cafe, Chair, L, Lamp, Plant, Sign, TABLES, Table, canvasTex} from '../se
 import {CellNight, Sky, Floodlights} from '../look/rooms';
 import {RIG} from '../rig/Character';
 import {CellMorning} from '../look/cellMorning';
+import {KitchenAM, CoffeeShop, BedroomNight} from '../look/rooms2';
 
-export type Mark = {pos: [number, number]; face: number; y?: number}; // y: standing height (stairs, platforms) // face: radians, 0 = toward camera side (+z)
+export type Mark = {pos: [number, number]; face: number; y?: number; seat?: number}; // seat: height of the seat surface for sitters // y: standing height (stairs, platforms) // face: radians, 0 = toward camera side (+z)
 export type Seat = {pos: [number, number]; face: number; chair?: string; stand?: boolean};
 export type SetDef = {
   name: string;
@@ -807,6 +808,21 @@ Object.assign(SETS, {
     name: 'CELL C-14 · MORNING', Component: CellMorning, uniform: '#FF8A3D', mood: 'golden', sun: [0.8, 4.5, -5],
     marks: {you: {pos: [0.2, -0.45], face: 0.25}, dexbunk: {pos: [-1.78, -0.75], face: 1.35}, center: {pos: [0.2, -0.45], face: 0.25}},
     seats: [], wide: {pos: [1.45, 1.4, 3.3], target: [-0.45, 1.0, -1.1]}, bg: '#efdfc2', ambience: 'ambience',
+  },
+  kitchen_am: {
+    name: 'YOUR APARTMENT · 7:42 AM', Component: KitchenAM, uniform: '#FFD23F', mood: 'day', sun: [-3, 5, 4],
+    marks: {stove: {pos: [-0.6, -1.75], face: 0}, toast: {pos: [-2.1, -1.95], face: 0.35}, couch: {pos: [2.72, -1.22], face: -0.6, seat: 0.45}, center: {pos: [0.6, -0.2], face: 0}, door: {pos: [-3.3, 0.6], face: Math.PI / 2}},
+    seats: [], wide: {pos: [1.2, 1.7, 4.6], target: [-0.2, 1.0, -1.2]}, bg: '#f4e6c8', ambience: 'ambience',
+  },
+  cafe_day: {
+    name: 'THE DAILY GRIND · 8:15 AM', Component: CoffeeShop, uniform: '#FFD23F', mood: 'day', sun: [-6, 5, 3],
+    marks: {jess: {pos: [0.0, -2.2], face: 0}, customer: {pos: [0.0, -0.75], face: Math.PI}, center: {pos: [0.0, -0.75], face: Math.PI}, table: {pos: [2.4, 0.4], face: Math.PI}},
+    seats: [], wide: {pos: [2.4, 1.6, 3.6], target: [-0.6, 1.1, -1.8]}, bg: '#e9d2b6', ambience: 'ambience',
+  },
+  bedroom_n: {
+    name: 'YOUR ROOM · 11:58 PM', Component: BedroomNight, uniform: '#FFD23F', mood: 'night', sun: [1.5, 4, 3],
+    marks: {bed: {pos: [-1.5, -1.1], face: Math.PI / 2, seat: 0.6}, center: {pos: [0.2, -0.6], face: 0}, desk: {pos: [2.4, -0.4], face: Math.PI}},
+    seats: [], wide: {pos: [1.35, 1.45, 3.6], target: [-0.35, 1.05, -1.2]}, bg: '#1d1a45', ambience: 'ambience',
   },
   mess_am: {...SETS.mess, marks: {...SETS.mess.marks, me: {pos: [-3.8, -2.38], face: 0}, opp: {pos: [-3.8, -0.82], face: Math.PI}, me2: {pos: [1.0, -2.38], face: 0}, opp2: {pos: [1.0, -0.82], face: Math.PI}}, name: 'MESS HALL · MORNING', mood: 'golden', sun: [-9, 5, 3], fog: ['#f3dcc0', 14, 30]},
   yard_day: {...SETS.yard, marks: {...SETS.yard.marks, race_a1: {pos: [-2.6, 1.0], face: Math.PI / 2}, race_a2: {pos: [5.2, 1.0], face: Math.PI / 2}, race_b1: {pos: [-3.0, 1.7], face: Math.PI / 2}, race_b2: {pos: [3.4, 1.7], face: Math.PI / 2}}, seats: [...SETS.yard.seats, ...FIGHT_RING], name: 'THE YARD', mood: 'day', sun: [6, 10, 6], wide: {pos: [4.4, 3.1, 5.4], target: [-0.6, 0.9, -1.3]}},
