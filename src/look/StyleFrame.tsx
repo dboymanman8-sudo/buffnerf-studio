@@ -308,7 +308,7 @@ export const StyleFrameEp01: React.FC = () => {
         <directionalLight position={[3, 3, 4]} intensity={0.45} color="#cfd8ff" />
         <CellMorning />
         <Character look={DEX} face="big" position={[-1.78, 0, -0.75]} rotY={1.35} mood="happy" pose="sit" seat={0.47} gaze={[0.2, 0.1]} />
-        <Character look={HERO} position={[0.2, 0, -0.45]} rotY={0.25} mood="happy" face="big" pose="holdUp" prop={"packet" as any} gaze={[0.5, 0.2]} />
+        <Character look={{...HERO, bandage: true}} position={[0.2, 0, -0.45]} rotY={0.25} mood="happy" face="big" pose="holdUp" prop={"packet" as any} gaze={[0.5, 0.2]} />
       </ThreeCanvas>
       <FilmLook />
       <CounterPanel label="LEVEL" value="2" label2="LOSSES" value2="1" progress={0.02} />

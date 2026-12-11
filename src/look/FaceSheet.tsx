@@ -53,3 +53,45 @@ export const FaceSheet: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+const MC: Look = {...HERO, bandage: true};
+const OLD: Look = {...HERO, mc: false};
+const MOODS2: Mood[] = ['confident', 'happy', 'smug', 'angry', 'worried', 'shocked'];
+export const MCSheet: React.FC = () => {
+  RIG.soft = true; RIG.clean = true;
+  if (!useFonts()) return null;
+  return (
+    <AbsoluteFill style={{background: 'linear-gradient(180deg,#fdf3e1,#efdcc0)'}}>
+      <div style={{position: 'absolute', top: 40, width: 1920}}>
+        <ThreeCanvas width={1920} height={560} gl={{antialias: true}}>
+          <CamWide />
+          <ambientLight intensity={1} />
+          <Character look={OLD} face="big" position={[-3.3, 0, 0]} mood="neutral" />
+          <Character look={MC} face="big" position={[-1.1, 0, 0]} mood="confident" />
+          <Character look={MC} face="big" position={[0.7, 0, 0]} rotY={-0.7} mood="confident" />
+          <Character look={MC} face="big" position={[2.5, 0, 0]} rotY={-1.57} mood="confident" />
+          <Character look={MC} face="big" position={[4.1, 0, 0]} rotY={Math.PI} mood="confident" />
+        </ThreeCanvas>
+      </div>
+      <div style={{position: 'absolute', top: 640, width: 1920}}>
+        <ThreeCanvas width={1920} height={400} gl={{antialias: true}}>
+          <CamRow />
+          <ambientLight intensity={1} />
+          {MOODS2.map((m, i) => <Character key={m} look={MC} face="big" position={[(i - 2.5) * 1.05, 0, 0]} mood={m} />)}
+        </ThreeCanvas>
+      </div>
+      <div style={{...L, top: 30}}>Before · New MC (front, 3/4, side, back)</div>
+      <div style={{...L, top: 620}}>Expressions (confident is his default)</div>
+    </AbsoluteFill>
+  );
+};
+const CamWide: React.FC = () => {
+  const {camera} = useThree() as any;
+  camera.fov = 13; camera.aspect = 1920 / 560; camera.position.set(0.4, 1.3, 13); camera.lookAt(0.4, 1.0, 0); camera.updateProjectionMatrix();
+  return null;
+};
+const CamRow: React.FC = () => {
+  const {camera} = useThree() as any;
+  camera.fov = 11; camera.aspect = 1920 / 400; camera.position.set(0, 1.45, 7.6); camera.lookAt(0, 1.4, 0); camera.updateProjectionMatrix();
+  return null;
+};

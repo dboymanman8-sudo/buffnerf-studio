@@ -2,7 +2,7 @@ import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import {drawMark} from '../brand/mark';
 
-export type Mood = 'neutral' | 'happy' | 'smug' | 'worried' | 'sad' | 'angry' | 'shocked' | 'crying';
+export type Mood = 'confident' | 'neutral' | 'happy' | 'smug' | 'worried' | 'sad' | 'angry' | 'shocked' | 'crying';
 export type Pose = 'stand' | 'walk' | 'holdUp' | 'armsUp' | 'shrug' | 'sit' | 'point' | 'punch' | 'guard' | 'flex' | 'down'
   | 'run' | 'hang' | 'pullup' | 'tired' | 'pushup' | 'wrestle' | 'wrestleLose' | 'bench' | 'benchFail' | 'hug' | 'clasp' | 'catch' | 'sing' | 'knit' | 'flick' | 'cheer' | 'chess' | 'teach';
 export type Hair = 'short' | 'buzz' | 'long' | 'ponytail' | 'bun' | 'buns' | 'curly' | 'afro' | 'bald' | 'spiky' | 'side';
@@ -26,6 +26,8 @@ export type Look = {
   chestLogo?: boolean;
   shoes?: string;
   beanie?: string; // knit hat colour: a friend's signature piece
+  mc?: boolean; // main-character kit: anime spikes + bangs, headphones
+  bandage?: boolean; // cheek bandage
   tank?: string; // tank top colour: jumpsuit top tied round the waist, bare arms
 };
 
@@ -93,6 +95,7 @@ const FACE: Record<Mood, {brow: number; browY: number; lid: number; mouth: null 
   sad: {brow: 0.42, browY: -0.01, lid: 0.2, mouth: 'frown', pupil: 1},
   angry: {brow: -0.45, browY: -0.05, lid: 0.12, mouth: 'frown', pupil: 0.9},
   shocked: {brow: 0.1, browY: 0.06, lid: 0, mouth: 'o', pupil: 0.6},
+  confident: {brow: -0.1, browY: -0.02, lid: 0.3, mouth: 'smirk', pupil: 1},
   crying: {brow: 0.45, browY: -0.01, lid: 0.15, mouth: 'frown', pupil: 1},
 };
 
@@ -194,6 +197,37 @@ const Mouth: React.FC<{kind: string | null; talk: number; classic: boolean}> = (
       </mesh>
     );
   return null;
+};
+
+/** Main-character hair: swept anime spikes + bangs. Head-local units (R = 0.42). */
+const MCHair: React.FC<{c: string}> = ({c}) => {
+  const spikes: [number, number, number, number, number, number, number][] = [
+    // x, y, z, rotX, rotZ, radius, height: a swept-back crown with one tall front spike
+    [0.02, 0.42, 0.02, -0.35, -0.12, 0.2, 0.78],
+    [-0.22, 0.38, -0.08, -0.55, 0.6, 0.18, 0.62],
+    [0.24, 0.37, -0.08, -0.55, -0.62, 0.18, 0.6],
+    [-0.1, 0.3, -0.3, -1.15, 0.3, 0.18, 0.62],
+    [0.13, 0.3, -0.3, -1.15, -0.3, 0.18, 0.6],
+    [-0.36, 0.16, -0.12, -0.35, 1.25, 0.14, 0.42],
+    [0.36, 0.16, -0.12, -0.35, -1.25, 0.14, 0.42],
+    [0.0, 0.08, -0.42, -1.7, 0, 0.16, 0.5],
+  ];
+  const bangs: [number, number, number, number, number][] = [
+    [-0.16, 0.3, 0.27, 0.35, 0.09],
+    [0.0, 0.33, 0.27, -0.1, 0.1],
+    [0.17, 0.3, 0.26, -0.45, 0.09],
+  ];
+  return (
+    <>
+      <Part geo={<sphereGeometry args={[R, 28, 16, 0, Math.PI * 2, 0, 1.25]} />} c={c} r={R} p={[0, 0.03, -0.02]} rot={[-0.3, 0, 0]} s={[1.05, 1.05, 1.05]} cast={false} />
+      {spikes.map(([x, y, z, rx, rz, r, h], i) => (
+        <Part key={i} geo={<coneGeometry args={[r, h, 10]} />} c={c} r={r} p={[x, y, z]} rot={[rx, 0, rz]} cast={false} />
+      ))}
+      {bangs.map(([x, y, z, rz, r], i) => (
+        <Part key={'b' + i} geo={<coneGeometry args={[r, 0.26, 8]} />} c={c} r={r} p={[x, y, z]} rot={[2.6, 0, rz]} cast={false} />
+      ))}
+    </>
+  );
 };
 
 const HairMesh: React.FC<{style: Hair; c: string}> = ({style, c}) => {
@@ -617,6 +651,20 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
         <Arm side={-1} rx={lA.rx} rz={lA.rz} color={look.tank ? skin : look.shirt} hand={hand} cuff={look.hoodie ? shade(look.shirt) : undefined} />
         <Arm side={1} rx={rA.rx} rz={rA.rz} color={look.tank ? skin : look.shirt} hand={hand} prop={propNode} cuff={look.hoodie ? shade(look.shirt) : undefined} />
         {(pose === 'bench' || pose === 'benchFail') && <Barbell rx={rA.rx} />}
+        {look.mc && (
+          <group position={[0, RIG.soft ? 1.23 : 1.3, 0.02]}>
+            <mesh rotation={[Math.PI / 2 - 0.25, 0, 0]}>
+              <torusGeometry args={[RIG.soft ? 0.15 : 0.19, 0.022, 8, 28, Math.PI * 1.15]} />
+              <Toon c="#2a2d3a" />
+            </mesh>
+            {[-1, 1].map((sd) => (
+              <group key={sd} position={[sd * (RIG.soft ? 0.14 : 0.18), -0.03, 0.08]} rotation={[0.2, sd * 0.5, 0]}>
+                <mesh rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.075, 0.075, 0.05, 18]} /><Toon c="#47E1D0" /></mesh>
+                <mesh position={[sd * 0.03, 0, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.05, 0.05, 0.02, 14]} /><Toon c="#2a2d3a" /></mesh>
+              </group>
+            ))}
+          </group>
+        )}
         {/* neck + head */}
         {!classic && <Part geo={<cylinderGeometry args={[0.08, 0.09, 0.16, 12]} />} c={skin} r={0.08} p={[0, 1.31, 0]} />}
         <group position={[0, RIG.soft ? 1.47 : 1.58, 0]} scale={RIG.soft ? 0.6 : 1} rotation={[nod * Math.sin(t * 14) - (classic ? 0 : 0.04), 0, sway]}>
@@ -673,7 +721,14 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
           )}
           {(!classic || (RIG.soft && look.skin)) && <HairMesh style={look.hair ?? 'short'} c={hairC} />}
           {classic && look.buns && <HairMesh style="buns" c={look.buns} />}
-          {look.tuft && (
+          {look.mc && <MCHair c={hairC} />}
+          {look.bandage && (
+            <group position={[0.2, -0.1, surfZ(0.2, -0.1, 0.012)]} rotation={[0, 0.45, 0.35]}>
+              <mesh><planeGeometry args={[0.17, 0.065]} /><meshBasicMaterial color="#f6e7d2" /></mesh>
+              <mesh position={[0, 0, 0.002]}><planeGeometry args={[0.055, 0.05]} /><meshBasicMaterial color="#e3c9a8" /></mesh>
+            </group>
+          )}
+          {look.tuft && !look.mc && (
             <group position={[0.04, 0.39, 0.05]}>
               <Part geo={<coneGeometry args={[0.07, 0.24, 12]} />} c={INK} r={0.07} p={[0, 0.07, 0]} rot={[0.35, 0, -0.35]} cast={false} line={0} />
               <Part geo={<coneGeometry args={[0.05, 0.16, 12]} />} c={INK} r={0.05} p={[-0.09, 0.03, 0.02]} rot={[0.2, 0, 0.5]} cast={false} line={0} />
