@@ -2,6 +2,7 @@ import {StyleTest} from './look/StyleTest';
 import {StyleFrame, StyleFrameEp01} from './look/StyleFrame';
 import {SetCheck} from './look/SetCheck';
 import {Avatar2, Banner2, Watermark2} from './brand/Brand2';
+import {Avatar3, Banner3, Watermark3, PoseTest3} from './brand/Brand3';
 import {FaceSheet, MCSheet, HairSheet, MCLineup, CastSheet, RunSheet} from './look/FaceSheet';
 import {HeroTest} from './thumbs/HeroTest';
 import {ThumbEp01} from './thumbs/Ep01';
@@ -46,6 +47,10 @@ export const Root = () => (
     <Still id="Avatar2" component={Avatar2} width={800} height={800} />
     <Still id="Banner2" component={Banner2} width={2560} height={1440} />
     <Still id="Watermark2" component={Watermark2} width={150} height={150} />
+    <Still id="PoseTest3" component={PoseTest3} width={1920} height={1080} />
+    <Still id="Avatar3" component={Avatar3} width={800} height={800} />
+    <Still id="Banner3" component={Banner3} width={2560} height={1440} />
+    <Still id="Watermark3" component={Watermark3} width={150} height={150} />
     <Still id="SetCheck" component={SetCheck} width={1920} height={1080} />
     <Still id="StyleFrameEp01" component={StyleFrameEp01} width={1920} height={1080} />
     <Still id="FaceSheet" component={FaceSheet} width={1920} height={1080} />
