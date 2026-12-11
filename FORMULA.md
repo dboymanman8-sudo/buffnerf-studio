@@ -110,3 +110,12 @@ Measured from the reference video's transcript (1,691 words in 10:36, about 160 
 13. **The climax pays off the cold open, and the twist flips the obvious expectation.**
 14. **Ending:** tie it back to real life, then one comment question with three concrete options. No long outro.
 15. **Length:** about 1,600 to 1,700 words for 10 to 11 minutes.
+
+## Set dressing and objects (every video, every scene)
+- **Dress the whole room, not the shot.** Every set is built as a complete place: all walls, floor and ceiling line, and furniture and clutter in every direction the camera could ever look. No empty corners, no bare floor, no blank wall a camera could land on.
+- **Fill the depth.** Foreground, middle and background all have something in them (a plant or table edge up front, the action in the middle, shelves, windows, signs and props at the back). Outdoors: buildings, trees, poles, signs and parked things to the horizon.
+- **Objects must read as the object.** Each prop gets the details that make it recognizable at a glance. A guitar has its body shape, pickguard, pickups, frets, strings and tuning pegs. A car has windows, doors, mirrors, wheels with hubcaps, bumpers and lights. If a prop could be mistaken for a blob or a box, it isn't done.
+- **Use the shared object library** (`src/look/objects.tsx`) so quality carries over between episodes; add new objects there, not inline.
+- **No floating, no clipping:** everything rests on a surface, at a real height, and nothing passes through walls or people.
+- **Motion stays calm:** no bouncing or bobbing bodies; idle sway is barely visible, walking has a soft step, and talking is a small nod.
+- **Check before render:** one wide still of every set from the camera's widest angle; any empty area or unreadable object gets fixed first.
