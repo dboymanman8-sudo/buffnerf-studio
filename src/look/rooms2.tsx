@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import {Glow, StringLights, CityWindow, KitBox as B} from './kit';
 import {Plant, Sign, canvasTex} from '../set/Cafe';
 import {Poster} from './cellMorning';
+import {TrashCan} from './objects';
 
 const M = ({c}: {c: string}) => <meshLambertMaterial color={c} />;
 
@@ -37,6 +38,27 @@ const Corner: React.FC<{backZ: number; leftX: number; back: string; left: string
     <mesh position={[leftX, h / 2, 0]} rotation={[0, Math.PI / 2, 0]} receiveShadow><planeGeometry args={[14, h]} /><M c={left} /></mesh>
     <B p={[0, 0.06, backZ + 0.02]} s={[14, 0.12, 0.04]} c={base} cast={false} />
     <B p={[leftX + 0.02, 0.06, 0]} s={[0.04, 0.12, 14]} c={base} cast={false} />
+  </group>
+);
+
+/** Closes the open sides of a room (right wall and the wall behind the camera) so any reverse or side angle lands on
+ *  a finished wall, never on the background colour. */
+const Shell: React.FC<{rightX: number; frontZ: number; right: string; front: string; base: string; h?: number}> = ({rightX, frontZ, right, front, base, h = 3.4}) => (
+  <group>
+    <mesh position={[rightX, h / 2, 0]} rotation={[0, -Math.PI / 2, 0]} receiveShadow><planeGeometry args={[14, h]} /><M c={right} /></mesh>
+    <mesh position={[0, h / 2, frontZ]} rotation={[0, Math.PI, 0]} receiveShadow><planeGeometry args={[14, h]} /><M c={front} /></mesh>
+    <B p={[rightX - 0.02, 0.06, 0]} s={[0.04, 0.12, 14]} c={base} cast={false} />
+    <B p={[0, 0.06, frontZ - 0.02]} s={[14, 0.12, 0.04]} c={base} cast={false} />
+  </group>
+);
+
+/** A plain interior door with frame and handle, placed against a wall (rotY turns it to face into the room). */
+const Door: React.FC<{p: [number, number, number]; rotY?: number; c?: string; glass?: boolean}> = ({p, rotY = 0, c = '#8a5a3c', glass}) => (
+  <group position={p} rotation={[0, rotY, 0]}>
+    <B p={[0, 1.05, 0]} s={[1.0, 2.15, 0.06]} c="#f4f1ea" cast={false} />
+    <B p={[0, 1.02, 0.03]} s={[0.86, 2.04, 0.04]} c={glass ? '#9fc8de' : c} cast={false} />
+    {glass && <B p={[0, 1.02, 0.05]} s={[0.06, 2.04, 0.02]} c="#3a3f4b" cast={false} />}
+    <mesh position={[0.33, 1.0, 0.07]}><sphereGeometry args={[0.035, 10, 8]} /><M c="#e6c35a" /></mesh>
   </group>
 );
 
@@ -125,6 +147,58 @@ export const KitchenAM: React.FC<{clock?: string}> = ({clock = '7:42'}) => (
     <Plant x={-3.5} z={-2.0} s={0.6} />
     <B p={[-3.98, 1.05, 0.4]} s={[0.04, 2.1, 0.95]} c="#8a5a3c" cast={false} />
     <mesh position={[-3.95, 1.05, 0.75]}><sphereGeometry args={[0.035, 8, 6]} /><meshBasicMaterial color="#e6c35a" /></mesh>
+    {/* counter clutter: kettle, fruit bowl, knife block, dish rack, cutting board */}
+    <mesh position={[-0.9, 1.04, -2.72]}><cylinderGeometry args={[0.09, 0.11, 0.2, 16]} /><M c="#f2f2f2" /></mesh>
+    <mesh position={[-0.9, 1.16, -2.72]}><sphereGeometry args={[0.05, 10, 8]} /><M c="#2a2c36" /></mesh>
+    <mesh position={[-0.15, 0.98, -2.7]} scale={[1, 0.45, 1]}><sphereGeometry args={[0.16, 16, 10]} /><M c="#e9dcc4" /></mesh>
+    {[['#ff7a2e', -0.2, 0.0], ['#e0453f', -0.1, 0.04], ['#f2c94c', -0.15, -0.06]].map(([c, x, z], i) => <mesh key={i} position={[x as number, 1.05, -2.7 + (z as number)]}><sphereGeometry args={[0.05, 12, 8]} /><M c={c as string} /></mesh>)}
+    <B p={[-3.25, 1.06, -2.78]} s={[0.14, 0.22, 0.16]} c="#6b4430" />
+    {[0, 1, 2].map((i) => <B key={i} p={[-3.29 + i * 0.04, 1.22, -2.78]} s={[0.015, 0.1, 0.03]} c="#2a2c36" />)}
+    <B p={[-1.05, 0.955, -2.6]} s={[0.4, 0.02, 0.28]} c="#c98a4b" />
+    {/* bar stools at both ends of the island */}
+    {[-1.75, 0.55].map((x) => (
+      <group key={x} position={[x, 0, -0.75]}>
+        <mesh position={[0, 0.7, 0]}><cylinderGeometry args={[0.18, 0.18, 0.06, 18]} /><M c="#FFD23F" /></mesh>
+        <mesh position={[0, 0.35, 0]}><cylinderGeometry args={[0.025, 0.025, 0.7, 8]} /><M c="#2a2c36" /></mesh>
+        <mesh position={[0, 0.25, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.12, 0.012, 6, 20]} /><M c="#2a2c36" /></mesh>
+        <mesh position={[0, 0.02, 0]}><cylinderGeometry args={[0.16, 0.16, 0.03, 18]} /><M c="#2a2c36" /></mesh>
+      </group>
+    ))}
+    {/* living corner: coffee table, TV on a stand facing the couch, bookshelf by the door */}
+    <B p={[2.15, 0.36, -0.4]} s={[0.9, 0.06, 0.5]} c="#8a5a3c" />
+    {[[1.75, -0.6], [2.55, -0.6], [1.75, -0.2], [2.55, -0.2]].map(([x, z], i) => <B key={i} p={[x, 0.17, z]} s={[0.05, 0.34, 0.05]} c="#5a3a26" />)}
+    <mesh position={[2.0, 0.42, -0.35]}><cylinderGeometry args={[0.05, 0.04, 0.1, 12]} /><M c="#47E1D0" /></mesh>
+    <Shell rightX={4.0} frontZ={5.9} right="#ecdcbc" front="#f0e1c2" base="#d8c7a4" />
+    {/* wall behind the camera: TV unit facing the couch, framed photos, coat rack, plant, light switch */}
+    <group position={[2.4, 0, 5.6]} rotation={[0, Math.PI, 0]}>
+      <B p={[0, 0.25, 0]} s={[1.8, 0.5, 0.4]} c="#3a3f4b" />
+      <B p={[0, 1.15, 0.12]} s={[1.4, 0.8, 0.05]} c="#16181f" />
+      <B p={[0, 1.15, 0.15]} s={[1.32, 0.72, 0.01]} c="#2a3050" cast={false} />
+      <B p={[-0.55, 0.6, 0]} s={[0.3, 0.2, 0.25]} c="#e9dcc4" />
+    </group>
+    <group position={[-1.0, 1.7, 5.86]} rotation={[0, Math.PI, 0]}>
+      {[[-0.4, 0, '#e0605a'], [0.15, 0.15, '#47E1D0'], [0.6, -0.1, '#FFD23F']].map(([x, y, c], i) => (
+        <group key={i} position={[x as number, y as number, 0]}>
+          <B p={[0, 0, 0]} s={[0.42, 0.34, 0.03]} c="#2a2c36" cast={false} />
+          <B p={[0, 0, 0.02]} s={[0.34, 0.26, 0.01]} c={c as string} cast={false} />
+        </group>
+      ))}
+    </group>
+    <group position={[-3.4, 0, 5.4]}>
+      <mesh position={[0, 0.9, 0]}><cylinderGeometry args={[0.025, 0.025, 1.8, 8]} /><M c="#5a3a26" /></mesh>
+      <mesh position={[0, 0.02, 0]}><cylinderGeometry args={[0.22, 0.22, 0.03, 16]} /><M c="#5a3a26" /></mesh>
+      <B p={[0.05, 1.4, 0.05]} s={[0.42, 0.55, 0.14]} c="#FFD23F" />
+      <mesh position={[-0.1, 1.72, 0]}><sphereGeometry args={[0.13, 12, 8]} /><M c="#3f8f5a" /></mesh>
+    </group>
+    <Plant x={3.5} z={5.4} s={0.75} />
+    <B p={[0.6, 1.3, 5.88]} s={[0.08, 0.12, 0.02]} c="#f4f1ea" cast={false} />
+    <group position={[-3.8, 0, -0.9]}>
+      <B p={[0, 0.9, 0]} s={[0.35, 1.8, 0.9]} c="#8a5a3c" />
+      {[0.35, 0.8, 1.25].map((y, j) => Array.from({length: 7}, (_, i) => (
+        <B key={`${j}${i}`} p={[0.08, y + 0.12, -0.35 + i * 0.11]} s={[0.2, 0.24 + ((i * 5 + j) % 3) * 0.03, 0.08]} c={['#e2574c', '#3b7dd8', '#f2c94c', '#2fa37a', '#9b59b6'][(i + j) % 5]} />
+      )))}
+    </group>
+    <TrashCan p={[0.5, 0, -2.75]} />
     <WallClock p={[0.2, 2.3, -2.98]} time={clock} />
     <Pendant p={[-0.6, 2.4, -1.0]} />
     <Poster p={[2.4, 2.0, -2.98]} w={0.7} h={0.9} draw={(c, W, H) => {
@@ -195,6 +269,45 @@ export const CoffeeShop: React.FC = () => {
         </group>
       ))}
       <DayWindow p={[-3.98, 1.7, 0.3]} w={2.4} h={1.5} rotY={Math.PI / 2} />
+      {/* window bar with stools, a chalkboard A-frame, a condiment station */}
+      <B p={[-3.7, 1.0, 0.3]} s={[0.4, 0.05, 2.6]} c="#c98a4b" />
+      {[-0.6, 0.3, 1.2].map((z) => (
+        <group key={z} position={[-3.2, 0, z]}>
+          <mesh position={[0, 0.72, 0]}><cylinderGeometry args={[0.17, 0.17, 0.05, 16]} /><M c="#2a2c36" /></mesh>
+          <mesh position={[0, 0.36, 0]}><cylinderGeometry args={[0.025, 0.025, 0.72, 8]} /><M c="#2a2c36" /></mesh>
+          <mesh position={[0, 0.02, 0]}><cylinderGeometry args={[0.15, 0.15, 0.03, 16]} /><M c="#2a2c36" /></mesh>
+        </group>
+      ))}
+      <group position={[-2.6, 0, 3.4]} rotation={[0, Math.PI + 0.4, 0]}>
+        <B p={[0, 0.5, 0.12]} s={[0.55, 0.9, 0.04]} c="#23262f" r={[0.25, 0, 0]} />
+        <B p={[0, 0.5, -0.12]} s={[0.55, 0.9, 0.04]} c="#23262f" r={[-0.25, 0, 0]} />
+        <Poster p={[0, 0.55, 0.16]} w={0.45} h={0.6} draw={(c, W, H) => {
+          c.fillStyle = '#23262f'; c.fillRect(0, 0, W, H);
+          c.fillStyle = '#FFD23F'; c.font = `900 ${Math.round(H * 0.11)}px Mont`; c.textAlign = 'center'; c.fillText('TODAY', W / 2, H * 0.2);
+          c.fillStyle = '#ffffff'; c.font = `700 ${Math.round(H * 0.08)}px Mont`; c.fillText('Pumpkin Latte', W / 2, H * 0.42); c.fillText('2-for-1 Muffins', W / 2, H * 0.58);
+        }} />
+      </group>
+      <B p={[3.7, 0.45, -1.6]} s={[0.5, 0.9, 1.2]} c="#6b4430" />
+      <B p={[3.7, 0.92, -1.6]} s={[0.55, 0.05, 1.25]} c="#e8e2d6" />
+      {[-1.9, -1.6, -1.3].map((z) => <mesh key={z} position={[3.7, 1.02, z]}><cylinderGeometry args={[0.05, 0.05, 0.16, 12]} /><M c={z === -1.6 ? '#f2f2f2' : '#c98a4b'} /></mesh>)}
+      <TrashCan p={[3.65, 0, -0.7]} />
+      <mesh position={[4.2, 1.7, 0]} rotation={[0, -Math.PI / 2, 0]} receiveShadow><planeGeometry args={[14, 3.4]} /><M c="#e9dcc4" /></mesh>
+      <mesh position={[0, 1.7, 4.8]} rotation={[0, Math.PI, 0]} receiveShadow><planeGeometry args={[14, 3.4]} /><M c="#e9dcc4" /></mesh>
+      {/* entrance wall behind the camera: glass door with OPEN sign, street window, coat hooks, plant, notice board */}
+      <Door p={[-1.6, 0, 4.76]} rotY={Math.PI} glass />
+      <Sign text={['OPEN']} w={0.42} h={0.18} bg="#e0453f" fg="#ffffff" size={70} position={[-1.6, 1.55, 4.7]} rotY={Math.PI} glow />
+      <DayWindow p={[1.4, 1.7, 4.78]} w={2.4} h={1.5} rotY={Math.PI} />
+      <B p={[1.4, 0.95, 4.65]} s={[2.6, 0.05, 0.3]} c="#c98a4b" />
+      {[-3.2, -2.9, -2.6].map((x, i) => (
+        <group key={x}>
+          <mesh position={[x, 1.75, 4.74]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.02, 0.02, 0.1, 8]} /><M c="#2a2c36" /></mesh>
+          {i !== 1 && <B p={[x, 1.45, 4.68]} s={[0.26, 0.55, 0.08]} c={i ? '#5566e0' : '#3f8f5a'} />}
+        </group>
+      ))}
+      <Poster p={[3.2, 1.7, 4.77]} rotY={Math.PI} w={0.8} h={0.6} draw={(c, W, H) => {
+        c.fillStyle = '#c98a4b'; c.fillRect(0, 0, W, H);
+        [['#ffffff', 0.1, 0.12], ['#FFD23F', 0.55, 0.1], ['#9fe0d8', 0.2, 0.55], ['#ffb3b3', 0.6, 0.55]].forEach(([cl, x, y]) => { c.fillStyle = cl as string; c.fillRect(W * (x as number), H * (y as number), W * 0.32, H * 0.36); });
+      }} />
       {[-2.2, -0.6, 1.0].map((x) => <Pendant key={x} p={[x, 2.55, -1.55]} />)}
       <Plant x={-3.5} z={-2.4} s={0.7} />
       <Plant x={3.6} z={-2.6} s={0.75} />
@@ -251,5 +364,47 @@ export const BedroomNight: React.FC<{clock?: string}> = ({clock = '23:58'}) => (
     <B p={[2.4, 0.78, -1.05]} s={[0.42, 0.02, 0.3]} c="#c9ced8" />
     <B p={[2.4, 0.92, -1.2]} s={[0.42, 0.28, 0.02]} c="#2a2c36" />
     <Plant x={2.05} z={-2.45} s={0.55} />
+    {/* desk chair, dresser with a mirror, laundry basket, backpack, posters on the side wall */}
+    <group position={[3.0, 0, -0.95]} rotation={[0, Math.PI - 0.6, 0]}>
+      <B p={[0, 0.45, 0]} s={[0.45, 0.06, 0.45]} c="#2a2c36" />
+      <B p={[0, 0.78, -0.2]} s={[0.45, 0.55, 0.06]} c="#2a2c36" />
+      <mesh position={[0, 0.22, 0]}><cylinderGeometry args={[0.03, 0.03, 0.44, 8]} /><M c="#5a5d6b" /></mesh>
+      <mesh position={[0, 0.03, 0]}><cylinderGeometry args={[0.25, 0.25, 0.04, 5]} /><M c="#5a5d6b" /></mesh>
+    </group>
+    <group position={[-3.15, 0, 0.9]} rotation={[0, Math.PI / 2, 0]}>
+      <B p={[0, 0.5, 0]} s={[1.1, 1.0, 0.45]} c="#8a5a3c" />
+      {[0.25, 0.55, 0.85].map((y) => <B key={y} p={[0, y, 0.23]} s={[1.0, 0.02, 0.01]} c="#5a3a26" cast={false} />)}
+      {[0.25, 0.55, 0.85].map((y) => <mesh key={'k' + y} position={[0, y + 0.1, 0.24]}><sphereGeometry args={[0.025, 8, 6]} /><M c="#e6c35a" /></mesh>)}
+      <mesh position={[0, 1.55, -0.18]}><planeGeometry args={[0.7, 0.9]} /><meshBasicMaterial color="#9fb0d6" /></mesh>
+    </group>
+    <group position={[-0.6, 0, 0.7]}>
+      <mesh position={[0, 0.22, 0]}><cylinderGeometry args={[0.24, 0.2, 0.44, 16, 1, true]} /><meshLambertMaterial color="#e9dcc4" side={THREE.DoubleSide} /></mesh>
+      {[['#e0605a', 0.05, 0], ['#5566e0', -0.06, 0.05], ['#f4f1ea', 0, -0.07]].map(([c, x, z], i) => <mesh key={i} position={[x as number, 0.42, z as number]} scale={[1, 0.5, 1]}><sphereGeometry args={[0.12, 10, 8]} /><M c={c as string} /></mesh>)}
+    </group>
+    <group position={[1.6, 0, -2.2]} rotation={[0, 0.4, 0]}>
+      <mesh position={[0, 0.22, 0]} scale={[1, 1.3, 0.6]}><sphereGeometry args={[0.18, 14, 10]} /><M c="#2f6f6b" /></mesh>
+      <B p={[0, 0.16, 0.1]} s={[0.2, 0.14, 0.04]} c="#245854" />
+    </group>
+    {[[-0.6, '#47E1D0'], [0.15, '#FF5A5F']].map(([z, c], i) => (
+      <Poster key={i} p={[-3.38, 2.2, z as number]} rotY={Math.PI / 2} w={0.6} h={0.8} draw={(cx, W, H) => {
+        cx.fillStyle = c as string; cx.fillRect(0, 0, W, H);
+        cx.fillStyle = '#16181f'; cx.beginPath(); cx.arc(W / 2, H * 0.45, W * 0.25, 0, 7); cx.fill();
+        cx.fillStyle = '#ffffff'; cx.font = `900 ${Math.round(W * 0.12)}px Mont`; cx.textAlign = 'center'; cx.fillText(i ? 'LEVEL UP' : 'GAME ON', W / 2, H * 0.88);
+      }} />
+    ))}
+    <Shell rightX={3.6} frontZ={4.6} right="#332e6e" front="#2f2a66" base="#2a2560" h={4} />
+    {/* wall behind the camera: bedroom door, closet with sliding doors, a hoodie on a hook, light switch, bin */}
+    <Door p={[-2.2, 0, 4.56]} rotY={Math.PI} c="#6b4430" />
+    <group position={[1.2, 0, 4.4]} rotation={[0, Math.PI, 0]}>
+      <B p={[0, 1.1, 0]} s={[2.2, 2.2, 0.3]} c="#f4f1ea" />
+      <B p={[0, 1.1, 0.16]} s={[0.03, 2.1, 0.02]} c="#c9c4b8" cast={false} />
+      {[-0.15, 0.15].map((x) => <B key={x} p={[x, 1.1, 0.17]} s={[0.03, 0.3, 0.02]} c="#8a8f99" cast={false} />)}
+    </group>
+    <group position={[-0.9, 1.8, 4.55]}>
+      <mesh rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.02, 0.02, 0.08, 8]} /><M c="#c9ccd4" /></mesh>
+      <B p={[0, -0.32, -0.05]} s={[0.42, 0.6, 0.12]} c="#FFD23F" />
+    </group>
+    <B p={[-1.5, 1.3, 4.58]} s={[0.08, 0.12, 0.02]} c="#f4f1ea" cast={false} />
+    <TrashCan p={[2.9, 0, 4.2]} />
   </group>
 );

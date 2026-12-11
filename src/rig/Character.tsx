@@ -1,5 +1,6 @@
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
+import {Ukulele} from '../look/objects';
 import {drawMark} from '../brand/mark';
 
 export type Mood = 'confident' | 'neutral' | 'happy' | 'smug' | 'worried' | 'sad' | 'angry' | 'shocked' | 'crying';
@@ -131,6 +132,16 @@ const Eye: React.FC<{x: number; f: (typeof FACE)['neutral']; gaze: [number, numb
   // Classic black head: brows sit on the white of the eye. Skin heads: dark brows above the eye.
   const browY = classic ? 0.12 + f.browY : eh + 0.07 + f.browY;
   const browZ = classic ? z + 0.045 : surfZ(x, ey + browY, 0.012);
+  if (RIG.soft && blink)
+    // a blink is a quick thin closed-eye line, not a lid sliding over a box
+    return (
+      <group position={[x, ey, 0]}>
+        <mesh position={[0, -eh * 0.15, z]} scale={[ew * 0.95, eh * 0.14, 0.06]}>
+          <sphereGeometry args={[1, 24, 12]} />
+          <meshBasicMaterial color={classic ? '#ffffff' : INK} />
+        </mesh>
+      </group>
+    );
   return (
     <group position={[x, ey, 0]}>
       <mesh position={[0, 0, z]} scale={[ew, eh, 0.06]}>
@@ -492,14 +503,14 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
   let rL = {hip: 0, knee: 0};
   let bodyY = 0;
   let bob = Math.sin(t * 2.2) * 0.008;
-  let sway = Math.sin(t * 1.3) * 0.02;
+  let sway = Math.sin(t * 1.3) * 0.012;
   if (pose === 'walk') {
     const s = Math.sin(t * 9);
     lL = {hip: s * 0.45, knee: Math.max(0, -s) * 0.6};
     rL = {hip: -s * 0.45, knee: Math.max(0, s) * 0.6};
     lA = {rx: -s * 0.45, rz: -0.15};
     rA = {rx: s * 0.45, rz: 0.15};
-    bob = Math.abs(Math.cos(t * 9)) * 0.04;
+    bob = (1 - Math.cos(t * 18)) * 0.01; // soft step, no hop
     sway = 0;
   }
   if (pose === 'holdUp') rA = {rx: -1.25, rz: 0.1};
@@ -641,7 +652,7 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
     bodyY = -0.17 + (seatH - 0.45);
   }
   // talking: a small nod on each syllable
-  const nod = talk * 0.06;
+  const nod = talk * 0.025;
   // talking gesture: a smooth, continuous hand movement for the whole line (never snaps per syllable)
   if (pose === 'strum') {
     lA = {rx: -1.05, rz: 0.12}; // fretting hand forward on the neck
@@ -746,15 +757,7 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
             ))}
           </group>
         )}
-        {look.uke && (
-          <group position={pose === 'strum' ? [0.02, 0.92, 0.26] : [0.05, 0.95, -0.2]} rotation={pose === 'strum' ? [0.1, 0, -0.95] : [0, 0, 0.6]}>
-            <mesh scale={[1, 1.15, 0.45]}><sphereGeometry args={[0.13, 18, 12]} /><Toon c="#c98a4b" /></mesh>
-            <mesh position={[0, 0.1, 0]} scale={[0.85, 0.9, 0.45]}><sphereGeometry args={[0.1, 16, 10]} /><Toon c="#c98a4b" /></mesh>
-            <mesh position={[0, 0.02, 0.06]}><cylinderGeometry args={[0.035, 0.035, 0.01, 14]} /><meshBasicMaterial color="#3b2416" /></mesh>
-            <mesh position={[0, 0.34, 0.01]}><boxGeometry args={[0.045, 0.34, 0.03]} /><Toon c="#6b4226" /></mesh>
-            <mesh position={[0, 0.53, 0.01]}><boxGeometry args={[0.07, 0.07, 0.03]} /><Toon c="#4a2d1a" /></mesh>
-          </group>
-        )}
+        {look.uke && <Ukulele p={pose === 'strum' ? [0.02, 0.86, 0.26] : [0.05, 0.92, -0.2]} r={pose === 'strum' ? [0.1, 0, -0.95] : [0, Math.PI, 0.6]} />}
         {look.chain && (
           <group position={[0, RIG.soft ? 1.17 : 1.24, 0.03]} rotation={[Math.PI / 2 - 0.3, 0, 0]}>
             <mesh><torusGeometry args={[RIG.soft ? 0.13 : 0.17, 0.014, 8, 28]} /><meshBasicMaterial color="#FFC83D" /></mesh>

@@ -1,5 +1,6 @@
 import {StyleTest} from './look/StyleTest';
 import {StyleFrame, StyleFrameEp01} from './look/StyleFrame';
+import {SetCheck} from './look/SetCheck';
 import {FaceSheet, MCSheet, HairSheet, MCLineup, CastSheet, RunSheet} from './look/FaceSheet';
 import {HeroTest} from './thumbs/HeroTest';
 import {ThumbEp01} from './thumbs/Ep01';
@@ -41,6 +42,7 @@ export const Root = () => (
     <Still id="Thumb" component={Thumb} width={1280} height={720} />
     <Still id="StyleTest" component={StyleTest} width={1920} height={1080} />
     <Still id="StyleFrame" component={StyleFrame} width={1920} height={1080} />
+    <Still id="SetCheck" component={SetCheck} width={1920} height={1080} />
     <Still id="StyleFrameEp01" component={StyleFrameEp01} width={1920} height={1080} />
     <Still id="FaceSheet" component={FaceSheet} width={1920} height={1080} />
     <Still id="MCSheet" component={MCSheet} width={1920} height={1080} />
