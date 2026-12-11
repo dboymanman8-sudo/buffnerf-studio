@@ -553,8 +553,8 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
         rotation={pose === 'down' ? [-1.5, 0, 0.1] : lie === 'back' ? [-1.57, 0, 0] : lie === 'front' ? [1.45, 0, 0] : [lean + tilt, 0, 0]}
       >
       <group position={[0, bodyY + bob, 0]} rotation={[0, 0, sway * 0.3]}>
-        <Leg side={-1} hip={lL.hip} knee={lL.knee} color={pants} shoe={look.shoes} />
-        <Leg side={1} hip={rL.hip} knee={rL.knee} color={pants} shoe={look.shoes} />
+        <Leg side={-1} hip={lL.hip} knee={lL.knee} color={RIG.soft ? '#1b1b22' : pants} shoe={look.shoes} />
+        <Leg side={1} hip={rL.hip} knee={rL.knee} color={RIG.soft ? '#1b1b22' : pants} shoe={look.shoes} />
         <group scale={RIG.soft ? [0.66, 0.97, 0.62] : RIG.clean ? [0.8, 1, 0.8] : [1, 1, 1]}>
         <Part geo={<sphereGeometry args={[0.235, 20, 12]} />} c={pants} r={0.235} p={[0, 0.7, 0]} s={[1, 0.5, 0.95]} />
         <Part geo={<cylinderGeometry args={[0.24, 0.245, 0.42, 22, 1, true]} />} c={look.shirt} r={0.24} p={[0, 0.89, 0]} />
@@ -569,7 +569,7 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
         {look.hoodie && (
           <>
             {/* hood bunched behind the neck */}
-            <Part geo={<sphereGeometry args={[0.2, 20, 14]} />} c={look.shirt} r={0.2} p={RIG.soft ? [0, 1.34, -0.24] : [0, 1.24, -0.17]} s={RIG.soft ? [1.7, 1.25, 1.2] : [1.15, 0.7, 0.75]} line={0.018} />
+            <Part geo={<sphereGeometry args={[0.2, 20, 14]} />} c={look.shirt} r={0.2} p={RIG.soft ? [0, 1.3, -0.2] : [0, 1.24, -0.17]} s={RIG.soft ? [1.25, 0.85, 0.95] : [1.15, 0.7, 0.75]} line={0.018} />
             {/* collar ring */}
             <Part geo={<torusGeometry args={[0.15, 0.05, 10, 24]} />} c={shade(look.shirt)} r={0.05} p={[0, 1.235, 0.0]} rot={[Math.PI / 2 - 0.15, 0, 0]} line={0.012} />
             {/* drawstrings */}
@@ -608,7 +608,7 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
         {(pose === 'bench' || pose === 'benchFail') && <Barbell rx={rA.rx} />}
         {/* neck + head */}
         {!classic && <Part geo={<cylinderGeometry args={[0.08, 0.09, 0.16, 12]} />} c={skin} r={0.08} p={[0, 1.31, 0]} />}
-        <group position={[0, RIG.soft ? 1.6 : 1.58, 0]} scale={RIG.soft ? 1.1 : 1} rotation={[nod * Math.sin(t * 14) - (classic ? 0 : 0.04), 0, sway]}>
+        <group position={[0, RIG.soft ? 1.47 : 1.58, 0]} scale={RIG.soft ? 0.6 : 1} rotation={[nod * Math.sin(t * 14) - (classic ? 0 : 0.04), 0, sway]}>
           <Part geo={<sphereGeometry args={[R, 36, 28]} />} c={skin} r={R} line={0.026} />
           {!classic && (
             <>

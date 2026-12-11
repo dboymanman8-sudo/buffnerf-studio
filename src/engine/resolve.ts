@@ -68,6 +68,7 @@ const faceAngle = (c: CastRef, shot: SceneShot, x: number, z: number, dflt: numb
 // ---------- camera presets ----------
 const rot = (a: number, d: number): [number, number] => [Math.sin(a) * d, Math.cos(a) * d];
 
+let SOFT = false;
 export const presetCam = (shot: SceneShot, preset: CamPreset, vertical: boolean, scaleOf: (id: string) => number): CamMove => {
   const set = SETS[shot.set];
   const fov = vertical ? 52 : 38;
@@ -79,7 +80,7 @@ export const presetCam = (shot: SceneShot, preset: CamPreset, vertical: boolean,
   const subj = shot.cast.find((c) => c.id === shot.subject)!;
   const p = castPos(subj, shot.set);
   const s = scaleOf(subj.id);
-  const head = 1.58 * s + p.y;
+  const head = (SOFT ? 1.47 : 1.58) * s + p.y;
   // Camera sits in front of the subject's face (subject is turned toward it by the renderer when face === 'camera')
   // Subject facing another character → 3/4 view of their face; facing 'camera' → camera picks a flattering angle off the mark.
   const towardOther = typeof subj.face === 'string' && subj.face !== 'camera' ? faceAngle(subj, shot, p.x, p.z, p.face) : undefined;
@@ -97,7 +98,7 @@ export const presetCam = (shot: SceneShot, preset: CamPreset, vertical: boolean,
     return {from: {pos, target: tgt}, to: {pos: pos2, target: tgt}, fov};
   }
   if (['down', 'bench', 'benchFail', 'pushup'].includes(subj.pose ?? '') && preset !== 'high') preset = 'high'; // lying down: look down at them
-  const spec = {close: {d: 2.7, y: head + 0.05, ty: head - 0.12}, medium: {d: 4.2, y: 1.6, ty: 1.0 * s + 0.15}, low: {d: 2.7, y: 0.55, ty: head}, high: {d: 3.0, y: 3.3, ty: 0.9 * s}}[preset as 'close' | 'medium' | 'low' | 'high'];
+  const spec = {close: SOFT ? {d: 2.1, y: head + 0.02, ty: head - 0.22} : {d: 2.7, y: head + 0.05, ty: head - 0.12}, medium: {d: 4.2, y: 1.6, ty: 1.0 * s + 0.15}, low: {d: 2.7, y: 0.55, ty: head}, high: {d: 3.0, y: 3.3, ty: 0.9 * s}}[preset as 'close' | 'medium' | 'low' | 'high'];
   const d = (vertical ? spec.d * 1.25 : spec.d) * Math.max(0.75, s);
   const [dx, dz] = rot(baseFace, d);
   const [dx2, dz2] = rot(baseFace, d * 0.84); // a steady push-in keeps every shot alive
@@ -111,6 +112,7 @@ export const presetCam = (shot: SceneShot, preset: CamPreset, vertical: boolean,
 // ---------- main ----------
 export const resolve = (ep: Episode, timing?: Timing): Timeline => {
   const vertical = ep.format === 'short';
+  SOFT = ep.style === 'soft';
   const tl: Timeline = {fps: FPS, total: 0, width: vertical ? 1080 : 1920, height: vertical ? 1920 : 1080, shots: [], lines: [], spine: [], sfx: [], scenes: [], music: []};
   const spineNow: Record<string, number> = Object.fromEntries(ep.spine.map((s) => [s.key, s.start]));
   ep.spine.forEach((s) => tl.spine.push({f: 0, key: s.key, value: s.start}));
