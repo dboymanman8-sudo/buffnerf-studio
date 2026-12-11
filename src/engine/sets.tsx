@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import {Cafe, Chair, L, Lamp, Plant, Sign, TABLES, Table, canvasTex} from '../set/Cafe';
 import {CellNight, Sky, Floodlights} from '../look/rooms';
 import {RIG} from '../rig/Character';
+import {CellMorning} from '../look/cellMorning';
 
 export type Mark = {pos: [number, number]; face: number; y?: number}; // y: standing height (stairs, platforms) // face: radians, 0 = toward camera side (+z)
 export type Seat = {pos: [number, number]; face: number; chair?: string; stand?: boolean};
@@ -791,6 +792,11 @@ Object.assign(SETS, {
     name: 'CELL C-14 · NIGHT', Component: CellNight, uniform: '#FF8A3D', mood: 'night', sun: [1.0, 4.5, -5.5], fog: ['#1a1d3a', 6, 14],
     marks: {aw_a: {pos: [-0.98, -0.35], face: Math.PI / 2}, aw_b: {pos: [0.18, -0.35], face: -Math.PI / 2}, bunk: {pos: [-1.45, -0.85], face: 0.65}, dex: {pos: [0.45, -0.35], face: -0.9}, center: {pos: [-0.2, 0.3], face: 0.2}, bars: {pos: [2.05, -0.3], face: -1.57}, desk: {pos: [1.3, -1.15], face: 2.8}, floor: {pos: [-0.4, -0.2], face: 0}},
     seats: [], wide: {pos: [1.15, 1.5, 3.0], target: [-0.75, 0.95, -1.0]}, bg: '#1a1d3a', ambience: 'ambience',
+  },
+  cell_am: {
+    name: 'CELL C-14 · MORNING', Component: CellMorning, uniform: '#FF8A3D', mood: 'golden', sun: [0.8, 4.5, -5],
+    marks: {you: {pos: [0.2, -0.45], face: 0.25}, dexbunk: {pos: [-1.78, -0.75], face: 1.35}, center: {pos: [0.2, -0.45], face: 0.25}},
+    seats: [], wide: {pos: [1.45, 1.4, 3.3], target: [-0.45, 1.0, -1.1]}, bg: '#efdfc2', ambience: 'ambience',
   },
   mess_am: {...SETS.mess, marks: {...SETS.mess.marks, me: {pos: [-3.8, -2.38], face: 0}, opp: {pos: [-3.8, -0.82], face: Math.PI}, me2: {pos: [1.0, -2.38], face: 0}, opp2: {pos: [1.0, -0.82], face: Math.PI}}, name: 'MESS HALL · MORNING', mood: 'golden', sun: [-9, 5, 3], fog: ['#f3dcc0', 14, 30]},
   yard_day: {...SETS.yard, seats: [...SETS.yard.seats, ...FIGHT_RING], name: 'THE YARD', mood: 'day', sun: [6, 10, 6], wide: {pos: [4.4, 3.1, 5.4], target: [-0.6, 0.9, -1.3]}},
