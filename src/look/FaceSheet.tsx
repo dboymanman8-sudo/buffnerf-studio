@@ -164,3 +164,61 @@ export const MCLineup: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+export const CAST: Record<string, Look> = {
+  dex: DEX,
+  pip: {shirt: '#FF8A3D', pants: '#FF8A3D', skin: '#e8b48f', old: true, glasses: true},
+  tank: {shirt: '#FF8A3D', pants: '#FF8A3D', skin: '#6b4226', build: 'huge', scar: true, tank: '#FF8A3D'},
+  slick: {shirt: '#FF8A3D', pants: '#FF8A3D', skin: '#f1c9a5', build: 'slim', shades: true, chain: true, toothpick: true},
+  reyes: {shirt: '#2f4a7a', pants: '#1b1f3b', skin: '#8d5524', girl: true, hair: 'bun', cap: '#1b1f3b'},
+  hammer: {shirt: '#FF8A3D', pants: '#FF8A3D', skin: '#d9a77c', build: 'round', glasses: true},
+};
+const CamCast: React.FC = () => {
+  const {camera} = useThree() as any;
+  camera.fov = 12; camera.aspect = 1920 / 1080; camera.position.set(0, 1.5, 21); camera.lookAt(0, 1.05, 0); camera.updateProjectionMatrix();
+  return null;
+};
+export const CastSheet: React.FC = () => {
+  RIG.soft = true; RIG.clean = true;
+  if (!useFonts()) return null;
+  const row: [string, Look, number, any, Mood][] = [
+    ['YOU', HERO, 1, 'stand', 'happy'],
+    ['DEX', CAST.dex, 1, 'stand', 'happy'],
+    ['PIP · 81', CAST.pip, 0.88, 'stand', 'smug'],
+    ['TANK', CAST.tank, 1.2, 'guard', 'angry'],
+    ['SLICK', CAST.slick, 1.04, 'stand', 'smug'],
+    ['OFFICER REYES', CAST.reyes, 1, 'stand', 'neutral'],
+    ['HAMMER', CAST.hammer, 1.05, 'knit', 'happy'],
+  ];
+  const X = (i: number) => (i - 3) * 1.18;
+  return (
+    <AbsoluteFill style={{background: 'linear-gradient(180deg,#efe2c8,#d6c3a1)'}}>
+      <ThreeCanvas width={1920} height={1080} gl={{antialias: true}}>
+        <CamCast />
+        <ambientLight intensity={1} />
+        {row.map(([, lk, sc, pose, mood], i) => <Character key={i} look={lk} position={[X(i), 0, 0]} scale={sc} pose={pose} mood={mood} t={0.6} rotY={-0.15} />)}
+      </ThreeCanvas>
+      {row.map(([n], i) => (
+        <div key={n} style={{position: 'absolute', top: 905, left: 960 + X(i) * 238 - 120, width: 240, textAlign: 'center', fontFamily: 'Mont, sans-serif', fontWeight: 800, fontSize: 24, color: '#16181f'}}>{n}</div>
+      ))}
+    </AbsoluteFill>
+  );
+};
+const CamRun: React.FC = () => {
+  const {camera} = useThree() as any;
+  camera.fov = 14; camera.aspect = 1920 / 1080; camera.position.set(0, 1.2, 14); camera.lookAt(0, 0.95, 0); camera.updateProjectionMatrix();
+  return null;
+};
+export const RunSheet: React.FC = () => {
+  RIG.soft = true; RIG.clean = true;
+  if (!useFonts()) return null;
+  return (
+    <AbsoluteFill style={{background: 'linear-gradient(180deg,#efe2c8,#d6c3a1)'}}>
+      <ThreeCanvas width={1920} height={1080} gl={{antialias: true}}>
+        <CamRun />
+        <ambientLight intensity={1} />
+        {[0, 0.06, 0.12, 0.18, 0.24, 0.3].map((tt, i) => <Character key={i} look={HERO} position={[(i - 2.5) * 1.15, 0, 0]} pose="run" mood="happy" t={tt} rotY={Math.PI / 2} />)}
+      </ThreeCanvas>
+    </AbsoluteFill>
+  );
+};

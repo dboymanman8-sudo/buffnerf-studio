@@ -70,3 +70,24 @@ Every episode uses `style: 'soft'` and the same visual grammar, taken from the r
 **Character look (keep it simple):** every character has the same plain white eyes with a small black pupil: no coloured irises, no highlights. Nobody has hair unless the character is a girl. Nobody wears shoes: legs end in plain dark feet. The MC is told apart by his yellow BUFFNERF hoodie only.
 
 **Hero expressions:** mouth closed by default (neutral line, happy smile, smug smirk). Open mouth only for real shock, a few beats per episode, or while a character is speaking.
+
+## Quality bar (every episode, before render)
+The goal is a channel that can run for years: not perfect, but close. Nothing ships that looks clunky or makes no sense.
+
+**Characters must read at a glance.** Black heads and no hair (girls excepted) means identity comes from body and props:
+- Age: old characters are smaller, hunched, with a cane, droopy lids and forehead wrinkles (Pip).
+- Build: `huge` (Tank), `slim` (Slick), `round` (Hammer) change the whole silhouette, not just the scale.
+- One or two signature props each: beanie and tank (Dex), gold shades, chain and toothpick (Slick), scar (Tank), guard cap and uniform (Reyes), glasses.
+- Test: in a wide shot with five extras, can you name every story character? If not, add a prop.
+
+**Animation must not look clunky.**
+- Runs lean forward, knees drive up, arms pump close to the body. Film races and walks side-on or 3/4, never from behind.
+- Sitting characters sit on the seat surface (bunk, bench, chair), never sunk into it or floating.
+- No pose snaps: every change of pose eases over a few frames.
+- Check every action shot on a strip of 6 frames before the full render.
+
+**Architecture must make sense.**
+- Every staircase, door, ladder and walkway leads somewhere you can name (the yard stairs lead to the guard post's door).
+- Rooms have walls, a floor and a ceiling line where the camera can see them; no floating platforms, no props through walls.
+- Furniture is at real heights: tables at waist height, beds at knee height, windows above the bed.
+- Same place, same layout: once a room exists, it does not change between shots unless the story changes it.

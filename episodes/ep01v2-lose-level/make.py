@@ -9,12 +9,12 @@ def jump(skin, hair, hairColor='#1c1512', **k):
 
 CAST = {
     'you': {'look': {'shirt': '#FFD23F'}},
-    'pip': {'name': 'Pip', 'look': jump('#e8b48f', 'bald', '#d9d9d9', beard=True, glasses=True), 'scale': 0.88},
-    'dex': {'name': 'Dex', 'look': jump('#5a3a22', 'curly', '#111111')},
-    'slick': {'name': 'Slick', 'look': jump('#f1c9a5', 'side', '#a0662f')},
-    'tank': {'name': 'Tank', 'look': jump('#6b4226', 'buzz', '#1a1a1a', beard=True), 'scale': 1.28},
-    'reyes': {'name': 'Officer Reyes', 'look': {'shirt': '#2f4a7a', 'pants': '#1b1f3b', 'skin': '#8d5524', 'hair': 'bun', 'hairColor': '#111111', 'cap': '#1b1f3b'}},
-    'hammer': {'look': jump('#d9a77c', 'buzz', '#6b4a2b', beard=True, glasses=True)},
+    'pip': {'name': 'Pip', 'look': {**jump('#e8b48f', 'bald', '#d9d9d9', beard=True, glasses=True), 'old': True}, 'scale': 0.88},
+    'dex': {'name': 'Dex', 'look': {**jump('#5a3a22', 'bald', '#111111'), 'beanie': '#47E1D0', 'tank': '#f4f1ea'}},
+    'slick': {'name': 'Slick', 'look': {**jump('#f1c9a5', 'side', '#a0662f'), 'build': 'slim', 'shades': True, 'chain': True, 'toothpick': True}},
+    'tank': {'name': 'Tank', 'look': {**jump('#6b4226', 'buzz', '#1a1a1a', beard=True), 'build': 'huge', 'scar': True, 'tank': '#FF8A3D'}, 'scale': 1.15},
+    'reyes': {'name': 'Officer Reyes', 'look': {'shirt': '#2f4a7a', 'pants': '#1b1f3b', 'skin': '#8d5524', 'hair': 'bun', 'hairColor': '#111111', 'cap': '#1b1f3b', 'girl': True}},
+    'hammer': {'look': {**jump('#d9a77c', 'buzz', '#6b4a2b', beard=True, glasses=True), 'build': 'round'}},
     'big': {'look': jump('#c68642', 'spiky', '#2a1a10'), 'scale': 1.2},
 }
 JAY = 'tMvyQtpCVQ0DkixuYm6J'

@@ -552,6 +552,16 @@ const Yard: React.FC = () => {
       {/* stairs up to the guard walkway */}
       {Array.from({length: 8}, (_, i) => <Box key={i} p={[5.8, 0.1 + i * 0.2, 0.3 - i * 0.375]} s={[1.0, 0.2, 0.38]} c="#7d8592" />)}
       <Box p={[5.8, 1.55, -3.4]} s={[1.6, 0.1, 1.4]} c="#7d8592" />
+      {/* the stairs lead somewhere: a raised guard post with a door facing them */}
+      {[[5.08, -2.78], [6.52, -2.78], [5.08, -4.02], [6.52, -4.02]].map(([x, z]) => <Box key={`${x}${z}`} p={[x, 0.75, z]} s={[0.12, 1.5, 0.12]} c="#4a4f5c" />)}
+      <Box p={[5.8, 2.25, -3.7]} s={[1.4, 1.3, 1.0]} c="#d4cdbb" />
+      <Box p={[5.8, 2.1, -3.19]} s={[0.55, 1.0, 0.03]} c="#3a3f4b" />
+      <mesh position={[6.0, 2.1, -3.165]}><sphereGeometry args={[0.03, 8, 6]} /><meshBasicMaterial color="#d9d9d9" /></mesh>
+      {[-1, 1].map((sd) => (
+        <mesh key={sd} position={[5.8 + sd * 0.705, 2.45, -3.7]} rotation={[0, sd * Math.PI / 2, 0]}><planeGeometry args={[0.7, 0.35]} /><meshBasicMaterial color="#fff2c4" /></mesh>
+      ))}
+      <Box p={[5.8, 2.95, -3.65]} s={[1.7, 0.1, 1.3]} c="#3a3f4b" />
+      <Sign text={['GUARD POST']} w={1.0} h={0.2} bg="#1B1F3B" fg="#ffffff" size={28} position={[5.8, 2.75, -3.18]} />
       {[5.28, 6.32].map((x) => <mesh key={x} position={[x, 1.25, -1.0]} rotation={[0.49, 0, 0]}><boxGeometry args={[0.05, 0.05, 3.6]} /><L c="#4a4f5c" /></mesh>)}
       {/* bleachers */}
       {[0, 1, 2].map((r) => (
@@ -799,7 +809,7 @@ Object.assign(SETS, {
     seats: [], wide: {pos: [1.45, 1.4, 3.3], target: [-0.45, 1.0, -1.1]}, bg: '#efdfc2', ambience: 'ambience',
   },
   mess_am: {...SETS.mess, marks: {...SETS.mess.marks, me: {pos: [-3.8, -2.38], face: 0}, opp: {pos: [-3.8, -0.82], face: Math.PI}, me2: {pos: [1.0, -2.38], face: 0}, opp2: {pos: [1.0, -0.82], face: Math.PI}}, name: 'MESS HALL · MORNING', mood: 'golden', sun: [-9, 5, 3], fog: ['#f3dcc0', 14, 30]},
-  yard_day: {...SETS.yard, seats: [...SETS.yard.seats, ...FIGHT_RING], name: 'THE YARD', mood: 'day', sun: [6, 10, 6], wide: {pos: [4.4, 3.1, 5.4], target: [-0.6, 0.9, -1.3]}},
+  yard_day: {...SETS.yard, marks: {...SETS.yard.marks, race_a1: {pos: [-2.6, 1.0], face: Math.PI / 2}, race_a2: {pos: [5.2, 1.0], face: Math.PI / 2}, race_b1: {pos: [-3.0, 1.7], face: Math.PI / 2}, race_b2: {pos: [3.4, 1.7], face: Math.PI / 2}}, seats: [...SETS.yard.seats, ...FIGHT_RING], name: 'THE YARD', mood: 'day', sun: [6, 10, 6], wide: {pos: [4.4, 3.1, 5.4], target: [-0.6, 0.9, -1.3]}},
   yard_night: {...SETS.yard, name: 'THE YARD · NIGHT', Component: YardNight, mood: 'night', sun: [-3, 8, 4], fog: ['#1c1a40', 10, 30], seats: RING, bg: '#0c1033', wide: {pos: [1.2, 3.3, 4.2], target: [-4.0, 0.8, -2.4]},
     marks: {...SETS.yard.marks, bsit_a: {pos: [-4.55, -2.3], face: 0}, bsit_b: {pos: [-3.85, -2.3], face: 0}, bench: {pos: [-4.2, -2.0], face: 0}, tank: {pos: [-2.9, -2.6], face: -1.2}, dex: {pos: [-1.4, -0.6], face: -2.0}}},
   yard_dawn: {...SETS.yard, marks: {...SETS.yard.marks, hug_a: {pos: [5.8, 1.9], face: -Math.PI / 2}, hug_b: {pos: [4.9, 1.9], face: Math.PI / 2}, gate2: {pos: [6.4, 2.4], face: -2.6}}, wide: {pos: [4.4, 3.1, 5.4], target: [-0.6, 0.9, -1.3]}, name: 'THE GATE · SUNRISE', Component: YardDawn, mood: 'golden', sun: [9, 3, -8], fog: ['#ffcf9a', 12, 30]},

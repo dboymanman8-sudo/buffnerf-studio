@@ -73,9 +73,7 @@
     "shirt": "#FF8A3D",
     "pants": "#FF8A3D",
     "skin": "#e8b48f",
-    "hair": "bald",
-    "hairColor": "#d9d9d9",
-    "beard": true,
+    "old": true,
     "glasses": true
    },
    "scale": 0.88
@@ -97,8 +95,10 @@
     "shirt": "#FF8A3D",
     "pants": "#FF8A3D",
     "skin": "#f1c9a5",
-    "hair": "side",
-    "hairColor": "#a0662f"
+    "build": "slim",
+    "shades": true,
+    "chain": true,
+    "toothpick": true
    }
   },
   "tank": {
@@ -107,9 +107,9 @@
     "shirt": "#FF8A3D",
     "pants": "#FF8A3D",
     "skin": "#6b4226",
-    "hair": "buzz",
-    "hairColor": "#1a1a1a",
-    "beard": true
+    "build": "huge",
+    "scar": true,
+    "tank": "#FF8A3D"
    },
    "scale": 1.28
   },
@@ -119,8 +119,8 @@
     "shirt": "#2f4a7a",
     "pants": "#1b1f3b",
     "skin": "#8d5524",
+    "girl": true,
     "hair": "bun",
-    "hairColor": "#111111",
     "cap": "#1b1f3b"
    }
   },
@@ -129,9 +129,7 @@
     "shirt": "#FF8A3D",
     "pants": "#FF8A3D",
     "skin": "#d9a77c",
-    "hair": "buzz",
-    "hairColor": "#6b4a2b",
-    "beard": true,
+    "build": "round",
     "glasses": true
    }
   },
@@ -589,43 +587,43 @@
      "cam": {
       "from": {
        "pos": [
-        0.5,
-        2.2,
-        6.0
+        0.2,
+        1.35,
+        8.2
        ],
        "target": [
-        1.5,
+        0.2,
         0.9,
-        0.0
+        1.3
        ]
       },
       "to": {
        "pos": [
-        0.58,
-        2.2,
-        5.52
+        3.2,
+        1.35,
+        8.2
        ],
        "target": [
-        1.5,
+        3.2,
         0.9,
-        0.0
+        1.3
        ]
       }
      },
      "cast": [
       {
        "id": "dex",
-       "mark": "fight_a",
+       "mark": "race_a1",
        "mood": "happy",
        "pose": "run",
-       "walkTo": "gate"
+       "walkTo": "race_a2"
       },
       {
        "id": "you",
-       "mark": "center",
+       "mark": "race_b1",
        "mood": "angry",
        "pose": "run",
-       "walkTo": "court2"
+       "walkTo": "race_b2"
       }
      ],
      "crowd": false

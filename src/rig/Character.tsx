@@ -25,6 +25,12 @@ export type Look = {
   sparkle?: boolean;
   chestLogo?: boolean;
   shoes?: string;
+  old?: boolean; // hunched, wrinkles, droopy lids, cane
+  build?: 'huge' | 'slim' | 'round';
+  shades?: boolean; // sunglasses pushed up on the forehead
+  chain?: boolean; // gold chain
+  toothpick?: boolean;
+  scar?: boolean;
   beanie?: string; // knit hat colour: a friend's signature piece
   mc?: boolean | 'quiff' | 'cowlick' | 'spikes'; // main-character kit: signature hair + headphones
   bandage?: boolean; // cheek bandage
@@ -346,8 +352,8 @@ const HairMesh: React.FC<{style: Hair; c: string}> = ({style, c}) => {
   return null;
 };
 
-const Arm: React.FC<{side: 1 | -1; rx: number; rz: number; color: string; hand: string; prop?: React.ReactNode; cuff?: string}> = ({side, rx, rz, color, hand, prop, cuff}) => (
-  <group position={[side * (RIG.soft ? 0.19 : RIG.clean ? 0.235 : 0.27), RIG.soft ? 1.15 : 1.17, 0]} rotation={[rx, 0, rz]}>
+const Arm: React.FC<{side: 1 | -1; rx: number; rz: number; color: string; hand: string; prop?: React.ReactNode; cuff?: string; th?: number; sx?: number}> = ({side, rx, rz, color, hand, prop, cuff, th = 1, sx = 1}) => (
+  <group position={[side * (RIG.soft ? 0.19 : RIG.clean ? 0.235 : 0.27) * sx, RIG.soft ? 1.15 : 1.17, 0]} rotation={[rx, 0, rz]} scale={[th, 1, th]}>
     <Part geo={<sphereGeometry args={[0.078, 14, 10]} />} c={color} r={0.078} p={[0, -0.02, 0]} s={RIG.soft ? [0.55, 0.55, 0.55] : RIG.clean ? [0.75, 0.75, 0.75] : [1, 1, 1]} cast={false} />
     <Part geo={<cylinderGeometry args={[0.072, 0.068, 0.4, 14]} />} c={color} r={0.072} p={[0, -0.24, 0]} s={RIG.soft ? [0.5, 1, 0.5] : RIG.clean ? [0.72, 1, 0.72] : [1, 1, 1]} />
     {cuff && !RIG.soft && <Part geo={<cylinderGeometry args={[0.074, 0.074, 0.06, 14]} />} c={cuff} r={0.074} p={[0, -0.41, 0]} line={0.012} />}
@@ -356,8 +362,8 @@ const Arm: React.FC<{side: 1 | -1; rx: number; rz: number; color: string; hand: 
   </group>
 );
 
-const Leg: React.FC<{side: 1 | -1; hip: number; knee: number; color: string; shoe?: string; kicks?: boolean}> = ({side, hip, knee, color, shoe = '#f4f1ea', kicks}) => (
-  <group position={[side * (RIG.soft ? 0.07 : RIG.clean ? 0.085 : 0.11), 0.62, 0]} rotation={[hip, 0, 0]}>
+const Leg: React.FC<{side: 1 | -1; hip: number; knee: number; color: string; shoe?: string; kicks?: boolean; th?: number; sx?: number}> = ({side, hip, knee, color, shoe = '#f4f1ea', kicks, th = 1, sx = 1}) => (
+  <group position={[side * (RIG.soft ? 0.07 : RIG.clean ? 0.085 : 0.11) * sx, 0.62, 0]} rotation={[hip, 0, 0]} scale={[th, 1, th]}>
     <Part geo={<cylinderGeometry args={[0.085, 0.08, 0.32, 12]} />} c={color} r={0.085} p={[0, -0.15, 0]} s={RIG.soft ? [0.45, 1, 0.45] : RIG.clean ? [0.68, 1, 0.68] : [1, 1, 1]} />
     <group position={[0, -0.3, 0]} rotation={[knee, 0, 0]}>
       <Part geo={<cylinderGeometry args={[0.08, 0.075, 0.3, 12]} />} c={color} r={0.08} p={[0, -0.14, 0]} s={RIG.soft ? [0.45, 1, 0.45] : RIG.clean ? [0.68, 1, 0.68] : [1, 1, 1]} />
@@ -453,7 +459,7 @@ const HookBadge = () => {
 };
 
 export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = 'stand', position = [0, 0, 0], rotY = 0, scale = 1, gaze = [0, 0], prop = null, t = 0, blink = false, talk = 0, gesture = 0, k = 0, seat = 0.45, face = 'small'}) => {
-  const f = FACE[mood];
+  const f = look.old ? {...FACE[mood], lid: Math.max(FACE[mood].lid, 0.32)} : FACE[mood];
   const classic = RIG.soft || !look.skin;
   const skin = RIG.soft ? '#0d0d12' : look.skin ?? HERO_HEAD;
   const hairC = RIG.soft ? '#17161d' : look.hairColor ?? look.buns ?? '#2a1a12';
@@ -518,13 +524,14 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
   let lie: 'back' | 'front' | null = null;
   const ease = (x: number) => x * x * (3 - 2 * x);
   if (pose === 'run') {
-    const s2 = Math.sin(t * 15);
-    lL = {hip: s2 * 0.8, knee: Math.max(0, -s2) * 1.1};
-    rL = {hip: -s2 * 0.8, knee: Math.max(0, s2) * 1.1};
-    lA = {rx: -s2 * 0.9, rz: -0.2};
-    rA = {rx: s2 * 0.9, rz: 0.2};
-    bob = Math.abs(Math.cos(t * 15)) * 0.08;
-    lean = 0.18;
+    const s2 = Math.sin(t * 14);
+    // knees drive up in front, the trailing leg kicks back; arms pump close to the body, mostly forward
+    lL = {hip: -0.5 + s2 * 0.8, knee: 0.3 + Math.max(0, s2) * 1.3};
+    rL = {hip: -0.5 - s2 * 0.8, knee: 0.3 + Math.max(0, -s2) * 1.3};
+    lA = {rx: -0.35 - s2 * 0.95, rz: 0.04};
+    rA = {rx: -0.35 + s2 * 0.95, rz: -0.04};
+    bob = Math.abs(Math.cos(t * 14)) * 0.07;
+    lean = 0.3;
     sway = 0;
   }
   if (pose === 'hang' || pose === 'pullup') {
@@ -614,11 +621,21 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
   // talking: a small nod on each syllable
   const nod = talk * 0.06;
   // talking gesture: a smooth, continuous hand movement for the whole line (never snaps per syllable)
+  const caned = look.old && (pose === 'stand' || pose === 'walk') && !prop;
+  if (look.old && ['stand', 'walk', 'point', 'holdUp', 'shrug', 'flick'].includes(pose)) { lean += 0.38; lL = {hip: lL.hip - 0.3, knee: lL.knee + 0.25}; rL = {hip: rL.hip - 0.3, knee: rL.knee + 0.25}; }
+  if (caned) lA = {rx: -0.42, rz: -0.1};
   if (look.mc && RIG.soft && pose === 'stand' && gesture < 0.05) { lA = {rx: -0.32, rz: 0.14}; rA = {rx: -0.32, rz: -0.14}; }
   if (gesture > 0 && pose === 'stand') rA = {rx: rA.rx + (-0.45 - 0.12 * Math.sin(t * 2.6) - rA.rx) * gesture, rz: rA.rz + (0.28 - rA.rz) * gesture};
   const propNode = prop === 'cup' ? <Cup /> : prop === 'phone' ? <Phone /> : prop ? <HandProp kind={prop} /> : null;
   const hand = skin;
 
+  const B = look.build === 'huge' ? {t: [1.5, 1.04, 1.3], th: 1.7, sx: 1.42, lth: 1.45, lsx: 1.45} : look.build === 'round' ? {t: [1.3, 0.96, 1.4], th: 1.2, sx: 1.25, lth: 1.15, lsx: 1.2} : look.build === 'slim' ? {t: [0.86, 1.04, 0.86], th: 0.85, sx: 0.9, lth: 0.9, lsx: 0.9} : {t: [1, 1, 1], th: 1, sx: 1, lth: 1, lsx: 1};
+  const cane = caned ? (
+    <group rotation={[0.42 + lean, 0, 0.1]}>
+      <mesh position={[0, -0.36, 0]}><cylinderGeometry args={[0.018, 0.018, 0.78, 8]} /><Toon c="#8a5a3c" /></mesh>
+      <mesh position={[0.06, 0.03, 0]} rotation={[0, 0, Math.PI]}><torusGeometry args={[0.06, 0.018, 8, 16, Math.PI]} /><Toon c="#8a5a3c" /></mesh>
+    </group>
+  ) : undefined;
   return (
     <MCLine.Provider value={!!look.mc && RIG.soft}>
     <group position={position} rotation={[0, rotY, 0]} scale={scale}>
@@ -627,9 +644,9 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
         rotation={pose === 'down' ? [-1.5, 0, 0.1] : lie === 'back' ? [-1.57, 0, 0] : lie === 'front' ? [1.45, 0, 0] : [lean + tilt, 0, 0]}
       >
       <group position={[0, bodyY + bob, 0]} rotation={[0, 0, sway * 0.3]}>
-        <Leg side={-1} hip={lL.hip} knee={lL.knee} color={RIG.soft ? '#1b1b22' : pants} shoe={look.shoes} kicks={!!look.mc} />
-        <Leg side={1} hip={rL.hip} knee={rL.knee} color={RIG.soft ? '#1b1b22' : pants} shoe={look.shoes} kicks={!!look.mc} />
-        <group scale={RIG.soft ? [0.66, 0.97, 0.62] : RIG.clean ? [0.8, 1, 0.8] : [1, 1, 1]}>
+        <Leg side={-1} hip={lL.hip} knee={lL.knee} color={RIG.soft ? '#1b1b22' : pants} shoe={look.shoes} kicks={!!look.mc} th={B.lth} sx={B.lsx} />
+        <Leg side={1} hip={rL.hip} knee={rL.knee} color={RIG.soft ? '#1b1b22' : pants} shoe={look.shoes} kicks={!!look.mc} th={B.lth} sx={B.lsx} />
+        <group scale={(RIG.soft ? [0.66 * B.t[0], 0.97 * B.t[1], 0.62 * B.t[2]] : RIG.clean ? [0.8, 1, 0.8] : [1, 1, 1]) as [number, number, number]}>
         <Part geo={<sphereGeometry args={[0.235, 20, 12]} />} c={pants} r={0.235} p={[0, 0.7, 0]} s={[1, 0.5, 0.95]} />
         <Part geo={<cylinderGeometry args={[0.24, 0.245, 0.42, 22, 1, true]} />} c={look.tank ?? look.shirt} r={0.24} p={[0, 0.89, 0]} />
         <Part geo={<sphereGeometry args={[0.24, 22, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />} c={look.tank ?? look.shirt} r={0.24} p={[0, 1.1, 0]} s={[1, 0.72, 1]} />
@@ -686,8 +703,8 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
         {look.chestLogo && <HookBadge />}
         {look.apron && <Part geo={<boxGeometry args={[0.36, 0.56, 0.02]} />} c={look.apron} r={0.1} p={[0, 0.86, 0.245]} line={0.01} />}
         </group>
-        <Arm side={-1} rx={lA.rx} rz={lA.rz} color={look.tank ? skin : look.shirt} hand={hand} cuff={look.hoodie ? shade(look.shirt) : undefined} />
-        <Arm side={1} rx={rA.rx} rz={rA.rz} color={look.tank ? skin : look.shirt} hand={hand} prop={propNode} cuff={look.hoodie ? shade(look.shirt) : undefined} />
+        <Arm side={-1} rx={lA.rx} rz={lA.rz} color={look.tank ? skin : look.shirt} hand={hand} th={B.th} sx={B.sx} prop={cane} cuff={look.hoodie ? shade(look.shirt) : undefined} />
+        <Arm side={1} rx={rA.rx} rz={rA.rz} color={look.tank ? skin : look.shirt} hand={hand} prop={propNode} th={B.th} sx={B.sx} cuff={look.hoodie ? shade(look.shirt) : undefined} />
         {(pose === 'bench' || pose === 'benchFail') && <Barbell rx={rA.rx} />}
         {look.mc && (
           <group position={[0, RIG.soft ? 1.23 : 1.3, 0.02]}>
@@ -701,6 +718,12 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
                 <mesh position={[sd * 0.03, 0, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.05, 0.05, 0.02, 14]} /><Toon c="#2a2d3a" /></mesh>
               </group>
             ))}
+          </group>
+        )}
+        {look.chain && (
+          <group position={[0, RIG.soft ? 1.17 : 1.24, 0.03]} rotation={[Math.PI / 2 - 0.3, 0, 0]}>
+            <mesh><torusGeometry args={[RIG.soft ? 0.13 : 0.17, 0.014, 8, 28]} /><meshBasicMaterial color="#FFC83D" /></mesh>
+            <mesh position={[0, RIG.soft ? 0.14 : 0.18, 0.02]} rotation={[-Math.PI / 2 + 0.3, 0, 0]}><cylinderGeometry args={[0.04, 0.04, 0.012, 16]} /><meshBasicMaterial color="#FFC83D" /></mesh>
           </group>
         )}
         {/* neck + head */}
@@ -747,15 +770,54 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
           {look.beard && <Part geo={<sphereGeometry args={[R * 1.025, 32, 16, Math.PI / 2 - 1.15, 2.3, Math.PI * 0.75, Math.PI * 0.25]} />} c={hairC} r={R} line={0.01} cast={false} />}
           {look.glasses && (
             <>
-              <mesh position={[-0.15, 0.07, surfZ(0.15, 0.07, 0.07)]}>
-                <torusGeometry args={[0.125, 0.016, 8, 28]} />
-                <meshBasicMaterial color={classic ? '#ffffff' : INK} />
-              </mesh>
-              <mesh position={[0.15, 0.07, surfZ(0.15, 0.07, 0.07)]}>
-                <torusGeometry args={[0.125, 0.016, 8, 28]} />
-                <meshBasicMaterial color={classic ? '#ffffff' : INK} />
-              </mesh>
+              {[-1, 1].map((sd) => (
+                <mesh key={sd} position={[sd * (RIG.soft ? 0.12 : 0.15), 0.07, surfZ(RIG.soft ? 0.12 : 0.15, 0.07, RIG.soft ? 0.06 : 0.07)]}>
+                  <torusGeometry args={[RIG.soft ? 0.098 : 0.125, RIG.soft ? 0.013 : 0.016, 8, 28]} />
+                  <meshBasicMaterial color={classic ? '#ffffff' : INK} />
+                </mesh>
+              ))}
+              {RIG.soft && <mesh position={[0, 0.08, surfZ(0, 0.08, 0.06)]}><boxGeometry args={[0.05, 0.012, 0.01]} /><meshBasicMaterial color="#ffffff" /></mesh>}
             </>
+          )}
+          {look.old && RIG.soft && (
+            <>
+              {[0.24, 0.29, 0.34].map((y, i) => (
+                <mesh key={i} position={[0, y - 0.05, surfZ(0, y, 0.004) - 0.03]} rotation={[-0.55 - i * 0.12, 0, 0]}>
+                  <torusGeometry args={[0.15 - i * 0.02, 0.012, 6, 24, 1.7]} />
+                  <meshBasicMaterial color="#b9b6c4" />
+                </mesh>
+              ))}
+              {[-1, 1].map((sd) => (
+                <mesh key={'c' + sd} position={[sd * 0.25, -0.12, surfZ(0.25, -0.12, 0.003)]} rotation={[0, sd * 0.6, sd * 0.5]}>
+                  <boxGeometry args={[0.012, 0.1, 0.004]} />
+                  <meshBasicMaterial color="#b9b6c4" />
+                </mesh>
+              ))}
+            </>
+          )}
+          {look.shades && (
+            <group position={[0, 0.26, surfZ(0, 0.26, 0.02)]} rotation={[-0.55, 0, 0]}>
+              {[-1, 1].map((sd) => (
+                <group key={sd} position={[sd * 0.11, 0, 0]}>
+                  <mesh scale={[0.095, 0.06, 0.02]}><sphereGeometry args={[1, 16, 10]} /><meshBasicMaterial color="#FFD23F" /></mesh>
+                  <mesh position={[0, 0, 0.012]} scale={[0.08, 0.048, 0.02]}><sphereGeometry args={[1, 16, 10]} /><meshBasicMaterial color="#3a3550" /></mesh>
+                  <mesh position={[0.025, 0.015, 0.03]} scale={[0.018, 0.01, 0.005]}><sphereGeometry args={[1, 8, 6]} /><meshBasicMaterial color="#ffffff" /></mesh>
+                </group>
+              ))}
+              <mesh><boxGeometry args={[0.06, 0.012, 0.012]} /><meshBasicMaterial color="#FFD23F" /></mesh>
+            </group>
+          )}
+          {look.scar && (
+            <mesh position={[-0.13, 0.08, surfZ(0.13, 0.08, 0.075)]} rotation={[0, -0.3, 0.6]}>
+              <boxGeometry args={[0.022, 0.3, 0.01]} />
+              <meshBasicMaterial color="#e9e4f5" />
+            </mesh>
+          )}
+          {look.toothpick && (
+            <mesh position={[0.12, -0.17, surfZ(0.12, -0.17, 0.04)]} rotation={[0.3, 0.2, 1.2]}>
+              <cylinderGeometry args={[0.009, 0.006, 0.17, 6]} />
+              <meshBasicMaterial color="#f2d7a6" />
+            </mesh>
           )}
           {(RIG.soft ? !!look.girl : !classic) && <HairMesh style={look.hair ?? 'long'} c={hairC} />}
           {classic && look.buns && <HairMesh style="buns" c={look.buns} />}
