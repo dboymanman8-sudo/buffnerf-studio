@@ -121,6 +121,6 @@ Measured from the reference video's transcript (1,691 words in 10:36, about 160 
 - **Check before render:** one wide still of every set from the camera's widest angle; any empty area or unreadable object gets fixed first.
 
 ## Rendering rule
-Render with `RENDER_CONCURRENCY=1`. Two workers at once produced random single frames tiled 3×3 (EP01 Skill Store had ~4,500 of them).
+Render with `pipeline/render_chunks.sh episodes/<id>` (8 chunks, each its own single-worker renderer, 2 at a time). Never use concurrency 2 inside one render: it tiles random frames 3×3, and patching those leaves overlays (like the phone) jumping between sizes.
 If it happens anyway: `python3 pipeline/find_glitches.py picture.mp4 bad.json`, re-render those frames with
 `node fix_frames.mjs Episode bad.json out/fix` (one process at a time), then `python3 pipeline/splice_frames.py picture.mp4 bad.json out/fix fixed.mp4`.
