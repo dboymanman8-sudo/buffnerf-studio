@@ -6,7 +6,7 @@ import {CellNight, Sky, Floodlights} from '../look/rooms';
 import {RIG} from '../rig/Character';
 import {CellMorning} from '../look/cellMorning';
 import {KitchenAM, CoffeeShop, BedroomNight} from '../look/rooms2';
-import {TestLot, ArenaBackstage} from '../look/rooms3';
+import {TestLot, TestLotEmpty, ArenaBackstage} from '../look/rooms3';
 import {PierSunset, Underwater, ArenaStage} from '../look/rooms4';
 
 export type Mark = {pos: [number, number]; face: number; y?: number; seat?: number}; // seat: height of the seat surface for sitters // y: standing height (stairs, platforms) // face: radians, 0 = toward camera side (+z)
@@ -828,13 +828,18 @@ Object.assign(SETS, {
   },
   cafe_day: {
     name: 'THE DAILY GRIND · 8:15 AM', Component: CoffeeShop, uniform: '#FFD23F', mood: 'day', sun: [-6, 5, 3],
-    marks: {jess: {pos: [0.0, -2.2], face: 0}, customer: {pos: [0.0, -0.75], face: Math.PI}, center: {pos: [0.0, -0.75], face: Math.PI}, table: {pos: [2.4, 0.4], face: Math.PI}},
+    marks: {jess: {pos: [0.0, -2.2], face: 0}, customer: {pos: [0.0, -0.75], face: Math.PI}, center: {pos: [0.0, -0.75], face: Math.PI}, table: {pos: [2.4, 0.4], face: Math.PI}, chessA: {pos: [1.85, -0.2], face: Math.PI / 2, seat: 0.45}, chessB: {pos: [2.95, -0.2], face: -Math.PI / 2, seat: 0.45}},
     seats: [], wide: {pos: [2.4, 1.6, 3.6], target: [-0.6, 1.1, -1.8]}, bg: '#e9d2b6', ambience: 'ambience',
   },
   bedroom_n: {
     name: 'YOUR ROOM · 11:58 PM', Component: BedroomNight, uniform: '#FFD23F', mood: 'night', sun: [1.5, 4, 3],
     marks: {bed: {pos: [-1.5, -1.1], face: Math.PI / 2, seat: 0.6}, center: {pos: [0.2, -0.6], face: 0}, desk: {pos: [2.4, -0.4], face: Math.PI}},
     seats: [], wide: {pos: [1.35, 1.45, 3.6], target: [-0.35, 1.05, -1.2]}, bg: '#1d1a45', ambience: 'ambience',
+  },
+  testlot_park: {
+    name: 'DMV TEST CENTER', Component: TestLotEmpty, uniform: '#FFD23F', mood: 'day', sun: [-4, 6, 4],
+    marks: {you: {pos: [-1.5, 1.1], face: 0.3}, dana: {pos: [-0.4, 1.0], face: -1.2}, center: {pos: [-1.5, 1.1], face: 0.3}},
+    seats: [], wide: {pos: [1.8, 1.6, 5.4], target: [-1.0, 0.9, 0.4]}, bg: '#9fd3f5', ambience: 'ambience',
   },
   pier: {
     name: 'THE PIER · SUNSET', Component: PierSunset, uniform: '#FFD23F', mood: 'golden', sun: [1.5, 3, -8],

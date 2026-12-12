@@ -10,7 +10,7 @@ const M = ({c}: {c: string}) => <meshLambertMaterial color={c} />;
 
 /** DMV test lot: building with entrance, flag and planters; marked stalls with parked cars; the cone course and the
  *  student car; a side street with a crosswalk, lights and shops behind. Dressed in every direction. */
-export const TestLot: React.FC = () => (
+export const TestLot: React.FC<{noCar?: boolean}> = ({noCar}) => (
   <group>
     <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[40, 30]} /><M c="#6f7480" /></mesh>
     {/* grass verge along the front of the lot */}
@@ -77,9 +77,12 @@ export const TestLot: React.FC = () => (
     <Car p={[-3, 0, 9.4]} rotY={Math.PI / 2} c="#f2c94c" />
     {/* the cone course: a row of cones, one knocked over, and the student car */}
     {[-0.8, 0.2, 1.2, 2.2, 3.2].map((x, i) => <Cone key={x} p={[x, 0, 1.6]} down={i === 2} />)}
-    <Car p={[-2.6, 0, 0.2]} rotY={0.25} student />
+    {!noCar && <Car p={[-2.6, 0, 0.2]} rotY={0.25} student />}
   </group>
 );
+
+/** The lot with the student car taken out, for shots where the car drives. */
+export const TestLotEmpty: React.FC = () => <TestLot noCar />;
 
 /** Arena backstage: curtain with stage light spilling through, road cases, a lit mirror, guitar on a stand, STAGE sign. */
 export const ArenaBackstage: React.FC = () => (

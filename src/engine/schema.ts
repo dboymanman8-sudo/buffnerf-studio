@@ -32,6 +32,10 @@ export type CastRef = {
   walkTo?: string | [number, number]; // walks from mark/pos to here during the shot
   scaleSpine?: string; // scale this character by a spine value (e.g. HEIGHT)
   scaleBase?: number;
+  y?: number; // lift off the floor (e.g. floating underwater)
+  // a body action timed to the narration: backflip (jump + full flip), sink (drift down through water), swimIn (swim in
+  // from `from` to the mark), shake (trembling), slide (glide to `to` without walking), hop (small jump)
+  act?: {type: 'backflip' | 'sink' | 'swimIn' | 'shake' | 'slide' | 'hop'; at?: At; dur?: number; to?: [number, number]; from?: [number, number, number]; y0?: number; y1?: number};
 };
 
 export type Word = {at: At; text: string; color?: 'yellow' | 'pink' | 'mint' | 'coral' | 'white' | 'violet' | 'orange'; x?: number; y?: number; rot?: number; size?: number};
@@ -53,8 +57,8 @@ export type SceneShot = {
   stamp?: {text: string; sub?: string; color?: string; at?: At}; // a stamp that slams onto the live scene (no cut-away)
   tags?: {text: string; x: number; y: number; color?: string; at?: At}[]; // small labels pinned to the scene (x, y in %)
   bubble?: {text: string; x: number; y: number; thought?: boolean; side?: 'left' | 'right'; at?: At};
-  props?: {kind: string; pos: [number, number]; y?: number; face?: number; scale?: number; pose?: string; text?: string}[]; // extra props for this shot
-  phone?: {title: string; body: string; button?: string; x?: number; press?: number; at?: At}; // phone with an app notification
+  props?: {kind: string; pos: [number, number]; y?: number; face?: number; scale?: number; pose?: string; text?: string; move?: {to: [number, number]; face?: number; at?: At; dur?: number}}[]; // extra props for this shot
+  phone?: {title: string; body: string; button?: string; x?: number; press?: number; at?: At; typing?: boolean}; // phone with an app notification
   grid?: {slots: {label: string; state: 'have' | 'new' | 'gone' | 'locked'}[]; x?: number; y?: number; at?: At; title?: string};
   wheel?: {items: string[]; stop?: number; x?: number; y?: number; at?: At; spin?: number; vanish?: boolean; title?: string}; // the app's wheel // the app's skill grid
   zoom?: {art: string; label?: string; x: number; y: number; r: number; from: [number, number]; at?: At}; // magnifier bubble with an illustration

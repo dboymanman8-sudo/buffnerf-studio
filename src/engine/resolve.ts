@@ -138,6 +138,35 @@ export const resolve = (ep: Episode, timing?: Timing): Timeline => {
     line.shots.forEach((shot, i) => {
       const s0 = starts[i];
       const s1 = i + 1 < n ? starts[i + 1] : lineDur;
+      // Coverage: a scene held longer than ~4.5s is cut into ~3s pieces at word starts, alternating framings, so the
+      // picture never sits still for long. Overlays keep their original timing (they don't re-pop on each cut).
+      if (shot.kind === 'scene' && !(shot as any).hold && s1 - s0 > 135 && shot.cast.length && !shot.cast.some((c) => c.walkTo || c.act) && !(shot.props ?? []).some((p) => p.move)) {
+        const cuts: number[] = [s0];
+        const wordStarts = words.map((w) => Math.round(LEAD + w.s * FPS)).filter((x) => x > s0 + 60 && x < s1 - 60);
+        let last = s0;
+        for (const ws of wordStarts) if (ws - last >= 84) { cuts.push(ws); last = ws; }
+        if (cuts.length > 1) {
+          const fix = (o: any) => (o && o.at === undefined ? {...o, at: s0} : o);
+          const subjId = shot.subject ?? line.talker ?? (shot.cast.find((c) => c.id.startsWith('you')) ?? shot.cast[0]).id;
+          const orig = typeof shot.cam === 'string' ? shot.cam : 'wide';
+          const cycle: any[] = orig === 'close' ? ['medium', 'close'] : orig === 'medium' ? ['close', 'medium'] : ['medium', 'close'];
+          cuts.forEach((c0, k) => {
+            const c1 = k + 1 < cuts.length ? cuts[k + 1] : s1;
+            const piece: any = k === 0 ? shot : {
+              ...shot, cam: cycle[(k - 1) % cycle.length], subject: subjId, location: undefined, intro: undefined, prompt: undefined,
+              phone: fix(shot.phone), grid: fix(shot.grid), wheel: fix((shot as any).wheel), zoom: fix(shot.zoom), bubble: fix(shot.bubble), stamp: fix(shot.stamp),
+              tags: shot.tags?.map(fix), words: shot.words?.map(fix),
+            };
+            const pts: TShot = {start: t + c0, dur: Math.max(1, c1 - c0), lineIdx: li, lineStart: t, lineDur, shot: piece};
+            const scaleOf = (id: string) => (ep.cast[id]?.scale ?? 1);
+            pts.cam = typeof piece.cam === 'string' ? presetCam(piece, piece.cam, vertical, scaleOf) : {from: piece.cam.from, to: piece.cam.to ?? piece.cam.from, fov: piece.cam.fov ?? (vertical ? 52 : 40)};
+            tl.scenes.push({s: pts.start, e: pts.start + pts.dur, ambience: SETS[shot.set]?.ambience ?? 'ambience'});
+            if (k === 0) (shot.words ?? []).forEach((w) => tl.sfx.push({f: t + atFrame(w.at, line, words, lineDur), tag: 'pop'}));
+            tl.shots.push(pts);
+          });
+          return;
+        }
+      }
       const ts: TShot = {start: t + s0, dur: Math.max(1, s1 - s0), lineIdx: li, lineStart: t, lineDur, shot};
       if (shot.kind === 'scene') {
         const scaleOf = (id: string) => {

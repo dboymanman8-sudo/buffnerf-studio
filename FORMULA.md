@@ -124,3 +124,28 @@ Measured from the reference video's transcript (1,691 words in 10:36, about 160 
 Render with `pipeline/render_chunks.sh episodes/<id>` (8 chunks, each its own single-worker renderer, 2 at a time). Never use concurrency 2 inside one render: it tiles random frames 3×3, and patching those leaves overlays (like the phone) jumping between sizes.
 If it happens anyway: `python3 pipeline/find_glitches.py picture.mp4 bad.json`, re-render those frames with
 `node fix_frames.mjs Episode bad.json out/fix` (one process at a time), then `python3 pipeline/splice_frames.py picture.mp4 bad.json out/fix fixed.mp4`.
+
+## Script ↔ picture rules (learned from EP01 feedback: "pacing a little bad, some bad animations, not enough climax")
+Every video, every line. These are checked before any render.
+
+1. **Show exactly what the narrator says, at the moment it's said.** If the line says "chess", we see him at a board
+   playing chess with an opponent. "Parallel park" = the car drives into the space. "Backflip" = a real flip
+   (`act: backflip`). "Sink" = he drifts down through water (`act: sink`). "Dives in" = the character swims in
+   (`act: swimIn`). "Hands shaking" = `act: shake`. "Writes your name" = we see the cup with the name. "Types" = the
+   phone types it (`phone.typing`). A tag or a word on screen is never a substitute for the action.
+2. **Every skill gained gets a ding.** Every "mastered" moment plays the chime and lights the counter. Time skips where
+   the counter jumps (7 → 40) play a fast run of dings that climb in pitch, not silence.
+3. **Pacing:** narration at about 150 words a minute (`voiceSpeed: 1.1` with Asher). No shot holds longer than ~4.5s;
+   the engine auto-cuts long shots into ~3s pieces with alternating framings (opt out with `hold: true` only when the
+   shot needs it). Cut any sentence that doesn't move the story or deliver a fact; keep facts to one short sentence.
+4. **Climax checklist** (the last third must feel bigger than everything before it):
+   - a ticking clock or countdown with heartbeat sound;
+   - a beat of silence (music `none`) right before the payoff, then the big music bed lands on the payoff line;
+   - crowd/scene sound (cheer, singing, splash), not just music;
+   - motion: walk-ons, camera rising or pushing, lights/phones moving, confetti or another visual burst;
+   - the twist gets its own sound (glitch) and a full-screen stamp.
+5. **Sound for every physical event:** phone buzz on notifications, splash into water, bubbles underwater, rewind on
+   the rewind, popper on confetti, crowd in arenas.
+6. **Audit before render:** render one still at 75% of every line that has an action and check it against the text.
+   Fix anything that doesn't literally show the line. Then render with `pipeline/render_chunks.sh`, then run
+   `pipeline/find_glitches.py` on the result.

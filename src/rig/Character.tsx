@@ -4,7 +4,7 @@ import {Ukulele} from '../look/objects';
 import {drawMark} from '../brand/mark';
 
 export type Mood = 'confident' | 'neutral' | 'happy' | 'smug' | 'worried' | 'sad' | 'angry' | 'shocked' | 'crying';
-export type Pose = 'stand' | 'walk' | 'holdUp' | 'armsUp' | 'shrug' | 'sit' | 'point' | 'punch' | 'guard' | 'flex' | 'down'
+export type Pose = 'juggle' | 'stand' | 'walk' | 'holdUp' | 'armsUp' | 'shrug' | 'sit' | 'point' | 'punch' | 'guard' | 'flex' | 'down'
   | 'run' | 'hang' | 'pullup' | 'tired' | 'pushup' | 'wrestle' | 'wrestleLose' | 'bench' | 'benchFail' | 'hug' | 'clasp' | 'catch' | 'sing' | 'knit' | 'flick' | 'cheer' | 'chess' | 'teach' | 'strum';
 export type Hair = 'short' | 'buzz' | 'long' | 'ponytail' | 'bun' | 'buns' | 'curly' | 'afro' | 'bald' | 'spiky' | 'side';
 
@@ -514,6 +514,10 @@ export const Character: React.FC<CharProps> = ({look, mood = 'neutral', pose = '
     sway = 0;
   }
   if (pose === 'holdUp') rA = {rx: -1.25, rz: 0.1};
+  if (pose === 'juggle') { // forearms forward, hands bobbing in turn with the balls (one cycle every 0.8s)
+    lA = {rx: -1.15 + Math.sin(t * 7.85) * 0.28, rz: -0.25};
+    rA = {rx: -1.15 + Math.sin(t * 7.85 + Math.PI) * 0.28, rz: 0.25};
+  }
   if (pose === 'point') rA = {rx: -1.5, rz: -0.1};
   if (pose === 'armsUp') {
     lA = {rx: 0, rz: -2.5};

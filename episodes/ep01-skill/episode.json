@@ -155,7 +155,13 @@
      "location": "SOLD-OUT ARENA · 8:55 PM"
     }
    ],
-   "voice": "narrator"
+   "voice": "narrator",
+   "sfx": [
+    {
+     "at": "start",
+     "tag": "crowd"
+    }
+   ]
   },
   {
    "n": 2,
@@ -447,7 +453,15 @@
      }
     }
    ],
-   "voice": "narrator"
+   "voice": "narrator",
+   "sfx": [
+    {
+     "at": {
+      "cue": "rewind"
+     },
+     "tag": "rewind"
+    }
+   ]
   },
   {
    "n": 8,
@@ -659,7 +673,16 @@
      ],
      "at": {
       "cue": "dana"
-     }
+     },
+     "words": [
+      {
+       "at": "end",
+       "text": "*sigh*",
+       "color": "white",
+       "x": 62,
+       "y": 30
+      }
+     ]
     }
    ],
    "voice": "narrator"
@@ -884,10 +907,27 @@
        "y": 37,
        "color": "#FFD23F"
       }
+     ],
+     "words": [
+      {
+       "at": {
+        "cue": "chords"
+       },
+       "text": "♪ plunk ♪",
+       "color": "white",
+       "x": 40,
+       "y": 40,
+       "rot": -8
+      }
      ]
     }
    ],
-   "voice": "narrator"
+   "voice": "narrator",
+   "cues": {
+    "chords": {
+     "word": "chords"
+    }
+   }
   },
   {
    "n": 14,
@@ -960,7 +1000,7 @@
    "sfx": [
     {
      "at": "start",
-     "tag": "tick"
+     "tag": "buzz"
     }
    ],
    "voice": "narrator",
@@ -1545,7 +1585,7 @@
    "sfx": [
     {
      "at": "start",
-     "tag": "tick"
+     "tag": "buzz"
     }
    ],
    "n": 24
@@ -1753,7 +1793,7 @@
    "n": 29
   },
   {
-   "text": "And honestly, this isn't as crazy as it sounds. You've probably heard you need ten thousand hours to master anything. Malcolm Gladwell made that idea famous in his book Outliers.",
+   "text": "You've probably heard it takes ten thousand hours to master anything.",
    "voice": "narrator",
    "shots": [
     {
@@ -1822,7 +1862,7 @@
    "n": 31
   },
   {
-   "text": "Talent, timing and how you practice matter just as much. Nobody really knows how long it takes to master something. Except you. It takes sixty minutes.",
+   "text": "Nobody really knows how long mastery takes. Except you. It takes sixty minutes.",
    "voice": "narrator",
    "shots": [
     {
@@ -1881,7 +1921,59 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "testlot",
+     "set": "bedroom_n",
+     "cam": {
+      "from": {
+       "pos": [
+        1.2,
+        1.3,
+        1.2
+       ],
+       "target": [
+        0.2,
+        1.0,
+        -0.6
+       ]
+      },
+      "to": {
+       "pos": [
+        1.2,
+        1.3,
+        1.2
+       ],
+       "target": [
+        0.2,
+        1.0,
+        -0.6
+       ]
+      }
+     },
+     "cast": [
+      {
+       "id": "you",
+       "mood": "happy",
+       "pose": "holdUp",
+       "mark": "center",
+       "prop": "phone"
+      }
+     ],
+     "location": "DAY 3",
+     "words": [
+      {
+       "at": {
+        "cue": "racing"
+       },
+       "text": "VROOM",
+       "color": "yellow",
+       "x": 66,
+       "y": 32,
+       "rot": -6
+      }
+     ]
+    },
+    {
+     "kind": "scene",
+     "set": "testlot_park",
      "cam": {
       "from": {
        "pos": [
@@ -1912,44 +2004,102 @@
       {
        "id": "you",
        "mood": "smug",
-       "pose": "stand",
-       "mark": "you"
+       "pose": "walk",
+       "pos": [
+        0.6,
+        1.9
+       ],
+       "walkTo": [
+        1.3,
+        1.6
+       ],
+       "face": 0
       },
       {
        "id": "dana",
        "mood": "neutral",
-       "pose": "stand",
-       "mark": "dana",
-       "prop": "clipboard",
-       "face": "you"
+       "pose": "walk",
+       "pos": [
+        -1.2,
+        2.0
+       ],
+       "walkTo": [
+        0.9,
+        0.0
+       ],
+       "prop": "clipboard"
       }
      ],
-     "location": "DAY 3"
+     "at": {
+      "cue": "coach"
+     },
+     "props": [
+      {
+       "kind": "car",
+       "pos": [
+        1.6,
+        0.8
+       ],
+       "face": 0,
+       "text": "student"
+      }
+     ]
     },
     {
      "kind": "scene",
-     "set": "testlot",
-     "cam": "medium",
-     "cast": [
-      {
-       "id": "you",
-       "mood": "smug",
-       "pose": "stand",
-       "mark": "you"
+     "set": "testlot_park",
+     "cam": {
+      "from": {
+       "pos": [
+        2.5,
+        2.2,
+        4.4
+       ],
+       "target": [
+        -1.5,
+        0.4,
+        -0.8
+       ]
       },
+      "to": {
+       "pos": [
+        1.8,
+        2.0,
+        3.6
+       ],
+       "target": [
+        -2.5,
+        0.4,
+        -1.4
+       ]
+      }
+     },
+     "cast": [],
+     "at": {
+      "cue": "parallel"
+     },
+     "props": [
       {
-       "id": "dana",
-       "mood": "shocked",
-       "pose": "stand",
-       "mark": "dana",
-       "prop": "clipboard",
-       "face": "you"
+       "kind": "car",
+       "pos": [
+        1.6,
+        0.8
+       ],
+       "face": 0,
+       "text": "student",
+       "move": {
+        "to": [
+         -3.5,
+         -1.9
+        ],
+        "face": 1.5708,
+        "at": {
+         "cue": "parallel"
+        },
+        "dur": 50
+       }
       }
      ],
-     "subject": "you",
-     "at": {
-      "cue": "park"
-     },
      "stamp": {
       "text": "DING!",
       "sub": "DRIVING MASTERED",
@@ -1981,8 +2131,14 @@
     }
    ],
    "cues": {
-    "park": {
-     "word": "park"
+    "racing": {
+     "word": "racing"
+    },
+    "coach": {
+     "word": "coach"
+    },
+    "parallel": {
+     "word": "parallel"
     },
     "ding": {
      "word": "ding"
@@ -2010,7 +2166,7 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "testlot",
+     "set": "testlot_park",
      "cam": "medium",
      "cast": [
       {
@@ -2028,11 +2184,22 @@
        "face": "you"
       }
      ],
-     "subject": "dana"
+     "subject": "dana",
+     "props": [
+      {
+       "kind": "car",
+       "pos": [
+        -3.5,
+        -1.9
+       ],
+       "face": 1.5708,
+       "text": "student"
+      }
+     ]
     },
     {
      "kind": "scene",
-     "set": "testlot",
+     "set": "testlot_park",
      "cam": "close",
      "cast": [
       {
@@ -2044,9 +2211,8 @@
       {
        "id": "dana_bare",
        "mood": "shocked",
-       "pose": "stand",
+       "pose": "holdUp",
        "mark": "dana",
-       "prop": "clipboard",
        "face": "you"
       }
      ],
@@ -2073,9 +2239,9 @@
      "cam": {
       "from": {
        "pos": [
-        1.6,
+        0.9,
         1.45,
-        2.0
+        2.1
        ],
        "target": [
         0.6,
@@ -2085,9 +2251,9 @@
       },
       "to": {
        "pos": [
-        1.6,
+        0.9,
         1.45,
-        2.0
+        2.1
        ],
        "target": [
         0.6,
@@ -2100,8 +2266,9 @@
       {
        "id": "you",
        "mood": "happy",
-       "pose": "holdUp",
-       "mark": "center"
+       "pose": "juggle",
+       "mark": "center",
+       "face": "camera"
       }
      ],
      "location": "DAY 5",
@@ -2109,10 +2276,10 @@
       {
        "kind": "juggle",
        "pos": [
-        0.6,
-        0.35
+        0.62,
+        0.17
        ],
-       "y": 0.95
+       "y": 0.9
       }
      ],
      "stamp": {
@@ -2167,7 +2334,7 @@
    "n": 35
   },
   {
-   "text": "Here's a wild one. In a 2004 study, people who spent three months learning to juggle actually grew extra grey matter in their brains. When they stopped for three months, it shrank back.",
+   "text": "Here's a wild one. In a 2004 study, people who learned to juggle grew extra grey matter in three months. When they stopped, it shrank back.",
    "voice": "narrator",
    "shots": [
     {
@@ -2176,9 +2343,9 @@
      "cam": {
       "from": {
        "pos": [
-        1.6,
+        0.9,
         1.45,
-        2.0
+        2.1
        ],
        "target": [
         0.6,
@@ -2188,9 +2355,9 @@
       },
       "to": {
        "pos": [
+        0.8,
         1.4,
-        1.4,
-        1.6
+        1.7
        ],
        "target": [
         0.6,
@@ -2203,18 +2370,19 @@
       {
        "id": "you",
        "mood": "happy",
-       "pose": "holdUp",
-       "mark": "center"
+       "pose": "juggle",
+       "mark": "center",
+       "face": "camera"
       }
      ],
      "props": [
       {
        "kind": "juggle",
        "pos": [
-        0.6,
-        0.35
+        0.62,
+        0.17
        ],
-       "y": 0.95
+       "y": 0.9
       }
      ],
      "zoom": {
@@ -2456,8 +2624,14 @@
       {
        "id": "you",
        "mood": "happy",
-       "pose": "armsUp",
-       "mark": "you"
+       "pose": "stand",
+       "mark": "you",
+       "act": {
+        "type": "backflip",
+        "at": {
+         "cue": "backflips"
+        }
+       }
       },
       {
        "id": "dana",
@@ -2471,7 +2645,9 @@
      "location": "DAY 9",
      "words": [
       {
-       "at": "start",
+       "at": {
+        "cue": "backflips"
+       },
        "text": "BACKFLIP!",
        "color": "yellow",
        "x": 30,
@@ -2513,6 +2689,9 @@
    "cues": {
     "ding": {
      "word": "ding"
+    },
+    "backflips": {
+     "word": "backflips"
     }
    },
    "spine": {
@@ -2537,30 +2716,30 @@
    "shots": [
     {
      "kind": "scene",
-     "set": "kitchen_am",
+     "set": "cafe_day",
      "cam": {
       "from": {
        "pos": [
-        1.7,
+        2.4,
         1.45,
-        1.7
+        1.5
        ],
        "target": [
-        0.6,
-        0.95,
-        -0.3
+        2.4,
+        0.85,
+        -0.2
        ]
       },
       "to": {
        "pos": [
-        1.7,
-        1.45,
-        1.7
+        2.4,
+        1.35,
+        1.2
        ],
        "target": [
-        0.6,
-        0.95,
-        -0.3
+        2.4,
+        0.85,
+        -0.2
        ]
       }
      },
@@ -2569,7 +2748,13 @@
        "id": "you",
        "mood": "smug",
        "pose": "chess",
-       "mark": "center"
+       "mark": "chessA"
+      },
+      {
+       "id": "milo",
+       "mood": "shocked",
+       "pose": "chess",
+       "mark": "chessB"
       }
      ],
      "location": "DAY 10",
@@ -2577,11 +2762,24 @@
       {
        "kind": "chess",
        "pos": [
-        0.6,
-        -0.55
+        2.4,
+        -0.2
        ],
-       "y": 0.9,
-       "scale": 0.8
+       "y": 0.75,
+       "scale": 1.4,
+       "face": 1.5708
+      }
+     ],
+     "words": [
+      {
+       "at": {
+        "cue": "ding"
+       },
+       "text": "CHECKMATE",
+       "color": "yellow",
+       "x": 30,
+       "y": 30,
+       "rot": -6
       }
      ],
      "stamp": {
@@ -2688,7 +2886,32 @@
     {
      "kind": "scene",
      "set": "cafe_day",
-     "cam": "medium",
+     "cam": {
+      "from": {
+       "pos": [
+        1.4,
+        1.5,
+        0.4
+       ],
+       "target": [
+        -0.2,
+        1.2,
+        -1.9
+       ]
+      },
+      "to": {
+       "pos": [
+        1.4,
+        1.5,
+        0.4
+       ],
+       "target": [
+        -0.2,
+        1.2,
+        -1.9
+       ]
+      }
+     },
      "cast": [
       {
        "id": "jess",
@@ -2696,7 +2919,7 @@
        "pose": "stand",
        "mark": "jess",
        "prop": "cup",
-       "face": "camera"
+       "face": "you"
       },
       {
        "id": "you",
@@ -2706,21 +2929,23 @@
        "face": "jess"
       }
      ],
-     "subject": "jess",
      "at": {
       "cue": "writes"
      },
-     "tags": [
-      {
-       "text": "♥ YOUR REAL NAME",
-       "x": 70,
-       "y": 30,
-       "color": "#FF4FA3",
-       "at": {
-        "cue": "name"
-       }
+     "zoom": {
+      "art": "cupName",
+      "label": "YOUR REAL NAME",
+      "x": 72,
+      "y": 46,
+      "r": 160,
+      "from": [
+       50,
+       50
+      ],
+      "at": {
+       "cue": "name"
       }
-     ]
+     }
     }
    ],
    "cues": {
@@ -2896,12 +3121,31 @@
       {
        "id": "you",
        "mood": "happy",
-       "pose": "holdUp",
+       "pose": "juggle",
        "mark": "center",
-       "prop": "phone"
+       "face": "camera"
       }
      ],
      "subject": "you",
+     "props": [
+      {
+       "kind": "juggle",
+       "pos": [
+        0.22,
+        -0.25
+       ],
+       "y": 0.9
+      }
+     ],
+     "words": [
+      {
+       "at": "start",
+       "text": "● REC",
+       "color": "coral",
+       "x": 14,
+       "y": 14
+      }
+     ],
      "tags": [
       {
        "text": "▶ 1.2M VIEWS",
@@ -3031,6 +3275,48 @@
     "MASTERED": 40,
     "FORGOTTEN": 40
    },
+   "sfx": [
+    {
+     "at": 16,
+     "tag": "ding"
+    },
+    {
+     "at": 34,
+     "tag": "ding"
+    },
+    {
+     "at": 48,
+     "tag": "ding"
+    },
+    {
+     "at": 59,
+     "tag": "ding"
+    },
+    {
+     "at": 68,
+     "tag": "ding"
+    },
+    {
+     "at": 76,
+     "tag": "ding"
+    },
+    {
+     "at": 83,
+     "tag": "ding"
+    },
+    {
+     "at": 89,
+     "tag": "ding"
+    },
+    {
+     "at": 94,
+     "tag": "ding"
+    },
+    {
+     "at": 99,
+     "tag": "ding"
+    }
+   ],
    "n": 45
   },
   {
@@ -3292,8 +3578,15 @@
       {
        "id": "you",
        "mood": "happy",
-       "pose": "armsUp",
-       "mark": "edge"
+       "pose": "stand",
+       "mark": "edge",
+       "act": {
+        "type": "backflip",
+        "at": {
+         "cue": "impress"
+        },
+        "dur": 26
+       }
       },
       {
        "id": "jess",
@@ -3332,8 +3625,17 @@
     },
     "one": {
      "word": "one"
+    },
+    "impress": {
+     "word": "impress"
     }
    },
+   "sfx": [
+    {
+     "at": "end",
+     "tag": "splash"
+    }
+   ],
    "n": 49
   },
   {
@@ -3347,24 +3649,24 @@
       "from": {
        "pos": [
         0.6,
-        1.6,
-        2.4
+        2.2,
+        2.6
        ],
        "target": [
         0,
-        1.6,
+        2.4,
         -1.5
        ]
       },
       "to": {
        "pos": [
         0.5,
-        1.2,
-        2.0
+        1.3,
+        2.2
        ],
        "target": [
         0,
-        0.9,
+        1.0,
         -1.5
        ]
       }
@@ -3373,8 +3675,13 @@
       {
        "id": "you",
        "mood": "shocked",
-       "pose": "armsUp",
-       "mark": "you"
+       "pose": "stand",
+       "mark": "you",
+       "act": {
+        "type": "sink",
+        "y0": 3.4,
+        "y1": 0.5
+       }
       }
      ],
      "location": "UNDER THE PIER",
@@ -3401,7 +3708,7 @@
    "sfx": [
     {
      "at": "start",
-     "tag": "whoosh"
+     "tag": "bubbles"
     }
    ],
    "n": 50
@@ -3413,16 +3720,41 @@
     {
      "kind": "scene",
      "set": "underwater",
-     "cam": "close",
+     "cam": {
+      "from": {
+       "pos": [
+        0.4,
+        0.9,
+        1.4
+       ],
+       "target": [
+        0,
+        1.0,
+        -1.5
+       ]
+      },
+      "to": {
+       "pos": [
+        0.4,
+        0.9,
+        1.4
+       ],
+       "target": [
+        0,
+        1.0,
+        -1.5
+       ]
+      }
+     },
      "cast": [
       {
        "id": "you",
        "mood": "shocked",
        "pose": "armsUp",
-       "mark": "you"
+       "mark": "you",
+       "y": 0.45
       }
      ],
-     "subject": "you",
      "tags": [
       {
        "text": "− SWIMMING (FOUND OUT THE HARD WAY)",
@@ -3458,16 +3790,41 @@
     {
      "kind": "scene",
      "set": "pier",
-     "cam": "medium",
+     "cam": {
+      "from": {
+       "pos": [
+        0.2,
+        1.4,
+        -1.6
+       ],
+       "target": [
+        0.9,
+        1.0,
+        0.2
+       ]
+      },
+      "to": {
+       "pos": [
+        0.2,
+        1.4,
+        -1.6
+       ],
+       "target": [
+        0.9,
+        1.0,
+        0.2
+       ]
+      }
+     },
      "cast": [
       {
        "id": "milo",
        "mood": "shocked",
        "pose": "stand",
-       "mark": "milo"
+       "mark": "milo",
+       "face": "camera"
       }
      ],
-     "subject": "milo",
      "tags": [
       {
        "text": "MILO · COOLER CARRIER",
@@ -3480,20 +3837,59 @@
     {
      "kind": "scene",
      "set": "underwater",
-     "cam": "wide",
+     "cam": {
+      "from": {
+       "pos": [
+        1.4,
+        1.5,
+        2.6
+       ],
+       "target": [
+        0.3,
+        1.1,
+        -1.4
+       ]
+      },
+      "to": {
+       "pos": [
+        1.4,
+        1.5,
+        2.6
+       ],
+       "target": [
+        0.3,
+        1.1,
+        -1.4
+       ]
+      }
+     },
      "cast": [
       {
        "id": "you",
        "mood": "shocked",
        "pose": "armsUp",
-       "mark": "you"
+       "mark": "you",
+       "y": 0.45
       },
       {
        "id": "milo",
        "mood": "angry",
        "pose": "catch",
        "mark": "milo",
-       "face": "you"
+       "face": "you",
+       "y": 0.45,
+       "act": {
+        "type": "swimIn",
+        "from": [
+         2.2,
+         3.4,
+         -0.6
+        ],
+        "at": {
+         "cue": "dives"
+        },
+        "dur": 30
+       }
       }
      ],
      "at": {
@@ -3506,6 +3902,14 @@
      "word": "dives"
     }
    },
+   "sfx": [
+    {
+     "at": {
+      "cue": "dives"
+     },
+     "tag": "splash"
+    }
+   ],
    "n": 52
   },
   {
@@ -3594,7 +3998,7 @@
    "n": 53
   },
   {
-   "text": "Try this right now. Grab a pen, watch only your hand in a mirror, and sign your name. Terrible, right? Do it ten times and you'll get better, even though your memories didn't change at all. That's how your brain works. A famous patient known as H.M. lost the ability to form new memories after surgery in 1953. But when scientists gave him a tricky mirror-drawing task, he got better every day, even though each day he said he'd never done it before.",
+   "text": "Try this right now. Sign your name while watching your hand in a mirror. Terrible, right? Do it ten times and you get better, even though your memories don't change. A famous patient called H.M. couldn't form new memories after surgery in 1953. But he got better at mirror drawing every single day, while swearing he'd never done it before.",
    "voice": "narrator",
    "shots": [
     {
@@ -3718,7 +4122,7 @@
     },
     "mirror": {
      "word": "mirror",
-     "nth": 2
+     "nth": 1
     }
    },
    "n": 54
@@ -4155,7 +4559,7 @@
    "n": 60
   },
   {
-   "text": "You try sleeping on it. Scientists found that a night of sleep can make a newly learned motor skill about twenty percent faster, while the same time awake barely helps.",
+   "text": "You try sleeping on it. Scientists found a night of sleep makes a new skill about twenty percent faster.",
    "voice": "narrator",
    "shots": [
     {
@@ -4275,9 +4679,9 @@
      "cam": {
       "from": {
        "pos": [
-        1.6,
+        0.9,
         1.45,
-        2.0
+        2.1
        ],
        "target": [
         0.6,
@@ -4287,9 +4691,9 @@
       },
       "to": {
        "pos": [
-        1.6,
+        0.9,
         1.45,
-        2.0
+        2.1
        ],
        "target": [
         0.6,
@@ -4302,8 +4706,9 @@
       {
        "id": "you",
        "mood": "happy",
-       "pose": "holdUp",
-       "mark": "center"
+       "pose": "juggle",
+       "mark": "center",
+       "face": "camera"
       }
      ],
      "at": {
@@ -4313,10 +4718,10 @@
       {
        "kind": "juggle",
        "pos": [
-        0.6,
-        0.35
+        0.62,
+        0.17
        ],
-       "y": 0.95
+       "y": 0.9
       }
      ]
     },
@@ -4389,6 +4794,56 @@
     "MASTERED": 98,
     "FORGOTTEN": 97
    },
+   "sfx": [
+    {
+     "at": 10,
+     "tag": "ding"
+    },
+    {
+     "at": 24,
+     "tag": "ding"
+    },
+    {
+     "at": 36,
+     "tag": "ding"
+    },
+    {
+     "at": 46,
+     "tag": "ding"
+    },
+    {
+     "at": 54,
+     "tag": "ding"
+    },
+    {
+     "at": 61,
+     "tag": "ding"
+    },
+    {
+     "at": 67,
+     "tag": "ding"
+    },
+    {
+     "at": 72,
+     "tag": "ding"
+    },
+    {
+     "at": 77,
+     "tag": "ding"
+    },
+    {
+     "at": 81,
+     "tag": "ding"
+    },
+    {
+     "at": 85,
+     "tag": "ding"
+    },
+    {
+     "at": 89,
+     "tag": "ding"
+    }
+   ],
    "n": 63
   },
   {
@@ -4451,22 +4906,16 @@
        "mood": "worried",
        "pose": "stand",
        "mark": "you",
-       "prop": "phone"
+       "prop": "phone",
+       "act": {
+        "type": "shake",
+        "at": {
+         "cue": "hands"
+        }
+       }
       }
      ],
-     "subject": "you",
-     "words": [
-      {
-       "at": {
-        "cue": "shaking"
-       },
-       "text": "shake shake",
-       "color": "white",
-       "x": 34,
-       "y": 62,
-       "rot": -4
-      }
-     ]
+     "subject": "you"
     },
     {
      "kind": "scene",
@@ -4509,6 +4958,9 @@
    "cues": {
     "shaking": {
      "word": "shaking"
+    },
+    "hands": {
+     "word": "hands"
     },
     "stage": {
      "word": "stage"
@@ -4624,6 +5076,12 @@
      ]
     }
    ],
+   "sfx": [
+    {
+     "at": "start",
+     "tag": "crowd"
+    }
+   ],
    "n": 67
   },
   {
@@ -4675,6 +5133,12 @@
      "word": "five"
     }
    },
+   "sfx": [
+    {
+     "at": "start",
+     "tag": "heartbeat"
+    }
+   ],
    "n": 68
   },
   {
@@ -4890,8 +5354,15 @@
       {
        "id": "you_uke",
        "mood": "worried",
-       "pose": "stand",
-       "mark": "you"
+       "pose": "walk",
+       "pos": [
+        -5.5,
+        0.4
+       ],
+       "walkTo": [
+        -0.6,
+        0.5
+       ]
       }
      ],
      "location": "SOLD-OUT ARENA · 9:00 PM"
@@ -4958,7 +5429,15 @@
      "word": "quiet"
     }
    },
-   "music": "epic",
+   "music": "none",
+   "sfx": [
+    {
+     "at": {
+      "cue": "quiet"
+     },
+     "tag": "hush"
+    }
+   ],
    "n": 72
   },
   {
@@ -5098,6 +5577,13 @@
      "word": "singing"
     }
    },
+   "music": "epic",
+   "sfx": [
+    {
+     "at": "start",
+     "tag": "crowdsing"
+    }
+   ],
    "n": 74
   },
   {
@@ -5137,14 +5623,24 @@
       {
        "id": "you_uke",
        "mood": "happy",
-       "pose": "strum",
+       "pose": "cheer",
        "mark": "you"
       },
       {
        "id": "milo",
        "mood": "happy",
-       "pose": "strum",
+       "pose": "cheer",
        "mark": "milo"
+      }
+     ],
+     "props": [
+      {
+       "kind": "confetti",
+       "pos": [
+        0,
+        0.5
+       ],
+       "y": 0
       }
      ],
      "stamp": {
@@ -5162,6 +5658,16 @@
      "word": "best"
     }
    },
+   "sfx": [
+    {
+     "at": "start",
+     "tag": "popper"
+    },
+    {
+     "at": "start",
+     "tag": "crowd"
+    }
+   ],
    "n": 75
   },
   {
@@ -5213,7 +5719,7 @@
    "sfx": [
     {
      "at": "start",
-     "tag": "tick"
+     "tag": "buzz"
     }
    ],
    "n": 76
@@ -5287,7 +5793,8 @@
       "body": "PATIENCE",
       "button": "ACCEPT",
       "x": 72,
-      "press": 30
+      "press": 52,
+      "typing": true
      }
     }
    ],
@@ -5445,7 +5952,13 @@
      "at": "end"
     }
    },
-   "minSeconds": 3.2,
+   "minSeconds": 3.4,
+   "sfx": [
+    {
+     "at": 70,
+     "tag": "glitch"
+    }
+   ],
    "n": 81
   },
   {
@@ -5688,7 +6201,32 @@
     {
      "kind": "scene",
      "set": "cafe_day",
-     "cam": "medium",
+     "cam": {
+      "from": {
+       "pos": [
+        1.4,
+        1.5,
+        0.4
+       ],
+       "target": [
+        -0.2,
+        1.2,
+        -1.9
+       ]
+      },
+      "to": {
+       "pos": [
+        1.4,
+        1.5,
+        0.4
+       ],
+       "target": [
+        -0.2,
+        1.2,
+        -1.9
+       ]
+      }
+     },
      "cast": [
       {
        "id": "jess",
@@ -5706,7 +6244,6 @@
        "face": "jess"
       }
      ],
-     "subject": "you",
      "at": {
       "cue": "just"
      },
@@ -5720,7 +6257,21 @@
         "cue": "say"
        }
       }
-     ]
+     ],
+     "zoom": {
+      "art": "cupName",
+      "label": "NO MORE \"UM\"",
+      "x": 74,
+      "y": 46,
+      "r": 150,
+      "from": [
+       52,
+       50
+      ],
+      "at": {
+       "cue": "say"
+      }
+     }
     }
    ],
    "cues": {
@@ -5904,6 +6455,7 @@
    "n": 89
   }
  ],
+ "voiceSpeed": 1.1,
  "music": "tense",
  "sources": [
   {

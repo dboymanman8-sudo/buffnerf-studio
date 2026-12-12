@@ -39,6 +39,25 @@ const Instances: React.FC<{geo: THREE.BufferGeometry; color: string; items: {p: 
   );
 };
 
+/** Phone lights held up by the crowd, swaying side to side in waves. */
+const SwayLights: React.FC<{geo: THREE.BufferGeometry; items: {p: [number, number, number]}[]; frame: number}> = ({geo, items, frame}) => {
+  const ref = useRef<THREE.InstancedMesh>(null);
+  useLayoutEffect(() => {
+    const m = new THREE.Matrix4();
+    items.forEach((it, i) => {
+      const ph = it.p[0] * 0.35 + it.p[2] * 0.2;
+      m.makeTranslation(it.p[0] + Math.sin(frame / 14 + ph) * 0.22, it.p[1] + Math.abs(Math.cos(frame / 14 + ph)) * 0.05, it.p[2]);
+      ref.current!.setMatrixAt(i, m);
+    });
+    ref.current!.instanceMatrix.needsUpdate = true;
+  }, [items, frame]);
+  return (
+    <instancedMesh ref={ref} args={[geo, undefined as any, items.length]}>
+      <meshBasicMaterial color="#fff6d8" toneMapped={false} />
+    </instancedMesh>
+  );
+};
+
 const rnd = (seed: number) => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
 
 // ---------------------------------------------------------------- PIER AT GOLDEN HOUR
@@ -272,7 +291,7 @@ export const ArenaStage: React.FC<{lights?: boolean}> = () => {
       <Instances geo={bodyGeo} color="#30344f" items={crowd.bodies} />
       <Instances geo={headGeo} color="#15161e" items={crowd.heads} />
       <pointLight position={[0, 4, 9]} intensity={3} distance={18} color="#6f7cc8" />
-      <Instances geo={phoneGeo} color="#fff6d8" items={crowd.phones} basic />
+      <SwayLights geo={phoneGeo} items={crowd.phones} frame={frame} />
       {/* arena walls and roof */}
       <mesh position={[0, 6, 32]} rotation={[0, Math.PI, 0]}><planeGeometry args={[80, 20]} /><M c="#0e0f16" /></mesh>
       {[-1, 1].map((sd) => <mesh key={sd} position={[sd * 22, 6, 10]} rotation={[0, -sd * Math.PI / 2, 0]}><planeGeometry args={[60, 20]} /><M c="#0e0f16" /></mesh>)}

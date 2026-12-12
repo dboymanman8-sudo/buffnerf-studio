@@ -87,6 +87,57 @@ const Scene: React.FC<{ts: TShot; ep: Episode; tl: Timeline; timing?: Timing}> =
     }
     return {x, z, face, walking: false};
   };
+  const ease = (k: number) => (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
+  const moveK = (m: {at?: any; dur?: number} | undefined) => {
+    if (!m) return 0;
+    const a0 = m.at !== undefined ? at(m.at) - (ts.start - ts.lineStart) : 0;
+    return ease(interpolate(f, [a0, a0 + (m.dur ?? Math.max(12, ts.dur - a0 - 6))], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
+  };
+  const propXZ = (pr: any): [number, number, number] => {
+    const k = moveK(pr.move);
+    const to = pr.move?.to ?? pr.pos;
+    return [pr.pos[0] + (to[0] - pr.pos[0]) * k, pr.y ?? 0, pr.pos[1] + (to[1] - pr.pos[1]) * k];
+  };
+  const propFace = (pr: any) => {
+    const k = moveK(pr.move);
+    const f0 = pr.face ?? 0;
+    return pr.move?.face !== undefined ? f0 + (pr.move.face - f0) * k : f0;
+  };
+  /** Body actions: returns world offset, extra lift, pitch (rx) and roll for a cast member at this frame. */
+  const actState = (c: CastRef) => {
+    const a = c.act;
+    const out = {dx: 0, dy: c.y ?? 0, dz: 0, rx: 0, rz: 0, pose: undefined as undefined | string};
+    if (!a) return out;
+    const a0 = a.at !== undefined ? at(a.at) - (ts.start - ts.lineStart) : 0;
+    const rel = f - a0;
+    if (a.type === 'backflip' || a.type === 'hop') {
+      const d = a.dur ?? (a.type === 'backflip' ? 24 : 14);
+      const k = Math.min(1, Math.max(0, rel / d));
+      if (rel >= 0 && rel <= d) {
+        out.dy += Math.sin(k * Math.PI) * (a.type === 'backflip' ? 1.0 : 0.3);
+        if (a.type === 'backflip') { out.rx = -Math.PI * 2 * ease(k); out.pose = 'armsUp'; }
+      }
+      if (rel < 0 && rel > -6 && a.type === 'backflip') out.dy -= Math.sin(((rel + 6) / 6) * Math.PI) * 0.12; // crouch before the jump
+    } else if (a.type === 'sink') {
+      const d = a.dur ?? Math.max(20, ts.dur - a0);
+      const k = Math.min(1, Math.max(0, rel / d));
+      out.dy = (a.y0 ?? 2.6) + ((a.y1 ?? 0.35) - (a.y0 ?? 2.6)) * (1 - Math.pow(1 - k, 2));
+      out.rx = Math.sin(f / 9) * 0.12; out.rz = Math.sin(f / 13) * 0.15; out.pose = 'armsUp';
+    } else if (a.type === 'swimIn' && a.from) {
+      const d = a.dur ?? Math.max(16, (ts.dur - a0) * 0.7);
+      const k = ease(Math.min(1, Math.max(0, rel / d)));
+      const p = castPos(c, shot.set);
+      out.dx = (a.from[0] - p.x) * (1 - k); out.dy = (c.y ?? 0) + a.from[1] * (1 - k); out.dz = (a.from[2] - p.z) * (1 - k);
+      out.rx = k < 1 ? 1.2 * (1 - k * k) : 0; out.pose = k < 1 ? 'armsUp' : undefined;
+    } else if (a.type === 'shake') {
+      if (rel >= 0) { out.dx = Math.sin(f * 2.9) * 0.012; out.rz = Math.sin(f * 3.7) * 0.03; }
+    } else if (a.type === 'slide' && a.to) {
+      const k = moveK({at: a.at, dur: a.dur});
+      const p = castPos(c, shot.set);
+      out.dx = (a.to[0] - p.x) * k; out.dz = (a.to[1] - p.z) * k;
+    }
+    return out;
+  };
   const subj = shot.subject ? shot.cast.find((c) => c.id === shot.subject) : undefined;
   // Hide extras that would block the camera: too close to the lens, or standing on the line to what we're looking at.
   const look = lerp3(ts.cam!.from.target, ts.cam!.to.target, tm);
@@ -147,7 +198,7 @@ const Scene: React.FC<{ts: TShot; ep: Episode; tl: Timeline; timing?: Timing}> =
         const P = PROPS[pr.kind];
         if (!P) return null;
         return (
-          <group key={`p${i}`} position={[pr.pos[0], pr.y ?? 0, pr.pos[1]]} rotation={[0, pr.face ?? 0, 0]} scale={pr.scale ?? 1}>
+          <group key={`p${i}`} position={propXZ(pr)} rotation={[0, propFace(pr), 0]} scale={pr.scale ?? 1}>
             <P pose={pr.pose} text={pr.text} t={g / 30} k={tm} />
           </group>
         );
@@ -187,13 +238,15 @@ const Scene: React.FC<{ts: TShot; ep: Episode; tl: Timeline; timing?: Timing}> =
           const w = ws.find((x: any) => lf >= 3 + x.s * 30 && lf <= 3 + x.e * 30);
           if (w) talk = 0.35 + 0.65 * Math.abs(Math.sin(lf * 0.95));
         }
+        const A = actState(c);
         return (
+          <group key={c.id} position={[w.x + A.dx, castPos(c, shot.set).y + A.dy, w.z + A.dz]} rotation={[0, rotY, 0]}>
+          <group position={[0, 0.9, 0]} rotation={[A.rx, 0, A.rz]}><group position={[0, -0.9, 0]}>
           <Character
-            key={c.id}
             look={look}
-            position={[w.x, castPos(c, shot.set).y, w.z]}
-            rotY={rotY}
-            pose={w.walking ? (c.pose === 'run' ? 'run' : 'walk') : c.pose === 'run' ? 'stand' : c.pose ?? 'stand'}
+            position={[0, 0, 0]}
+            rotY={0}
+            pose={(A.pose as any) ?? (w.walking ? (c.pose === 'run' ? 'run' : 'walk') : c.pose === 'run' ? 'stand' : c.pose ?? 'stand')}
             mood={mood}
             gaze={c.gaze ?? [0, 0]}
             prop={c.prop ?? null}
@@ -205,6 +258,8 @@ const Scene: React.FC<{ts: TShot; ep: Episode; tl: Timeline; timing?: Timing}> =
             seat={SETS[shot.set]?.marks[(w as any).mark ?? c.mark]?.seat ?? SETS[shot.set]?.marks[c.mark]?.seat}
             gesture={line.voice === c.id || line.talker === c.id ? interpolate(lf, [0, 10, ts.lineDur - 10, ts.lineDur], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 0}
           />
+          </group></group>
+          </group>
         );
       })}
     </ThreeCanvas>
@@ -461,17 +516,17 @@ const ShotOverlay: React.FC<{ts: TShot; ep: Episode; timing?: Timing}> = ({ts, e
         return <KWord key={i} f={Math.max(0, f)} text={w.text} x={w.x ?? 70} y={w.y ?? 30} color={COLORS[w.color ?? 'yellow']} rot={w.rot ?? (i % 2 ? 5 : -5)} size={w.size} />;
       })}
       {shot.prompt && <Prompt text={shot.prompt} />}
-      {(shot.tags ?? []).map((tg, i) => <Tag key={`t${i}`} x={tg.x} y={tg.y} text={tg.text} color={tg.color} f0={tg.at ? atFrame(tg.at, line, ws, ts.lineDur) - off : 6 + i * 6} />)}
-      {shot.bubble && <Bubble x={shot.bubble.x} y={shot.bubble.y} text={shot.bubble.text} thought={shot.bubble.thought} side={shot.bubble.side} f0={shot.bubble.at ? atFrame(shot.bubble.at, line, ws, ts.lineDur) - off : 4} />}
+      {(shot.tags ?? []).map((tg, i) => <Tag key={`t${i}`} x={tg.x} y={tg.y} text={tg.text} color={tg.color} f0={tg.at !== undefined ? atFrame(tg.at, line, ws, ts.lineDur) - off : 6 + i * 6} />)}
+      {shot.bubble && <Bubble x={shot.bubble.x} y={shot.bubble.y} text={shot.bubble.text} thought={shot.bubble.thought} side={shot.bubble.side} f0={shot.bubble.at !== undefined ? atFrame(shot.bubble.at, line, ws, ts.lineDur) - off : 4} />}
       {shot.zoom && (
-        <ZoomBubble x={shot.zoom.x} y={shot.zoom.y} r={shot.zoom.r} from={shot.zoom.from} label={shot.zoom.label} f0={shot.zoom.at ? atFrame(shot.zoom.at, line, ws, ts.lineDur) - off : 6}>
+        <ZoomBubble x={shot.zoom.x} y={shot.zoom.y} r={shot.zoom.r} from={shot.zoom.from} label={shot.zoom.label} f0={shot.zoom.at !== undefined ? atFrame(shot.zoom.at, line, ws, ts.lineDur) - off : 6}>
           {React.createElement(ART[shot.zoom.art] ?? ART.forearm)}
         </ZoomBubble>
       )}
-      {shot.phone && <PhoneCard title={shot.phone.title} body={shot.phone.body} button={shot.phone.button} x={shot.phone.x} press={shot.phone.press} f0={shot.phone.at ? atFrame(shot.phone.at, line, ws, ts.lineDur) - off : 4} />}
-      {shot.wheel && <SkillWheel items={shot.wheel.items} stop={shot.wheel.stop} spin={shot.wheel.spin} vanish={shot.wheel.vanish} title={shot.wheel.title} x={shot.wheel.x} y={shot.wheel.y} f0={shot.wheel.at ? atFrame(shot.wheel.at, line, ws, ts.lineDur) - off : 4} />}
-      {shot.grid && <SkillGrid slots={shot.grid.slots} title={shot.grid.title} x={shot.grid.x} y={shot.grid.y} f0={shot.grid.at ? atFrame(shot.grid.at, line, ws, ts.lineDur) - off : 4} />}
-      {shot.stamp && <StampOver f0={Math.max(0, (shot.stamp.at ? atFrame(shot.stamp.at, line, ws, ts.lineDur) : 3) - (shot.stamp.at ? off : 0))} text={shot.stamp.text} sub={shot.stamp.sub} color={shot.stamp.color} />}
+      {shot.phone && <PhoneCard title={shot.phone.title} body={shot.phone.body} button={shot.phone.button} x={shot.phone.x} press={shot.phone.press} typing={shot.phone.typing} f0={shot.phone.at !== undefined ? atFrame(shot.phone.at, line, ws, ts.lineDur) - off : 4} />}
+      {shot.wheel && <SkillWheel items={shot.wheel.items} stop={shot.wheel.stop} spin={shot.wheel.spin} vanish={shot.wheel.vanish} title={shot.wheel.title} x={shot.wheel.x} y={shot.wheel.y} f0={shot.wheel.at !== undefined ? atFrame(shot.wheel.at, line, ws, ts.lineDur) - off : 4} />}
+      {shot.grid && <SkillGrid slots={shot.grid.slots} title={shot.grid.title} x={shot.grid.x} y={shot.grid.y} f0={shot.grid.at !== undefined ? atFrame(shot.grid.at, line, ws, ts.lineDur) - off : 4} />}
+      {shot.stamp && <StampOver f0={shot.stamp.at !== undefined ? atFrame(shot.stamp.at, line, ws, ts.lineDur) - off : 3} text={shot.stamp.text} sub={shot.stamp.sub} color={shot.stamp.color} />}
     </>
   );
 };

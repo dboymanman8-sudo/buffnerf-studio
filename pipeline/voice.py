@@ -25,6 +25,7 @@ os.makedirs(take_dir, exist_ok=True)
 timing_path = os.path.join(ep_dir, 'timing.json')
 
 MODEL = ep.get('voiceModel', 'eleven_v3')
+SPEED = float(ep.get('voiceSpeed', 1.0))
 CHUNK = 1100  # characters per take
 SR = 44100
 DING = re.compile(r'(?<!\bno )\bding\b[.,!?]*', re.I)
@@ -40,8 +41,9 @@ def tts(voice_id, text):
     return json.load(urllib.request.urlopen(req, timeout=300))
 
 
-def decode(path):
-    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
+def decode(path, tempo=1.0):
+    af = ['-af', f'atempo={tempo}'] if tempo != 1.0 else []
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path] + af + ['-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
     return np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768
 
 
@@ -111,8 +113,10 @@ for take in takes:
         print(f'take {sig}: {len(take)} lines, {len(text)} chars', flush=True)
     if text:
         al = json.load(open(apath))
-        st, en = al['character_start_times_seconds'], al['character_end_times_seconds']
-        audio = decode(tpath)
+        # narration pace: the episode's voiceSpeed time-stretches each take (pitch kept) and its timings with it
+        st = [x / SPEED for x in al['character_start_times_seconds']]
+        en = [x / SPEED for x in al['character_end_times_seconds']]
+        audio = decode(tpath, SPEED)
     # cut points: halfway through the pause between one line's last character and the next line's first
     def t_start(c):
         return st[min(c, len(st) - 1)]
@@ -134,7 +138,7 @@ for take in takes:
     for (line, _), (clean, marks), span, cut in zip(take, parts, spans, cuts):
         n = str(line['n'])
         path = os.path.join(audio_dir, f'line_{int(n):03d}.mp3')
-        lsig = hashlib.sha1(f"{sig}|{line['text']}".encode()).hexdigest()[:12]
+        lsig = hashlib.sha1(f"{sig}|{line['text']}|{SPEED}".encode()).hexdigest()[:12]
         prev = old['lines'].get(n)
         if prev and prev.get('sig') == lsig and os.path.exists(path):
             lines_out[n] = prev

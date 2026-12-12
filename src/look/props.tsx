@@ -2,7 +2,7 @@
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import {useCurrentFrame} from 'remotion';
-import {Guitar as GuitarObj} from './objects';
+import {Guitar as GuitarObj, Car as CarObj} from './objects';
 
 const M: React.FC<{c: string}> = ({c}) => <meshStandardMaterial color={c} roughness={0.85} />;
 const B: React.FC<{p: [number, number, number]; s: [number, number, number]; c: string; r?: [number, number, number]}> = ({p, s, c, r = [0, 0, 0]}) => (
@@ -137,7 +137,7 @@ const Juggle: React.FC = () => {
         const ph = ((f / 24 + i / 3) % 1);
         const side = Math.floor(f / 24 + i / 3) % 2 ? 1 : -1;
         const x = side * (0.22 - ph * 0.44);
-        const y = Math.sin(ph * Math.PI) * 0.42;
+        const y = Math.sin(ph * Math.PI) * 0.36;
         return <mesh key={i} position={[x, y, 0]} castShadow><sphereGeometry args={[0.065, 14, 10]} /><M c={c} /></mesh>;
       })}
     </group>
@@ -149,4 +149,24 @@ const HeldGuitar: React.FC = () => (
   <group rotation={[0.1, 0, -0.95]} scale={0.8}><GuitarObj p={[0, 0, 0]} c="#e0453f" /></group>
 );
 
-export const PROPS: Record<string, React.FC<any>> = {juggle: Juggle, guitar: HeldGuitar, smoke: Smoke, chess: Chessboard, crate: Crate, tally: Tally, chalkboard: Chalkboard, ball: Basketball, horse: Horse};
+const CarProp: React.FC<{text?: string; pose?: string}> = ({text, pose}) => <CarObj c={pose ?? '#e0605a'} student={text === 'student'} />;
+
+/** Confetti burst falling from above (place at the stage centre, y 0). */
+const Confetti: React.FC = () => {
+  const f = useCurrentFrame();
+  const bits = useMemo(() => Array.from({length: 140}, (_, i) => {
+    let s = i * 9301 + 49297; const r = () => ((s = (s * 233280 + 12345) % 2147483647) / 2147483647);
+    return {x: (r() - 0.5) * 9, z: (r() - 0.5) * 4, y0: 6 + r() * 3, sp: 0.04 + r() * 0.04, c: ['#FFD23F', '#47E1D0', '#FF5A5F', '#ffffff', '#FF4FA3'][i % 5], ph: r() * 6};
+  }), []);
+  return (
+    <group>
+      {bits.map((b, i) => {
+        const y = b.y0 - f * b.sp;
+        if (y < 0) return null;
+        return <mesh key={i} position={[b.x + Math.sin(f / 10 + b.ph) * 0.2, y, b.z]} rotation={[f / 8 + b.ph, f / 11, 0]}><planeGeometry args={[0.09, 0.05]} /><meshBasicMaterial color={b.c} side={THREE.DoubleSide} toneMapped={false} /></mesh>;
+      })}
+    </group>
+  );
+};
+
+export const PROPS: Record<string, React.FC<any>> = {car: CarProp, confetti: Confetti, juggle: Juggle, guitar: HeldGuitar, smoke: Smoke, chess: Chessboard, crate: Crate, tally: Tally, chalkboard: Chalkboard, ball: Basketball, horse: Horse};

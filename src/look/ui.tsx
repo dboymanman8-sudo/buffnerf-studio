@@ -86,7 +86,7 @@ export const ZoomBubble: React.FC<{x: number; y: number; r: number; from: [numbe
 };
 
 /** A phone sliding up with an app notification (the Skill Store style gadget). */
-export const PhoneCard: React.FC<{title: string; body: string; button?: string; app?: string; x?: number; f0?: number; press?: number}> = ({title, body, button, app = 'SKILL STORE', x = 74, f0 = 0, press}) => {
+export const PhoneCard: React.FC<{title: string; body: string; button?: string; app?: string; x?: number; f0?: number; press?: number; typing?: boolean}> = ({title, body, button, app = 'SKILL STORE', x = 74, f0 = 0, press, typing}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const k = pop(f, fps, f0);
@@ -104,7 +104,10 @@ export const PhoneCard: React.FC<{title: string; body: string; button?: string; 
               <div style={{fontSize: 14, fontWeight: 800, letterSpacing: 1.5, opacity: 0.6}}>{app}</div>
             </div>
             <div style={{fontSize: 22, fontWeight: 900, lineHeight: 1.15}}>{title}</div>
-            <div style={{fontSize: 17, fontWeight: 600, lineHeight: 1.3, marginTop: 6, opacity: 0.75}}>{body}</div>
+            <div style={{fontSize: typing ? 26 : 17, fontWeight: typing ? 900 : 600, lineHeight: 1.3, marginTop: 6, opacity: typing ? 1 : 0.75, letterSpacing: typing ? 2 : 0}}>
+              {typing ? body.slice(0, Math.max(0, Math.min(body.length, Math.floor((f - f0 - 8) / 4)))) : body}
+              {typing && (f - f0) % 16 < 8 && <span style={{opacity: 0.6}}>|</span>}
+            </div>
             {button && (
               <div style={{marginTop: 14, background: pressed ? '#2bb86b' : '#3DDC84', color: '#fff', borderRadius: 14, padding: '10px 0', textAlign: 'center', fontSize: 20, fontWeight: 900, transform: `scale(${pressed ? 1 - 0.08 * (1 - pk) : 1})`}}>{button}</div>
             )}
