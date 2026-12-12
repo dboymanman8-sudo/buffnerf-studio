@@ -119,3 +119,8 @@ Measured from the reference video's transcript (1,691 words in 10:36, about 160 
 - **No floating, no clipping:** everything rests on a surface, at a real height, and nothing passes through walls or people.
 - **Motion stays calm:** no bouncing or bobbing bodies; idle sway is barely visible, walking has a soft step, and talking is a small nod.
 - **Check before render:** one wide still of every set from the camera's widest angle; any empty area or unreadable object gets fixed first.
+
+## Rendering rule
+Render with `RENDER_CONCURRENCY=1`. Two workers at once produced random single frames tiled 3×3 (EP01 Skill Store had ~4,500 of them).
+If it happens anyway: `python3 pipeline/find_glitches.py picture.mp4 bad.json`, re-render those frames with
+`node fix_frames.mjs Episode bad.json out/fix` (one process at a time), then `python3 pipeline/splice_frames.py picture.mp4 bad.json out/fix fixed.mp4`.
